@@ -506,7 +506,7 @@ func heal(raw_amount : float) -> void:
 		real_amount = _get_bleed_healing_reduction_amount(raw_amount)
 	
 	# NOTE: Heal first, before rupture damage
-	current_hp = mini(get_max_hp(), ceili(current_hp + real_amount))
+	current_hp = mini(get_max_hp(), current_hp + ceili(real_amount))
 	var hp_after_heal := current_hp
 	
 	var combat_log_entry := HealCombatLogEntry.new(
