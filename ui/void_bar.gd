@@ -29,7 +29,7 @@ func render() -> void:
 	]
 	
 	description_label.text = DESCRIPTION_TEXT % [
-		DamageAndDoT.VOID_COLOR_HEX, entity.get_current_void_damage(),
+		DamageAndDoT.VOID_COLOR_HEX, ceili(entity.get_current_void_damage()),
 		DamageAndDoT.VOID_COLOR_HEX, void_elapsed_turns,
 		DamageAndDoT.VOID_COLOR_HEX, DamageAndDoT.get_void_escalation(void_elapsed_turns) * 100.0
 	]

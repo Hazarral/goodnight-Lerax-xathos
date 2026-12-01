@@ -238,11 +238,11 @@ func get_void_elapsed_turns() -> int:
 	
 	return void_instance.turns_elapsed
 
-func get_current_void_damage() -> int:
+func get_current_void_damage() -> float:
 	if not has_void():
 		return 0
 	
-	return void_instance.get_current_damage(CombatSystem.get_the_draechen())
+	return void_instance.get_current_damage(CombatSystem.get_the_draechen()) * get_final_damage_received_true_multiplicative()
 
 func get_total_dot_tick_damage() -> int:
 	## The total DoT tick next turn from all the instances
@@ -282,7 +282,7 @@ func apply_dot(dot_instance : DoTInstance) -> void:
 			CombatSystem.get_turn_counter(),
 			self,
 			"Affliction: Elemental DoT Affliction",
-			dot_instance
+			dot_instance.duplicate()
 		)
 		CombatLog.register(combat_log_entry)
 
@@ -763,7 +763,7 @@ func _resolve_crumble_splash_effect() -> void:
 		total_damage, 
 		highest_potency
 	)
-	var multi_damage_event := MultiCombatEvent.new(self)
+	var multi_damage_event := MultiCombatEvent.new(null)
 	var active_shield_indices := get_active_shield_indices()
 	
 	for idx in active_shield_indices:

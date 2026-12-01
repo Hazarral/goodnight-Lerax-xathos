@@ -111,8 +111,7 @@ func resolve_damage(target : Entity, has_current : bool) -> void:
 				target,
 				"C: Current DoT Echo",
 				dot_instance.duplicate(),
-				DamageAndDoT.get_current_echo_effectiveness(get_highest_mastery()),
-				echo_damage
+				DamageAndDoT.get_current_echo_effectiveness(get_highest_mastery())
 			)
 			CombatLog.register(dot_echo_log_entry)
 		

@@ -1,7 +1,6 @@
 class_name DoTBar
 extends PanelContainer
 
-@onready var dropdown_button := $VBoxContainer/HBoxContainer/Button
 @onready var dot_header := $VBoxContainer/HBoxContainer/DoTHeader
 @onready var details_label := $VBoxContainer/Details
 
@@ -10,18 +9,18 @@ var dot_instance_array : DoTInstanceArray
 
 const HEADER_TEXT_FRONT := "[color=%s]%s[/color]"
 const SHIELD_PRESENT_TEXT_PART := " -> [color=%s]%s Shield[/color]"
-const HEADER_TEXT_BACK := ", %d Damage, %d Attrition, %d Turn%s left, %d Instance%s"
+const HEADER_TEXT_BACK := ", %.2f Damage, %.2f Attrition, %d Turn%s left, %d Instance%s"
 
 ## DoT Specific details
 const BURN_STAGE_DETAIL := " (x%.1f)"
 const CURRENT_ECHO_EFFECTIVENESS_DETAIL := " (%.2f%% Echo)"
 const WIND_SHEAR_SPREAD_EFFECTIVENESS_DETAIL := " (%.2f%% Spread)"
-const WIND_SHEAR_BLAST_DETAIL := " (%d Targets Afflicted | %.2f%% Blast)"
-const POISON_EXPLOSION_EFFECTIVENESS_DETAIL := " (%.2f%% Total Attrition | %d Damage on death)"
-const SHOCK_EFFECTIVENESS_DETAIL := " (%.2f%% | %d Convulsion per AP spent)"
+const WIND_SHEAR_BLAST_DETAIL := " (%d Targets Afflicted | %.2f%% Blast = %.2f Damage)"
+const POISON_EXPLOSION_EFFECTIVENESS_DETAIL := " (%.2f%% Total Attrition | %.2f Damage on death)"
+const SHOCK_EFFECTIVENESS_DETAIL := " (%.2f%% | %.2f Convulsion per AP spent)"
 const BLEED_HEALING_REDUCTION_EFFECTIVENESS_DETAIL := " (%.2f%% Healing reduced, "
 const BLEED_ANTI_HEAL_DAMAGE_DETAIL := "%.2f%% Healing + %.2f Rupture on heal)"
-const CRUMBLE_SPLASH_EFFECTIVENESS_DETAIL := " (%.2f%% | %d Splash to non-Earth Shields)"
+const CRUMBLE_SPLASH_EFFECTIVENESS_DETAIL := " (%.2f%% | %.2f Splash to non-Earth Shields)"
 const FROSTBITE_DETAIL:= " (Shatter 50% (100% if Ice) Max Shield as Damage to Health on Shield Break)"
 
 const DETAIL_LINE_TEXT := "> %s, %.2f Base Damage, %.2f Attrition, %d Stack%s, %d Turn%s"
@@ -48,8 +47,8 @@ func render() -> void:
 	var highest_duration := dot_instance_array.get_highest_duration()
 	var instance_count := dot_instance_array.get_instance_count()
 	dot_header.text += HEADER_TEXT_BACK % [
-		ceili(dot_instance_array.calculate_total_damage()),
-		ceili(dot_instance_array.calculate_total_attrition()),
+		dot_instance_array.calculate_total_damage(),
+		dot_instance_array.calculate_total_attrition(),
 		highest_duration,
 		"s" if highest_duration != 1 else "",
 		instance_count,
@@ -92,7 +91,8 @@ func _add_special_effect_detail_to_header(instance_array : DoTInstanceArray) -> 
 			bonus_text = WIND_SHEAR_SPREAD_EFFECTIVENESS_DETAIL % DamageAndDoT.get_wind_shear_spread_effectiveess(highest_mastery, true)
 			bonus_text += WIND_SHEAR_BLAST_DETAIL % [
 				afflicted_count,
-				DamageAndDoT.get_wind_shear_blast_effectiveness(highest_potency, afflicted_count, true)	
+				DamageAndDoT.get_wind_shear_blast_effectiveness(highest_potency, afflicted_count, true),
+				DamageAndDoT.get_wind_shear_blast_damage(instance_array.calculate_total_damage(), highest_potency, afflicted_count)
 			]
 		DamageAndDoT.DoT.POISON:
 			var total_attrition := entity.get_total_attrition()
@@ -104,7 +104,7 @@ func _add_special_effect_detail_to_header(instance_array : DoTInstanceArray) -> 
 			var total_shock_damage := entity.active_dots[DamageAndDoT.DoT.SHOCK].calculate_total_damage()
 			bonus_text = SHOCK_EFFECTIVENESS_DETAIL % [
 				DamageAndDoT.get_shock_damage_on_action_effectiveness(highest_potency, true),
-				ceili(DamageAndDoT.get_shock_damage_on_action(total_shock_damage, highest_potency, 1))
+				DamageAndDoT.get_shock_damage_on_action(total_shock_damage, highest_potency, 1)
 			]
 		DamageAndDoT.DoT.BLEED:
 			var healing_reduction_percent := DamageAndDoT.get_bleed_healing_reduction(highest_mastery, true)
@@ -117,7 +117,7 @@ func _add_special_effect_detail_to_header(instance_array : DoTInstanceArray) -> 
 			var total_crumble_damage := entity.active_dots[DamageAndDoT.DoT.CRUMBLE].calculate_total_damage()
 			bonus_text = CRUMBLE_SPLASH_EFFECTIVENESS_DETAIL % [
 				DamageAndDoT.get_crumble_splash_effectiveness(highest_potency, true),
-				ceili(DamageAndDoT.get_crumble_splash_damage(total_crumble_damage, highest_potency))
+				DamageAndDoT.get_crumble_splash_damage(total_crumble_damage, highest_potency)
 			]
 		DamageAndDoT.DoT.FROSTBITE:
 			bonus_text = FROSTBITE_DETAIL

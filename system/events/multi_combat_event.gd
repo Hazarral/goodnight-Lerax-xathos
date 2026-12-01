@@ -10,7 +10,7 @@ func _init(p_source : Entity, combat_event : CombatEvent = null) -> void:
 		add_event(combat_event)
 
 func add_event(combat_event : CombatEvent) -> void:
-	if source and combat_event.source != source:
+	if source != null and combat_event.source != source:
 		push_error("Cannot add a different source to a MultiCombatEvent")
 		return
 		
