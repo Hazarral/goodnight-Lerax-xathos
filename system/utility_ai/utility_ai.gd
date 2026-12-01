@@ -260,6 +260,7 @@ static func _evaluate_action(actor : Entity, action_index : int, combat_field_st
 			actor.get_action_base_cooldown(action_index),
 			first_valid_targets.size(),
 			is_single_target,
+			actor.get_final_damage_dealt_true_multiplicative() * target.get_final_damage_received_true_multiplicative(),
 			damage_types,
 			dot_instances,
 			buff_and_debuffs,

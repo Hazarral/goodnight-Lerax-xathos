@@ -7,7 +7,7 @@ extends ActionEvent
 @export var stacks : int
 @export var duration : int
 
-func resolve(source : Entity, inherited_targets : Array[Entity]) -> bool:
+func resolve(source : Entity, inherited_targets : Array[Entity], _potency : int, _mastery : int) -> bool:
 	if damage_type == DamageAndDoT.DamageType.VOID:
 		push_error("ApplyDoTActionEvent cannot apply Void. Please use ApplyVoidActionEvent")
 		return false

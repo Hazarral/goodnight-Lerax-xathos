@@ -80,7 +80,7 @@ func _filter_targets(pool : Array[Entity]) -> Array[Entity]:
 		return faction_ok and state_ok
 	)
 
-@abstract func resolve(source : Entity, inherited_targets : Array[Entity]) -> bool
+@abstract func resolve(source : Entity, inherited_targets : Array[Entity], potency : int, mastery : int) -> bool
 func get_tags() -> Array[Utility.Tag]:
 	if target_mode in [TargetMode.SINGLE_INDEPENDENT_FILTER, TargetMode.SELF]:
 		return [Utility.Tag.SINGLE_TARGET]

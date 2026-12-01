@@ -30,32 +30,28 @@ func deal_damage(the_draechen : Draechen) -> void:
 	CombatSystem.register_combat_event(damage_event)
 	CombatSystem.process_combat_event_queue()
 
-func get_current_damage(the_draechen : Draechen) -> int:
+func get_current_damage(the_draechen : Draechen) -> float:
 	var void_damage := 0
 	var encounter_potency_and_mastery := CombatSystem.get_highest_enemy_potency_and_mastery()
 	
 	if is_player_faction:
-		void_damage = ceili(
-			DamageAndDoT.get_void_damage_to_player(
-				encounter_potency_and_mastery.potency,
-				encounter_potency_and_mastery.mastery,
-				target.get_total_attrition(),
-				stacks,
-				turns_elapsed
-			)	
-		)
+		void_damage = DamageAndDoT.get_void_damage_to_player(
+			encounter_potency_and_mastery.potency,
+			encounter_potency_and_mastery.mastery,
+			target.get_total_attrition(),
+			stacks,
+			turns_elapsed
+		)	
 		print("Getting Void damage against player...")
 	else:
-		void_damage = ceili(
-			DamageAndDoT.get_void_damage_to_enemy(
-				the_draechen.get_max_hp(), 
-				the_draechen.get_total_max_shield(),
-				the_draechen.get_potency(),
-				the_draechen.get_mastery(),
-				target.get_total_attrition(),
-				stacks,
-				turns_elapsed
-			)
+		void_damage = DamageAndDoT.get_void_damage_to_enemy(
+			the_draechen.get_max_hp(), 
+			the_draechen.get_total_max_shield(),
+			the_draechen.get_potency(),
+			the_draechen.get_mastery(),
+			target.get_total_attrition(),
+			stacks,
+			turns_elapsed
 		)
 		print("Getting Void damage against enemy...")
 	

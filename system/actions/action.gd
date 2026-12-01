@@ -35,6 +35,8 @@ var auto_tag_button := _auto_assign_tags
 	#assert(not action_events.is_empty(), "ACTION ERROR: empty action events list, cannot get first targets")
 
 func cast(source : Entity, preselected_target : Entity = null) -> bool:	
+	var potency := source.get_potency()
+	var mastery := source.get_mastery()
 	var last_targets : Array[Entity] = []
 	
 	if single_target_action_event != null:
@@ -42,7 +44,7 @@ func cast(source : Entity, preselected_target : Entity = null) -> bool:
 		
 		# Try to apply the preselected target, if not, set to null so it does not pollute latter casts
 		single_target_action_event.preselected_target = preselected_target
-		var success : bool = await dynamic_event.resolve(source, last_targets)
+		var success : bool = await dynamic_event.resolve(source, last_targets, potency, mastery)
 		dynamic_event.preselected_target = null
 		
 		if not success:
@@ -51,7 +53,7 @@ func cast(source : Entity, preselected_target : Entity = null) -> bool:
 	
 	for action_event in action_events:
 		var dynamic_event : Variant = action_event
-		await dynamic_event.resolve(source, last_targets)
+		await dynamic_event.resolve(source, last_targets, potency, mastery)
 		last_targets = action_event.get_last_resolved_targets()
 	
 	return true

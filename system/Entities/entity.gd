@@ -310,25 +310,25 @@ func get_attrition(damage_type : DamageAndDoT.DamageType) -> float:
 func get_damage_per_turn(damage_over_time : DamageAndDoT.DoT) -> float:
 	return active_dots[damage_over_time].calculate_total_damage()
 
-func take_damage(damage_type : DamageAndDoT.DamageType, incoming_damage : int, ignore_shield : bool = false) -> void:
+func take_damage(damage_type : DamageAndDoT.DamageType, incoming_damage : float, ignore_shield : bool = false) -> void:
 	if current_state == State.DEAD:
 		# NOTE: DoT will still tick later on, but not compute the damage.
 		return
 	
 	# Reduce damage exactly once here
-	incoming_damage = ceili(incoming_damage * get_final_damage_received_true_multiplicative() - EPSILON)
+	var real_damage := ceili(incoming_damage * get_final_damage_received_true_multiplicative() - EPSILON)
 	
 	if ignore_shield:
 		print("This damage ignores shield...")
-		_reduce_hp(damage_type, incoming_damage, ignore_shield)
+		_reduce_hp(damage_type, real_damage, ignore_shield)
 		return
 	
 	# 1. Void Special Case
 	if damage_type == DamageAndDoT.DamageType.VOID:
 		if is_any_shield_breached() or has_no_shields():
-			_reduce_hp(damage_type, incoming_damage, ignore_shield)
+			_reduce_hp(damage_type, real_damage, ignore_shield)
 		else:
-			_shield_cascade(damage_type, incoming_damage)
+			_shield_cascade(damage_type, real_damage)
 		return
 		
 	# 2. Resonance (Direct Match) Case
@@ -336,7 +336,7 @@ func take_damage(damage_type : DamageAndDoT.DamageType, incoming_damage : int, i
 		var shield_hp = current_shields[damage_type]
 		
 		if shield_hp > 0:
-			var damage_to_shield = mini(shield_hp, incoming_damage)
+			var damage_to_shield = mini(shield_hp, real_damage)
 			var was_broken_before := false	# Obviously not broken if > 0
 			current_shields[damage_type] -= damage_to_shield
 			
@@ -359,11 +359,11 @@ func take_damage(damage_type : DamageAndDoT.DamageType, incoming_damage : int, i
 			return
 		
 		# Shield is broken, matching damage goes straight to HP
-		_reduce_hp(damage_type, incoming_damage, ignore_shield)
+		_reduce_hp(damage_type, real_damage, ignore_shield)
 		return
 			
 	# 3. Wrong Element Case (50% Penalty, hits weakest shield)
-	_shield_cascade(damage_type, incoming_damage)
+	_shield_cascade(damage_type, real_damage)
 
 func _shield_cascade(damage_type : DamageAndDoT.DamageType, incoming_damage : int) -> void:
 	var multiplier_against_shield := (
@@ -494,34 +494,34 @@ func _reduce_hp(damage_type : DamageAndDoT.DamageType, amount : int, ignore_shie
 	if current_hp <= 0:
 		die()
 
-func heal(amount : int) -> void:
+func heal(raw_amount : float) -> void:
 	if current_state == State.DEAD:
 		print("You cannot bring back the dead by healing them, my dear")
 		return
 	
-	var real_amount := amount
+	var real_amount := raw_amount
 	var hp_before_heal := current_hp
 	
 	if has_dot(DamageAndDoT.DoT.BLEED):
-		real_amount = _get_bleed_healing_reduction_amount(amount)
+		real_amount = _get_bleed_healing_reduction_amount(raw_amount)
 	
 	# NOTE: Heal first, before rupture damage
-	current_hp = mini(get_max_hp(), current_hp + real_amount)
+	current_hp = mini(get_max_hp(), ceili(current_hp + real_amount))
 	var hp_after_heal := current_hp
 	
 	var combat_log_entry := HealCombatLogEntry.new(
 		CombatSystem.get_turn_counter(),
 		self,
 		"Healing",
-		amount,
-		real_amount,
+		raw_amount,
+		ceili(real_amount),
 		hp_before_heal,
 		hp_after_heal
 	)
 	CombatLog.register(combat_log_entry)
 	
 	if has_dot(DamageAndDoT.DoT.BLEED):
-		_trigger_bleed_rupture_damage(amount)
+		_trigger_bleed_rupture_damage(raw_amount)
 
 func die() -> void:
 	if current_state == State.DEAD:
@@ -759,11 +759,9 @@ func _regen_shields() -> void:
 func _resolve_crumble_splash_effect() -> void:
 	var total_damage := active_dots[DamageAndDoT.DoT.CRUMBLE].calculate_total_damage()
 	var highest_potency := active_dots[DamageAndDoT.DoT.CRUMBLE].get_highest_potency()
-	var non_earth_shield_damage := ceili(
-		DamageAndDoT.get_crumble_splash_damage(
-			total_damage, 
-			highest_potency
-		)
+	var non_earth_shield_damage := DamageAndDoT.get_crumble_splash_damage(
+		total_damage, 
+		highest_potency
 	)
 	var multi_damage_event := MultiCombatEvent.new(self)
 	var active_shield_indices := get_active_shield_indices()
@@ -772,7 +770,7 @@ func _resolve_crumble_splash_effect() -> void:
 		if idx as DamageAndDoT.DamageType == DamageAndDoT.DamageType.EARTH:
 			continue
 		
-		var real_amount := mini(current_shields[idx], non_earth_shield_damage)
+		var real_amount := minf(current_shields[idx], non_earth_shield_damage)
 		var damage_event := DamageEvent.new(
 			null, 
 			self, 
@@ -824,9 +822,7 @@ func _resolve_wind_shear_spread_effect() -> void:
 					instance.source, 
 					target, 
 					instance.damage_type, 
-					ceili(
-						DamageAndDoT.get_wind_shear_spread_damage(instance.calculate_damage(), highest_mastery)
-					)
+					DamageAndDoT.get_wind_shear_spread_damage(instance.calculate_damage(), highest_mastery)
 				)
 				
 				CombatSystem.register_combat_event(damage_event)
@@ -859,12 +855,10 @@ func _resolve_wind_shear_blast_effect() -> void:
 			null,
 			target,
 			DamageAndDoT.DamageType.WIND,
-			ceili(
-				DamageAndDoT.get_wind_shear_blast_damage(
-					total_wind_shear_damage,
-					highest_potency,
-					afflicted_count
-				)
+			DamageAndDoT.get_wind_shear_blast_damage(
+				total_wind_shear_damage,
+				highest_potency,
+				afflicted_count
 			)
 		)
 		
@@ -896,24 +890,24 @@ func _trigger_frostbite_on_break(idx : int) -> void:
 		null,
 		self,
 		DamageAndDoT.DamageType.ICE,
-		ceili(multiplier * max_shields[idx]),
+		multiplier * max_shields[idx],
 		true
 	)
 	
 	CombatSystem.inject_combat_event(damage_event)
 
-func _get_bleed_healing_reduction_amount(heal_amount : int) -> int:
+func _get_bleed_healing_reduction_amount(heal_amount : float) -> float:
 	var highest_mastery := active_dots[DamageAndDoT.DoT.BLEED].get_highest_mastery()
 	var healing_reduction := DamageAndDoT.get_bleed_healing_reduction(highest_mastery)
-	return maxi(0, ceili(heal_amount * (1 - healing_reduction)))
+	return maxf(0, heal_amount * (1 - healing_reduction))
 
-func _trigger_bleed_rupture_damage(heal_amount : int) -> void:
+func _trigger_bleed_rupture_damage(heal_amount : float) -> void:
 	var highest_mastery := active_dots[DamageAndDoT.DoT.BLEED].get_highest_mastery()
 	var highest_potency := active_dots[DamageAndDoT.DoT.BLEED].get_highest_potency()
 	var stacks_count := active_dots[DamageAndDoT.DoT.BLEED].get_all_stacks_count()
 	var total_bleed_damage := active_dots[DamageAndDoT.DoT.BLEED].calculate_total_damage()
 	
-	var anti_heal_damage := ceili(DamageAndDoT.get_bleed_anti_heal_damage(total_bleed_damage, heal_amount, highest_mastery, highest_potency, stacks_count))
+	var anti_heal_damage := DamageAndDoT.get_bleed_anti_heal_damage(total_bleed_damage, heal_amount, highest_mastery, highest_potency, stacks_count)
 	var damage_event := DamageEvent.new(
 		null,
 		self,
@@ -936,7 +930,7 @@ func _trigger_bleed_rupture_damage(heal_amount : int) -> void:
 func _trigger_poison_explosion_on_death() -> void:
 	var valid_targets := DamageAndDoT.get_poison_special_effect_targets(self, is_player_faction())
 	var highest_mastery := active_dots[DamageAndDoT.DoT.POISON].get_highest_mastery()
-	var explosion_damage := ceili(DamageAndDoT.get_poison_attrition_explosion_damage(get_total_attrition(), highest_mastery))
+	var explosion_damage := DamageAndDoT.get_poison_attrition_explosion_damage(get_total_attrition(), highest_mastery)
 	
 	## NOTE: This literally doesn't care if anyone will get hit at all
 	var explosion_log_entry := PoisonExplosionCombatLogEntry.new(
@@ -981,7 +975,7 @@ func _trigger_poison_explosion_on_death() -> void:
 func _trigger_shock_damage_on_action(cast_result : CastResult) -> void:
 	var total_shock_damage := active_dots[DamageAndDoT.DoT.SHOCK].calculate_total_damage()
 	var highest_potency := active_dots[DamageAndDoT.DoT.SHOCK].get_highest_potency()
-	var shock_damage_on_action := ceili(DamageAndDoT.get_shock_damage_on_action(total_shock_damage, highest_potency, cast_result.ap_spent))
+	var shock_damage_on_action := DamageAndDoT.get_shock_damage_on_action(total_shock_damage, highest_potency, cast_result.ap_spent)
 	var damage_event := DamageEvent.new(
 		null,
 		self,
