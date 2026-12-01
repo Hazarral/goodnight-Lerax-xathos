@@ -3,7 +3,6 @@ extends CombatLogEntry
 
 var dot_instance : DoTInstance
 var effectiveness : float
-var amount : int
 
 const BASIC_TEMPLATE := "> [color=%s]%s[/color] [color=%s]echoed[/color] on %s"
 const DEVELOPER_TEMPLATE := "> [color=%s]%s[/color] [color=%s]echoed[/color] on %s at [color=%s]%.2f%% Effectiveness[/color]"
@@ -13,13 +12,11 @@ func _init(
 	p_actor : Entity, 
 	p_stage : String, 
 	p_dot_instance : DoTInstance,
-	p_effectiveness : float,
-	p_amount : int
+	p_effectiveness : float
 	) -> void:
 	super(p_turn_number, p_actor, p_stage)
 	dot_instance = p_dot_instance
 	effectiveness = p_effectiveness
-	amount = p_amount
 
 func render_basic() -> String:
 	var damage_type := dot_instance.damage_type

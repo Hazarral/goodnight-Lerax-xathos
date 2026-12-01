@@ -4,7 +4,7 @@ extends ActionEvent
 
 @export var buff_and_debuff : BuffAndDebuff
 
-func resolve(source : Entity, inherited_targets : Array[Entity]) -> bool:
+func resolve(source : Entity, inherited_targets : Array[Entity], _potency : int, _mastery : int) -> bool:
 	var targets : Variant = await get_targets(source, inherited_targets)
 	if targets == null:
 		## Already cancelled!

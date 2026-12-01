@@ -1,20 +1,20 @@
 class_name HealCombatLogEntry
 extends CombatLogEntry
 
-var raw_amount : int
+var raw_amount : float
 var real_amount : int
 var hp_before_heal : int
 var hp_after_heal : int
 
 const BASIC_TEMPLATE := "> %s recovered [color=%s]%d Health[/color]"
-const ADVANCED_TEMPLATE := "> %s recovered [color=%s]%d Health[/color], [color=%s]%d/%d Health[/color] -> [color=%s]%d/%d Health[/color] (Raw Amount before buffs/debuffs: [color=%s]%d[/color])"
-const DEVELOPER_TEMPLATE := "> %s healed for [color=%s]%d Health[/color]: [color=%s]%d/%d Health[/color] -> [color=%s]%d/%d Health[/color], raw_amount = [color=%s]%d[/color], real_amount = [color=%s]%d[/color]"
+const ADVANCED_TEMPLATE := "> %s recovered [color=%s]%d Health[/color], [color=%s]%d/%d Health[/color] -> [color=%s]%d/%d Health[/color] (Raw Amount before buffs/debuffs: [color=%s]%.2f[/color])"
+const DEVELOPER_TEMPLATE := "> %s healed for [color=%s]%d Health[/color]: [color=%s]%d/%d Health[/color] -> [color=%s]%d/%d Health[/color], raw_amount = [color=%s]%.2f[/color], real_amount = [color=%s]%d[/color]"
 
 func _init(
 	p_turn_number : int, 
 	p_actor : Entity,
 	p_stage : String, 
-	p_raw_amount : int, 
+	p_raw_amount : float, 
 	p_real_amount : int, 
 	p_hp_before_heal : int, 
 	p_hp_after_heal : int

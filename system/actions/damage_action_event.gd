@@ -8,7 +8,7 @@ extends ActionEvent
 @export var potency_scaling : float
 @export var mastery_scaling : float
 
-func resolve(source : Entity, inherited_targets : Array[Entity]) -> bool:
+func resolve(source : Entity, inherited_targets : Array[Entity], potency : int, mastery : int) -> bool:
 	var targets : Variant = await get_targets(source, inherited_targets)
 	if targets == null:
 		## Already cancelled!
@@ -16,7 +16,7 @@ func resolve(source : Entity, inherited_targets : Array[Entity]) -> bool:
 		return false
 	
 	var multi_damage_event := MultiCombatEvent.new(source)
-	var final_amount := ceili(amount + potency_scaling * source.get_potency() + mastery_scaling * source.get_mastery())
+	var final_amount := amount + potency_scaling * potency + mastery_scaling * mastery
 	for entity : Entity in targets:
 		var damage_event := DamageEvent.new(source, entity, damage_type, final_amount, ignore_shield)
 		multi_damage_event.add_event(damage_event)

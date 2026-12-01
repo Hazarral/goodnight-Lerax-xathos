@@ -5,17 +5,18 @@ extends CombatEvent
 var damage_type : DamageAndDoT.DamageType
 
 ## And the actual computed, rounded up integer amount to deliver
-var amount : int
+var amount : float
 
 ## If true, this will deal damage to HP no matter what
 var ignore_shield : bool
 
-func _init(p_source : Entity, p_target : Entity, p_damage_type : DamageAndDoT.DamageType, p_amount : int, p_ignore_shield : bool = false) -> void:
+func _init(p_source : Entity, p_target : Entity, p_damage_type : DamageAndDoT.DamageType, p_amount : float, p_ignore_shield : bool = false) -> void:
 	super(p_source, p_target)
 	damage_type = p_damage_type
 	amount = p_amount
 	ignore_shield = p_ignore_shield
 
 func resolve() -> void:
-	var multiplier := 1.0 if source == null else source.get_final_damage_dealt_true_multiplicative()	
-	target.take_damage(damage_type, ceili(amount * multiplier), ignore_shield)
+	var null_source_or_self_damage := source == null or source == target
+	var multiplier := 1.0 if null_source_or_self_damage else source.get_final_damage_dealt_true_multiplicative()	
+	target.take_damage(damage_type, amount * multiplier, ignore_shield)

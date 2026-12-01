@@ -72,7 +72,8 @@ func _on_dropdown_button_pressed() -> void:
 	detail_dropdown_button.visible = not detail_dropdown_button.visible
 
 func _on_detail_dropdown_button_pressed() -> void:
-	detail_list.visible = not detail_list.visible
+	if detail_list.get_child_count() > 0:
+		detail_list.visible = not detail_list.visible
 
 func _populate_buff_and_debuff_details() -> void:
 	DisplayUtility.clear_children([detail_list])

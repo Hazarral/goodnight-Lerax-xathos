@@ -85,6 +85,7 @@ static func get_raw_score(scoring_context : ScoringContext, consideration : Util
 	var cooldown := scoring_context.cooldown
 	var valid_target_count := scoring_context.valid_target_count
 	var is_single_target := scoring_context.is_single_target
+	var damage_multiplier := scoring_context.damage_multiplier
 	var damage_types := scoring_context.damage_types
 	var dot_instances := scoring_context.dot_instances
 	var buff_and_debuffs := scoring_context.buff_and_debuffs
@@ -94,7 +95,7 @@ static func get_raw_score(scoring_context : ScoringContext, consideration : Util
 		Utility.Consideration.MATCHING_SHIELD:
 			return _matching_shield_score(damage_types, dot_instances, target)
 		Utility.Consideration.FROSTBITE_BOUNTY:
-			return _frostbite_bounty_score(target, damage_types)
+			return _frostbite_bounty_score(target, damage_types, damage_multiplier)
 		Utility.Consideration.EARLY_COMBAT:
 			return _early_combat_score(combat_field_state)
 		Utility.Consideration.HIGH_HP_TARGET:
@@ -116,11 +117,11 @@ static func get_raw_score(scoring_context : ScoringContext, consideration : Util
 		Utility.Consideration.HIGH_MAX_SHIELD_VALUE:
 			return _high_max_shield_value_score(target)
 		Utility.Consideration.TOTAL_DOT_DEALT:
-			return _total_dot_dealt_score(actor, target, dot_instances)
+			return _total_dot_dealt_score(actor, target, dot_instances, damage_multiplier)
 		Utility.Consideration.HIGH_DOT_COUNT:
 			return _high_dot_count_score(target)
 		Utility.Consideration.HIGH_DOT_DAMAGE:
-			return _high_dot_damage_score(target)
+			return _high_dot_damage_score(target, damage_multiplier)
 		Utility.Consideration.DOT_EXIST:
 			return _has_dot_score(target)
 		Utility.Consideration.COOLDOWN:
@@ -158,7 +159,7 @@ static func _matching_shield_score(damage_types : Array[DamageAndDoT.DamageType]
 	# Fraction will try to fill up from min to max
 	return _lerp(match_count, total)
 
-static func _frostbite_bounty_score(target : Entity, damage_types : Array[DamageAndDoT.DamageType]) -> float:
+static func _frostbite_bounty_score(target : Entity, damage_types : Array[DamageAndDoT.DamageType], damage_multiplier : float) -> float:
 	## Find the best opportunity to break a shield, this is heuristics
 	if not target.has_dot(DamageAndDoT.DoT.FROSTBITE):
 		return NEUTRAL_VAL
@@ -207,7 +208,8 @@ static func _frostbite_bounty_score(target : Entity, damage_types : Array[Damage
 			multiplier = DamageAndDoT.PENALIZED_MULTIPLIER_AGAINST_SHIELD
 	
 		## Asymptotic raw score
-		var break_cost := target.get_current_shield(shield_index) * multiplier
+		var shield_hp := target.get_current_shield(shield_index) * multiplier
+		var break_cost := floori((shield_hp - 1.0) / damage_multiplier) + 1
 		var bounty := 1.0 / (1.0 + break_cost / FROSTBITE_BOUNTY_HALF_VALUE_COST )
 		
 		## Doubled for ice, as usual
@@ -269,51 +271,6 @@ static func _high_max_shield_value_score(target : Entity) -> float:
 	var ratio := target.get_total_max_shield() / maxf(target.max_hp, 1.0)
 	return _lerp_float(ratio, HIGH_MAX_SHIELD_RATIO_CAP)
 
-## This is archived as it computes the entire lifetime damage without discount, which is the same as setting HIGH_TOTAL_DOT_DISCOUNT_COEFFICIENT = 0
-#static func _calculate_total_dot_damage(dot_instance : DoTInstance, potency : int, mastery : int) -> float:
-	#var dot_type : DamageAndDoT.DoT = DamageAndDoT.get_dot(dot_instance.damage_type)
-	#var duration : int = dot_instance.duration  # use your actual field name
-	#
-	#if dot_type == DamageAndDoT.DoT.VOID:
-		#push_error("Void has special damage! Please use VoidInstance.get_void_damage(...)")
-		#return 0.0
-	#
-	#var coefs : PackedFloat32Array = DamageAndDoT.DOT_COEFFICIENTS.get(dot_type)
-	#var potency_coef : float = coefs[DamageAndDoT.Coefficient.DAMAGE_POTENCY]
-	#var mastery_coef : float = coefs[DamageAndDoT.Coefficient.DAMAGE_MASTERY]
-#
-	#var constant_base := dot_instance.base_damage + potency_coef * potency + mastery_coef * mastery
-	#var total := 0.0
-#
-	#if dot_instance is BurnInstance:
-		## Burn has instance-specific per-tick multipliers.
-		## Retain the original simulation for this case.
-		## The summation below is O(1), done by splitting the ramping sum from the constant max ramp sum
-		#var max_ramp_duration := DamageAndDoT.MAX_BURN_TIERS - 1
-		#var ramp_duration := mini(duration, max_ramp_duration)
-		#var ramp_float := float(ramp_duration)
-		#var base_tick := constant_base + duration
-		#
-		#var sum_indices := ramp_float * (ramp_float - 1.0) / 2.0
-		#var sum_squared_indices := ramp_float * (ramp_float - 1.0) * (2.0 * ramp_float - 1.0) / 6.0
-		#
-		#total = dot_instance.stacks * (
-			#ramp_float * base_tick
-			#- sum_indices
-			#+ 0.5 * (base_tick * sum_indices - sum_squared_indices)
-		#)
-		#
-		#if duration > max_ramp_duration:
-			#var remaining_duration := float(duration - max_ramp_duration)
-			#var remaining_damage := remaining_duration * base_tick - (float(duration - 1) * duration / 2.0 - 6.0)
-			#total += dot_instance.stacks * 3.0 * remaining_damage
-	#else:
-		#total = dot_instance.stacks * (
-			#duration * constant_base + duration * (duration + 1) / 2.0
-		#)
-#
-	#return total
-
 static func _calculate_discounted_dot_damage(dot_instance : DoTInstance, potency : int, mastery : int) -> float:
 	var dot_type := DamageAndDoT.get_dot(dot_instance.damage_type)
 	
@@ -348,9 +305,9 @@ static func _calculate_discounted_dot_damage(dot_instance : DoTInstance, potency
 static func _get_effective_pool(target : Entity, damage_type : DamageAndDoT.DamageType) -> int:
 	if target.has_shield(damage_type):
 		return target.current_hp + target.current_shields[damage_type]  # 0 if breached
-	return target.current_hp + DamageAndDoT.PENALIZED_MULTIPLIER_AGAINST_SHIELD * target.get_total_current_shield()
+	return target.current_hp + int(DamageAndDoT.PENALIZED_MULTIPLIER_AGAINST_SHIELD) * target.get_total_current_shield()
 
-static func _total_dot_dealt_score(actor : Entity, target : Entity, dot_instances : Array[DoTInstance]) -> float:
+static func _total_dot_dealt_score(actor : Entity, target : Entity, dot_instances : Array[DoTInstance], damage_multiplier : float) -> float:
 	if dot_instances.is_empty():
 		return MIN_VAL
 	
@@ -358,7 +315,7 @@ static func _total_dot_dealt_score(actor : Entity, target : Entity, dot_instance
 	var mastery := actor.get_mastery()
 	var ratio := 0.0
 	for dot_instance in dot_instances:
-		var damage := _calculate_discounted_dot_damage(dot_instance, potency, mastery)
+		var damage := _calculate_discounted_dot_damage(dot_instance, potency, mastery) * damage_multiplier
 		ratio += damage / maxi(_get_effective_pool(target, dot_instance.damage_type), 1)
 	
 	return MIN_VAL + RANGE * clampf(ratio / HIGH_TOTAL_DOT_RATIO_CAP, 0.0, 1.0)
@@ -375,7 +332,7 @@ static func _high_dot_count_score(target : Entity) -> float:
 
 	return minf(MIN_VAL + HIGH_DOT_COUNT_COEFFICIENT * score, MAX_VAL)
 
-static func _high_dot_damage_score(target : Entity) -> float:
+static func _high_dot_damage_score(target : Entity, damage_multiplier : float) -> float:
 	## High if the tick damage of next turn is high, unlike TotalDoTDealt
 	## Mostly useful for Current which echoes a % of other DoT ticks 
 	
@@ -386,7 +343,7 @@ static func _high_dot_damage_score(target : Entity) -> float:
 	var ratio := 0.0
 	## Relative to their effective health
 	for dot_instance_array in active_dots:
-		var damage := dot_instance_array.calculate_total_damage()
+		var damage := dot_instance_array.calculate_total_damage() * damage_multiplier
 		var effective_hp := _get_effective_pool(
 			target, 
 			DamageAndDoT.get_damage_type(dot_instance_array.get_dot_type())

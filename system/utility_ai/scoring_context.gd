@@ -7,6 +7,7 @@ var ap_cost : int
 var cooldown : int
 var valid_target_count : int
 var is_single_target : bool
+var damage_multiplier : float
 var damage_types : Array[DamageAndDoT.DamageType]
 var dot_instances : Array[DoTInstance]
 var buff_and_debuffs : Array[BuffAndDebuff]
@@ -19,6 +20,7 @@ func _init(
 	p_cooldown : int,
 	p_valid_target_count : int,
 	p_is_single_target : bool,
+	p_damage_multiplier : float,
 	p_damage_types : Array[DamageAndDoT.DamageType],
 	p_dot_instances : Array[DoTInstance],
 	p_buff_and_debuffs : Array[BuffAndDebuff],
@@ -30,6 +32,7 @@ func _init(
 	cooldown = p_cooldown
 	valid_target_count = p_valid_target_count
 	is_single_target = p_is_single_target
+	damage_multiplier = p_damage_multiplier
 	damage_types = p_damage_types
 	dot_instances = p_dot_instances
 	buff_and_debuffs = p_buff_and_debuffs

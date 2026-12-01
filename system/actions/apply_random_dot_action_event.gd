@@ -6,7 +6,7 @@ extends ActionEvent
 @export var stacks : int
 @export var duration : int
 
-func resolve(source : Entity, inherited_targets : Array[Entity]) -> bool:
+func resolve(source : Entity, inherited_targets : Array[Entity], _potency : int, _mastery : int) -> bool:
 	var targets : Variant = await get_targets(source, inherited_targets)
 	if targets == null:
 		## Already cancelled!

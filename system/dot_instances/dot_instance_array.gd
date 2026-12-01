@@ -73,7 +73,7 @@ func resolve_damage(target : Entity, has_current : bool) -> void:
 	var is_current := get_dot_type() == DamageAndDoT.DoT.CURRENT
 	
 	for dot_instance in data:
-		var total_amount := ceili(dot_instance.calculate_damage())
+		var total_amount := dot_instance.calculate_damage()
 		
 		var damage_event := DamageEvent.new(
 			dot_instance.source, 
@@ -97,7 +97,7 @@ func resolve_damage(target : Entity, has_current : bool) -> void:
 		if not has_current or is_current:
 			continue
 		
-		var echo_damage := ceili(DamageAndDoT.get_current_echo_damage(total_amount, get_highest_mastery()))
+		var echo_damage := DamageAndDoT.get_current_echo_damage(total_amount, get_highest_mastery())
 		var echo_damage_event := DamageEvent.new(
 			dot_instance.source,
 			target,
@@ -111,8 +111,7 @@ func resolve_damage(target : Entity, has_current : bool) -> void:
 				target,
 				"C: Current DoT Echo",
 				dot_instance.duplicate(),
-				DamageAndDoT.get_current_echo_effectiveness(get_highest_mastery()),
-				echo_damage
+				DamageAndDoT.get_current_echo_effectiveness(get_highest_mastery())
 			)
 			CombatLog.register(dot_echo_log_entry)
 		
