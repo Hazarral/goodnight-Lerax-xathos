@@ -47,7 +47,6 @@ const SHIELD_STATE_NAME : Dictionary[ShieldState, String] = {
 	ShieldState.ALL_BREACHED : "[All Shield Breached]"
 }
 
-const EPSILON := 1e-4
 const END_TURN_INDEX := -1
 
 ## Template will be duplicated
@@ -84,25 +83,25 @@ func _get_base_max_hp() -> float:
 	return template.max_hp * magnification
 
 func get_max_hp() -> int:
-	return ceili(buff_and_debuff_manager.compute_health(_get_base_max_hp()) - EPSILON)
+	return ceili(buff_and_debuff_manager.compute_health(_get_base_max_hp()))
 
 func _get_base_max_shield(i : int) -> float:
 	return max_shields[i] * magnification
 
 func get_max_shield(i : int) -> int:
-	return ceili(buff_and_debuff_manager.compute_shield(i, _get_base_max_shield(i)) - EPSILON)
+	return ceili(buff_and_debuff_manager.compute_shield(i, _get_base_max_shield(i)))
 
 func _get_base_potency() -> float:
 	return template.potency * magnification
 
 func get_potency() -> int:
-	return ceili(buff_and_debuff_manager.compute_potency(_get_base_potency()) - EPSILON)
+	return ceili(buff_and_debuff_manager.compute_potency(_get_base_potency()))
 
 func _get_base_mastery() -> int:
 	return floori(template.mastery * magnification)
 
 func get_mastery() -> int:
-	return ceili(buff_and_debuff_manager.compute_mastery(_get_base_mastery()) - EPSILON)
+	return ceili(buff_and_debuff_manager.compute_mastery(_get_base_mastery()))
 
 func setup_shields() -> void:
 	max_shields = template.get_packed_shields()
@@ -253,7 +252,7 @@ func get_total_dot_tick_damage() -> int:
 		
 		result += dot_instance_array.calculate_total_damage()
 	
-	return ceili(result - EPSILON)
+	return ceili(result)
 
 func get_total_attrition() -> int:
 	var result := 0.0
@@ -263,7 +262,7 @@ func get_total_attrition() -> int:
 		
 		result += dot_instance_array.calculate_total_attrition()
 	
-	return ceili(result - EPSILON)
+	return ceili(result)
 
 func get_total_dot_instance_count() -> int:
 	var result := 0
@@ -316,7 +315,7 @@ func take_damage(damage_type : DamageAndDoT.DamageType, incoming_damage : float,
 		return
 	
 	# Reduce damage exactly once here
-	var real_damage := ceili(incoming_damage * get_final_damage_received_true_multiplicative() - EPSILON)
+	var real_damage := ceili(incoming_damage * get_final_damage_received_true_multiplicative())
 	
 	if ignore_shield:
 		print("This damage ignores shield...")
@@ -737,7 +736,7 @@ func _regen_shields() -> void:
 	
 	for i in range(DamageAndDoT.ELEMENT_COUNT):
 		if max_shields[i] > 0:
-			var attrition := ceili(get_attrition(i as DamageAndDoT.DamageType) - EPSILON)
+			var attrition := ceili(get_attrition(i as DamageAndDoT.DamageType))
 			current_shields[i] = maxi(0, max_shields[i] - attrition)
 			attrition_list[i] = attrition
 		else:
