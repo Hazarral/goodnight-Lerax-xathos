@@ -65,6 +65,7 @@ metadata/_custom_type_script = "uid://c2il1bbi1ss1b"
 
 [resource]
 script = ExtResource("3_gkwm7")
+credit = &"Hazarral"
 origin = 1
 action_name = "Ashen Flame Demo"
 cooldown = 2

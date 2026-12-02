@@ -10,6 +10,7 @@
 
 [resource]
 script = ExtResource("2_cq4w0")
+credit = &"Hazarral"
 entity_name = "Lust-Drunk Wolf"
 ai_profile = ExtResource("1_cux77")
 potency = 15

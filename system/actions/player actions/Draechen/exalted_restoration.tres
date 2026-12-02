@@ -152,6 +152,7 @@ metadata/_custom_type_script = "uid://c2il1bbi1ss1b"
 
 [resource]
 script = ExtResource("3_ox3ba")
+credit = &"Hazarral"
 action_name = "Exalted Restoration"
 action_point_cost = 5
 cooldown = 5

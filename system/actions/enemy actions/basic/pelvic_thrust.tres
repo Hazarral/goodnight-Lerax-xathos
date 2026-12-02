@@ -139,6 +139,7 @@ metadata/_custom_type_script = "uid://c2il1bbi1ss1b"
 
 [resource]
 script = ExtResource("3_et80i")
+credit = &"Hazarral"
 origin = 1
 action_name = "Pelvic Thrust"
 action_point_cost = 3

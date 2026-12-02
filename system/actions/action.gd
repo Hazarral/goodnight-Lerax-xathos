@@ -2,6 +2,9 @@
 class_name Action
 extends Resource
 
+## The author of this resource, to distinguish contributors
+@export var credit : StringName = &"Unknown"
+
 ## What world this came from
 @export var origin : World.Origin
 

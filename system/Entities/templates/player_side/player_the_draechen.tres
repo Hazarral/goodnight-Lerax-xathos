@@ -21,6 +21,7 @@
 
 [resource]
 script = ExtResource("16_hadhy")
+credit = &"Hazarral"
 entity_name = "The Draechen"
 is_player_faction = true
 ai_profile = ExtResource("1_jysen")

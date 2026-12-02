@@ -107,6 +107,7 @@ metadata/_custom_type_script = "uid://c2il1bbi1ss1b"
 
 [resource]
 script = ExtResource("4_drdov")
+credit = &"Hazarral"
 action_name = "Rupture"
 action_point_cost = 3
 cooldown = 2

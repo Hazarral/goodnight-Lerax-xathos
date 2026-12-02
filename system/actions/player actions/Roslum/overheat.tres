@@ -59,6 +59,7 @@ metadata/_custom_type_script = "uid://c2il1bbi1ss1b"
 
 [resource]
 script = ExtResource("7_o6rye")
+credit = &"Hazarral"
 action_name = "Overheat"
 action_point_cost = 2
 cooldown = 5

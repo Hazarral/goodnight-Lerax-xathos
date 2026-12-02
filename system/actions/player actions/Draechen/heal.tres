@@ -64,6 +64,7 @@ metadata/_custom_type_script = "uid://c2il1bbi1ss1b"
 
 [resource]
 script = ExtResource("2_apa6y")
+credit = &"Hazarral"
 action_name = "Heal"
 action_point_cost = 4
 cooldown = 2

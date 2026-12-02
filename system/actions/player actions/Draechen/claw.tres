@@ -66,6 +66,7 @@ metadata/_custom_type_script = "uid://c2il1bbi1ss1b"
 
 [resource]
 script = ExtResource("2_gqg50")
+credit = &"Hazarral"
 action_name = "Claw"
 action_point_cost = 3
 description_segments = Array[ExtResource("3_wkplx")]([SubResource("Resource_q6v30"), SubResource("Resource_w284u"), SubResource("Resource_rultl"), SubResource("Resource_f476e"), SubResource("Resource_46ch2")])

@@ -1,6 +1,9 @@
 class_name EntityTemplate
 extends Resource
 
+## The author of this resource, to distinguish contributors
+@export var credit : StringName = &"Unknown"
+
 #An entity has several attributes
 @export var entity_name : String
 

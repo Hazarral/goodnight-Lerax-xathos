@@ -103,6 +103,7 @@ metadata/_custom_type_script = "uid://c2il1bbi1ss1b"
 
 [resource]
 script = ExtResource("4_tt374")
+credit = &"Hazarral"
 action_name = "Invoke Flame"
 action_point_cost = 3
 cooldown = 2
