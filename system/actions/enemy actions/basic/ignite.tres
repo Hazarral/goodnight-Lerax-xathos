@@ -1,0 +1,69 @@
+[gd_resource type="Resource" script_class="Action" format=3 uid="uid://bih7beom31ukx"]
+
+[ext_resource type="Script" uid="uid://bph88anu45uoo" path="res://system/actions/action_event.gd" id="1_bgvqv"]
+[ext_resource type="Script" uid="uid://bynvgjn3rbg0e" path="res://system/actions/damage_action_event.gd" id="2_4kf2j"]
+[ext_resource type="Script" uid="uid://djb5adhnvhmsn" path="res://system/ui/description_segments/description_segment.gd" id="2_tkvp2"]
+[ext_resource type="Script" uid="uid://doysxg78oub0w" path="res://system/actions/action.gd" id="3_muqu3"]
+[ext_resource type="Script" uid="uid://dyb2pec6aaxji" path="res://system/ui/description_segments/text_segment.gd" id="4_hxfym"]
+[ext_resource type="Script" uid="uid://d0c4l5ycbx5ue" path="res://system/ui/description_segments/line_break_segment.gd" id="5_6gar6"]
+[ext_resource type="Script" uid="uid://b5tvpmksfnn2p" path="res://system/ui/description_segments/damage_segment.gd" id="6_n77x2"]
+[ext_resource type="Script" uid="uid://cfp2mohxm1c47" path="res://system/ui/description_segments/target_segment.gd" id="7_ni356"]
+[ext_resource type="Script" uid="uid://c2il1bbi1ss1b" path="res://system/utility_ai/utility.gd" id="9_yejm7"]
+[ext_resource type="Script" uid="uid://dodttldcqs87q" path="res://system/utility_ai/utility_entry.gd" id="10_b628y"]
+
+[sub_resource type="Resource" id="Resource_6jo08"]
+script = ExtResource("2_4kf2j")
+amount = 20
+mastery_scaling = 2.0
+metadata/_custom_type_script = "uid://bynvgjn3rbg0e"
+
+[sub_resource type="Resource" id="Resource_loaxk"]
+script = ExtResource("4_hxfym")
+text = "Calls forth a cinder from Cea's flame and scorches the field with a flash of fire."
+metadata/_custom_type_script = "uid://dyb2pec6aaxji"
+
+[sub_resource type="Resource" id="Resource_8uleh"]
+script = ExtResource("5_6gar6")
+metadata/_custom_type_script = "uid://d0c4l5ycbx5ue"
+
+[sub_resource type="Resource" id="Resource_4kf2j"]
+script = ExtResource("4_hxfym")
+text = "Deals"
+metadata/_custom_type_script = "uid://dyb2pec6aaxji"
+
+[sub_resource type="Resource" id="Resource_hxfym"]
+script = ExtResource("6_n77x2")
+base_damage = 20.0
+mastery_scaling = 2.0
+metadata/_custom_type_script = "uid://b5tvpmksfnn2p"
+
+[sub_resource type="Resource" id="Resource_6gar6"]
+script = ExtResource("7_ni356")
+target_mode = 1
+metadata/_custom_type_script = "uid://cfp2mohxm1c47"
+
+[sub_resource type="Resource" id="Resource_ovbp7"]
+script = ExtResource("10_b628y")
+tag = 3
+target_mode = 1
+
+[sub_resource type="Resource" id="Resource_f1d4t"]
+script = ExtResource("10_b628y")
+target_mode = 1
+
+[sub_resource type="Resource" id="Resource_q0xuh"]
+script = ExtResource("9_yejm7")
+utility_entries = Array[ExtResource("10_b628y")]([SubResource("Resource_ovbp7"), SubResource("Resource_f1d4t")])
+considerations = Array[int]([15, 16, 19, 20, 7, 0, 1, 4])
+metadata/_custom_type_script = "uid://c2il1bbi1ss1b"
+
+[resource]
+script = ExtResource("3_muqu3")
+credit = &"Hazarral"
+origin = 1
+action_name = "Ignite"
+action_point_cost = 2
+description_segments = Array[ExtResource("2_tkvp2")]([SubResource("Resource_loaxk"), SubResource("Resource_8uleh"), SubResource("Resource_4kf2j"), SubResource("Resource_hxfym"), SubResource("Resource_6gar6")])
+action_events = Array[ExtResource("1_bgvqv")]([SubResource("Resource_6jo08")])
+utility = SubResource("Resource_q0xuh")
+metadata/_custom_type_script = "uid://doysxg78oub0w"

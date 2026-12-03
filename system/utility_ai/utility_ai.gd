@@ -308,7 +308,8 @@ static func _evaluate_action(actor : Entity, action_index : int, combat_field_st
 		
 		var total := 0.0
 		for i in range(sorted_indices.size()):
-			total += target_scores[sorted_indices[i]] / (i + 1)
+			## ReLU since AoE does not get worse with undesirable targets
+			total += maxf(target_scores[sorted_indices[i]], 0.0) / (i + 1)
 		
 		best_score = total + biases # Add bias exactly once here
 		

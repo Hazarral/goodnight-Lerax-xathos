@@ -1,0 +1,136 @@
+[gd_resource type="Resource" script_class="Action" format=3 uid="uid://btph61taj5u2p"]
+
+[ext_resource type="Script" uid="uid://bph88anu45uoo" path="res://system/actions/action_event.gd" id="1_g1w0i"]
+[ext_resource type="Script" uid="uid://bynvgjn3rbg0e" path="res://system/actions/damage_action_event.gd" id="2_5elnj"]
+[ext_resource type="Script" uid="uid://djb5adhnvhmsn" path="res://system/ui/description_segments/description_segment.gd" id="2_pj2yb"]
+[ext_resource type="Script" uid="uid://doysxg78oub0w" path="res://system/actions/action.gd" id="3_nwtbn"]
+[ext_resource type="Script" uid="uid://dl0omykhmcmxj" path="res://system/actions/apply_dot_action_event.gd" id="3_vswvg"]
+[ext_resource type="Script" uid="uid://dyb2pec6aaxji" path="res://system/ui/description_segments/text_segment.gd" id="5_l8nyg"]
+[ext_resource type="Script" uid="uid://d0c4l5ycbx5ue" path="res://system/ui/description_segments/line_break_segment.gd" id="6_dafak"]
+[ext_resource type="Script" uid="uid://b5tvpmksfnn2p" path="res://system/ui/description_segments/damage_segment.gd" id="7_qy3wj"]
+[ext_resource type="Script" uid="uid://cfp2mohxm1c47" path="res://system/ui/description_segments/target_segment.gd" id="8_0c71d"]
+[ext_resource type="Script" uid="uid://c2vel0thkoyid" path="res://system/ui/description_segments/comma_segment.gd" id="9_gyvhp"]
+[ext_resource type="Script" uid="uid://boalnkb0mp4cw" path="res://system/ui/description_segments/dot_segment.gd" id="10_j4xnj"]
+[ext_resource type="Script" uid="uid://c2il1bbi1ss1b" path="res://system/utility_ai/utility.gd" id="12_t5xeh"]
+[ext_resource type="Script" uid="uid://dodttldcqs87q" path="res://system/utility_ai/utility_entry.gd" id="13_wbjsq"]
+
+[sub_resource type="Resource" id="Resource_3kc7c"]
+script = ExtResource("2_5elnj")
+damage_type = 8
+amount = 20
+mastery_scaling = 2.0
+metadata/_custom_type_script = "uid://bynvgjn3rbg0e"
+
+[sub_resource type="Resource" id="Resource_383c1"]
+script = ExtResource("3_vswvg")
+base_damage = 30.0
+stacks = 3
+duration = 3
+target_mode = 4
+metadata/_custom_type_script = "uid://dl0omykhmcmxj"
+
+[sub_resource type="Resource" id="Resource_gkscv"]
+script = ExtResource("3_vswvg")
+damage_type = 1
+base_damage = 30.0
+stacks = 3
+duration = 3
+target_mode = 4
+metadata/_custom_type_script = "uid://dl0omykhmcmxj"
+
+[sub_resource type="Resource" id="Resource_gdunm"]
+script = ExtResource("5_l8nyg")
+text = "Performs a waltz of Fire and Water from forgotten history, burning and drowning the targets at once with the power of harmony."
+metadata/_custom_type_script = "uid://dyb2pec6aaxji"
+
+[sub_resource type="Resource" id="Resource_gogg1"]
+script = ExtResource("6_dafak")
+metadata/_custom_type_script = "uid://d0c4l5ycbx5ue"
+
+[sub_resource type="Resource" id="Resource_5elnj"]
+script = ExtResource("5_l8nyg")
+text = "Deals"
+metadata/_custom_type_script = "uid://dyb2pec6aaxji"
+
+[sub_resource type="Resource" id="Resource_sx445"]
+script = ExtResource("7_qy3wj")
+damage_type = 8
+base_damage = 20.0
+mastery_scaling = 2.0
+metadata/_custom_type_script = "uid://b5tvpmksfnn2p"
+
+[sub_resource type="Resource" id="Resource_gyvhp"]
+script = ExtResource("8_0c71d")
+target_mode = 1
+metadata/_custom_type_script = "uid://cfp2mohxm1c47"
+
+[sub_resource type="Resource" id="Resource_l8nyg"]
+script = ExtResource("9_gyvhp")
+metadata/_custom_type_script = "uid://c2vel0thkoyid"
+
+[sub_resource type="Resource" id="Resource_dafak"]
+script = ExtResource("5_l8nyg")
+text = "applies"
+metadata/_custom_type_script = "uid://dyb2pec6aaxji"
+
+[sub_resource type="Resource" id="Resource_qy3wj"]
+script = ExtResource("10_j4xnj")
+stacks = 3
+base_damage = 30.0
+duration = 3
+metadata/_custom_type_script = "uid://boalnkb0mp4cw"
+
+[sub_resource type="Resource" id="Resource_0c71d"]
+script = ExtResource("5_l8nyg")
+text = "and"
+metadata/_custom_type_script = "uid://dyb2pec6aaxji"
+
+[sub_resource type="Resource" id="Resource_j4xnj"]
+script = ExtResource("10_j4xnj")
+damage_over_time_type = 1
+stacks = 3
+base_damage = 30.0
+duration = 3
+metadata/_custom_type_script = "uid://boalnkb0mp4cw"
+
+[sub_resource type="Resource" id="Resource_t5xeh"]
+script = ExtResource("5_l8nyg")
+text = "to all targets hit"
+metadata/_custom_type_script = "uid://dyb2pec6aaxji"
+
+[sub_resource type="Resource" id="Resource_bqsre"]
+script = ExtResource("13_wbjsq")
+tag = 3
+target_mode = 1
+
+[sub_resource type="Resource" id="Resource_fi3ys"]
+script = ExtResource("13_wbjsq")
+target_mode = 1
+
+[sub_resource type="Resource" id="Resource_pc4tp"]
+script = ExtResource("13_wbjsq")
+tag = 4
+target_mode = 4
+
+[sub_resource type="Resource" id="Resource_vv3sh"]
+script = ExtResource("13_wbjsq")
+tag = 5
+target_mode = 4
+
+[sub_resource type="Resource" id="Resource_2frm1"]
+script = ExtResource("12_t5xeh")
+utility_entries = Array[ExtResource("13_wbjsq")]([SubResource("Resource_bqsre"), SubResource("Resource_fi3ys"), SubResource("Resource_pc4tp"), SubResource("Resource_vv3sh")])
+considerations = Array[int]([15, 16, 19, 20, 7, 0, 1, 4, 2, 3, 11, 14, 13])
+metadata/_custom_type_script = "uid://c2il1bbi1ss1b"
+
+[resource]
+script = ExtResource("3_nwtbn")
+credit = &"Hazarral"
+origin = 1
+action_name = "Flow of Fire"
+action_point_cost = 2
+cooldown = 4
+description_segments = Array[ExtResource("2_pj2yb")]([SubResource("Resource_gdunm"), SubResource("Resource_gogg1"), SubResource("Resource_5elnj"), SubResource("Resource_sx445"), SubResource("Resource_gyvhp"), SubResource("Resource_l8nyg"), SubResource("Resource_dafak"), SubResource("Resource_qy3wj"), SubResource("Resource_0c71d"), SubResource("Resource_j4xnj"), SubResource("Resource_t5xeh")])
+action_events = Array[ExtResource("1_g1w0i")]([SubResource("Resource_3kc7c"), SubResource("Resource_383c1"), SubResource("Resource_gkscv")])
+utility = SubResource("Resource_2frm1")
+metadata/_custom_type_script = "uid://doysxg78oub0w"

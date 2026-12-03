@@ -343,6 +343,9 @@ static func _high_dot_damage_score(target : Entity, damage_multiplier : float) -
 	var ratio := 0.0
 	## Relative to their effective health
 	for dot_instance_array in active_dots:
+		if not dot_instance_array.has_dot():
+			continue
+		
 		var damage := dot_instance_array.calculate_total_damage() * damage_multiplier
 		var effective_hp := _get_effective_pool(
 			target, 
