@@ -74,7 +74,7 @@ func get_first_targets() -> Array[Entity]:
 func get_damage_types() -> Array[DamageAndDoT.DamageType]:
 	var result : Array[DamageAndDoT.DamageType] = []
 	for action_event in [single_target_action_event] + action_events:
-		if action_event == null:
+		if action_event != single_target_action_event and action_event == null:
 			push_error("get_damage_types(): Uncaught null action event in %s" % action_name)
 			continue
 		
@@ -94,7 +94,7 @@ func get_dot_instances() -> Array[DoTInstance]:
 		return false
 	
 	for action_event in [single_target_action_event] + action_events:
-		if action_event == null:
+		if action_event != single_target_action_event and action_event == null:
 			push_error("get_dot_instances(): Uncaught null action event in %s" % action_name)
 			continue
 		
@@ -116,7 +116,7 @@ func get_buff_and_debuffs() -> Array[BuffAndDebuff]:
 	var result : Array[BuffAndDebuff] = []
 	
 	for action_event in [single_target_action_event] + action_events:
-		if action_event == null:
+		if action_event != single_target_action_event and action_event == null:
 			push_error("get_buff_and_debuffs(): Uncaught null action event in %s" % action_name)
 			continue
 		

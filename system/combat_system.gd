@@ -82,7 +82,7 @@ func initialize_combat(player_side_templates : Array[EntityTemplate], enemy_side
 	var enemy_side : Array[Entity] = []
 	
 	for template in player_side_templates:
-		if template == DRAECHEN_TEMPLATE and template is DraechenTemplate:
+		if template is DraechenTemplate:
 			draechen_player = Draechen.new(template)
 			player_side.append(draechen_player)
 		else:
