@@ -612,7 +612,7 @@ func begin_turn() -> void:
 
 func start_action_phase() -> void:
 	print("%s is starting action phase..." % template.entity_name)
-	if is_player_faction():
+	if is_player_faction() or not GlobalSettings.use_utility_ai:
 		## NOTE: The player will control, nothing special here
 		return
 	

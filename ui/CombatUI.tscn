@@ -5,6 +5,7 @@
 [ext_resource type="Resource" uid="uid://rnqvtjaoiwov" path="res://system/entities/templates/player_side/player_the_draechen.tres" id="4_0ncfs"]
 [ext_resource type="Script" uid="uid://nf30jicvf3ri" path="res://system/entities/entity_template.gd" id="6_rqx7n"]
 [ext_resource type="Resource" uid="uid://bt5owsd6ij6gr" path="res://system/entities/templates/player_side/wwnn/roslum.tres" id="7_bnnle"]
+[ext_resource type="Resource" uid="uid://cbsjjj1ko1moc" path="res://system/entities/templates/enemy_side/fire_world_World_With_No_Name/basic/lust_drunk_demon.tres" id="7_cwnra"]
 [ext_resource type="Resource" uid="uid://bvla4v52rv7w4" path="res://system/entities/templates/enemy_side/fire_world_World_With_No_Name/basic/lust_drunk_wolf.tres" id="7_nsbht"]
 [ext_resource type="PackedScene" uid="uid://bi7f7265qr116" path="res://ui/action_button.tscn" id="8_v1jbt"]
 [ext_resource type="PackedScene" uid="uid://bm0xfhl4g6ngo" path="res://ui/void_bar.tscn" id="9_bnnle"]
@@ -33,7 +34,7 @@ grow_vertical = 2
 theme = ExtResource("1_theme")
 script = ExtResource("2_script")
 player_faction_entity_templates = Array[ExtResource("6_rqx7n")]([ExtResource("4_0ncfs"), ExtResource("7_bnnle")])
-enemy_faction_entity_templates = Array[ExtResource("6_rqx7n")]([ExtResource("7_nsbht")])
+enemy_faction_entity_templates = Array[ExtResource("6_rqx7n")]([ExtResource("7_nsbht"), ExtResource("7_cwnra")])
 
 [node name="Background" type="ColorRect" parent="." unique_id=1394668291]
 layout_mode = 1

@@ -73,7 +73,6 @@ script = ExtResource("11_apo2y")
 amount = 50
 potency_scaling = 2.0
 mastery_scaling = 1.0
-target_faction = 2
 target_mode = 0
 metadata/_custom_type_script = "uid://bynvgjn3rbg0e"
 

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EntityTemplate" format=3 uid="uid://cbsjjj1ko1moc"]
+
+[ext_resource type="Resource" uid="uid://dd5c1u3vrsl8q" path="res://system/entities/templates/enemy_side/fire_world_World_With_No_Name/basic/lust_drunk_demon_ai_profile.tres" id="1_vjjqo"]
+[ext_resource type="Script" uid="uid://doysxg78oub0w" path="res://system/actions/action.gd" id="1_wdjbb"]
+[ext_resource type="Script" uid="uid://nf30jicvf3ri" path="res://system/entities/entity_template.gd" id="2_v0mx4"]
+[ext_resource type="Resource" uid="uid://b0tab5j13xooy" path="res://system/actions/enemy actions/basic/seek_the_void.tres" id="3_ao4wx"]
+[ext_resource type="Resource" uid="uid://btph61taj5u2p" path="res://system/actions/enemy actions/basic/flow_of_fire.tres" id="3_d5s0q"]
+[ext_resource type="Resource" uid="uid://bih7beom31ukx" path="res://system/actions/enemy actions/basic/ignite.tres" id="4_ao4wx"]
+[ext_resource type="Resource" uid="uid://g0gfyafsh524" path="res://system/actions/enemy actions/basic/fireball.tres" id="5_rjdeu"]
+
+[resource]
+script = ExtResource("2_v0mx4")
+credit = &"Hazarral"
+entity_name = "Lust-Drunk Demon"
+ai_profile = ExtResource("1_vjjqo")
+potency = 5
+mastery = 20
+max_hp = 250
+fire_shield = 300
+max_action_point = 4
+starting_action_point = 4
+action_point_regen_per_turn = 2
+innate_actions = Array[ExtResource("1_wdjbb")]([ExtResource("3_d5s0q"), ExtResource("4_ao4wx"), ExtResource("5_rjdeu"), ExtResource("3_ao4wx")])
+metadata/_custom_type_script = "uid://nf30jicvf3ri"

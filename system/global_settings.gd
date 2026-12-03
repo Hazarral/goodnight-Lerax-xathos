@@ -12,3 +12,6 @@ var buff_and_debuff_display_fixed_precision : bool = false
 var buff_and_debuff_display_precision : int = 2:
 	set(value):
 		buff_and_debuff_display_precision = clampi(value, 1, 4)
+
+## Use Utility AI, disable to test manually
+var use_utility_ai : bool = true
