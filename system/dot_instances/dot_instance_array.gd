@@ -6,7 +6,6 @@ var data : Array[DoTInstance]
 func _init(dot_instance : DoTInstance = null) -> void:
 	if dot_instance:
 		add_dot_instance(dot_instance)
-		dot_instance.expired.connect(remove_dot_instance)
 
 func has_dot() -> bool:
 	return not data.is_empty()
@@ -27,7 +26,8 @@ func add_dot_instance(dot_instance : DoTInstance) -> void:
 	if not data.is_empty() and get_dot_type() != DamageAndDoT.get_dot(dot_instance.damage_type):
 		push_error("Cannot add DoTInstance of a different type to this DoTInstanceArray")
 		return
-		
+	
+	dot_instance.expired.connect(remove_dot_instance)
 	data.append(dot_instance)
 
 func remove_dot_instance(dot_instance : DoTInstance) -> void:

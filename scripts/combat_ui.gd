@@ -204,7 +204,7 @@ func _set_inspector(entity : Entity) -> void:
 		if has_dot:
 			var dot_bar : DoTBar = DOT_BAR_SCENE.instantiate()
 			inspector_elemental_dot_list.add_child(dot_bar)
-			dot_bar.setup(entity, entity.active_dots[damage_over_time])
+			dot_bar.setup(entity, entity.get_active_dots()[damage_over_time])
 			dot_bar.render()
 	
 	void_bar.visible = entity.has_void()

@@ -4,6 +4,5 @@
 
 [resource]
 script = ExtResource("1_716wa")
-bias_damage_player = 2.0
 weight_total_dot_dealt = 2.0
 metadata/_custom_type_script = "uid://drfr6qp8erlfl"
