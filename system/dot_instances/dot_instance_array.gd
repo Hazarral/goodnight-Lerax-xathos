@@ -12,7 +12,7 @@ func has_dot() -> bool:
 
 func get_dot_type() -> DamageAndDoT.DoT:
 	## NOTE: Will crash if used on empty data
-	assert(not data.is_empty(), "Empty data in DoTInstanceArray!")
+	assert(has_dot(), "Empty data in DoTInstanceArray!")
 	return DamageAndDoT.get_dot(data.front().damage_type)
 
 func get_instance_count() -> int:
@@ -27,8 +27,8 @@ func add_dot_instance(dot_instance : DoTInstance) -> void:
 		push_error("Cannot add DoTInstance of a different type to this DoTInstanceArray")
 		return
 	
-	dot_instance.expired.connect(remove_dot_instance)
 	data.append(dot_instance)
+	dot_instance.expired.connect(remove_dot_instance)
 
 func remove_dot_instance(dot_instance : DoTInstance) -> void:
 	data.erase(dot_instance)
@@ -63,11 +63,9 @@ func get_highest_mastery() -> int:
 	return max_mastery
 
 func tick_down() -> void:
-	var data_snapshot := data.duplicate(false)
-	for dot_instance in data_snapshot:
-		if dot_instance not in data:
-			continue
-		dot_instance.tick_down()
+	## Reversed iteration for safe erasure
+	for i in range(data.size() - 1, -1, -1):
+		data[i].tick_down()
 
 func resolve_damage(target : Entity, has_current : bool) -> void:
 	var is_current := get_dot_type() == DamageAndDoT.DoT.CURRENT

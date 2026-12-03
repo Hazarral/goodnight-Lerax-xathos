@@ -68,8 +68,9 @@ func remove_status_effect(effect : StatusEffect) -> void:
 	if effect not in effects:
 		return
 	
-	remove_effect_hooks(effect)
+	## Immediately invalidate hook execution first, then clean up
 	effects.erase(effect)
+	remove_effect_hooks(effect)
 	
 	var combat_log_entry := StatusEffectRemovedCombatLogEntry.new(
 		CombatSystem.get_turn_counter(),

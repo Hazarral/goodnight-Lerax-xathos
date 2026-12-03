@@ -28,12 +28,9 @@ func has_buff_and_debuff(buff_and_debuff : BuffAndDebuff) -> bool:
 	return false
 
 func tick_down() -> void:
-	var all_buffs_and_debuffs_snapshot := all_buffs_and_debuffs.duplicate(false)
-	for buff_and_debuff in all_buffs_and_debuffs_snapshot:
-		if buff_and_debuff not in all_buffs_and_debuffs:
-			continue
-		
-		buff_and_debuff.tick_down()
+	## Reversed traversal is simpler
+	for i in range(all_buffs_and_debuffs.size() - 1, -1, -1):
+		all_buffs_and_debuffs[i].tick_down()
 
 func compute_health(base : float) -> float:
 	var additive_sum := 0.0
