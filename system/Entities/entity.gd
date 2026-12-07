@@ -351,7 +351,7 @@ func take_damage(damage_type : DamageAndDoT.DamageType, incoming_damage : float,
 			
 			_resolve_shield_break(damage_type, was_broken_before)
 			
-			var surplus = incoming_damage - damage_to_shield
+			var surplus = real_damage - damage_to_shield
 			if surplus > 0:
 				_reduce_hp(damage_type, surplus, ignore_shield)
 			

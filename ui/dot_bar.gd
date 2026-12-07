@@ -111,10 +111,11 @@ func _add_special_effect_detail_to_header(instance_array : DoTInstanceArray) -> 
 			]
 		DamageAndDoT.DoT.BLEED:
 			var healing_reduction_percent := DamageAndDoT.get_bleed_healing_reduction(highest_mastery, true)
+			var healing_damage_percent := DamageAndDoT.get_bleed_healing_rupture_percentage(highest_mastery, true)
 			var raw_damage := DamageAndDoT.get_bleed_anti_heal_flat_damage_bonus(highest_potency, all_stacks_count)
 			bonus_text = BLEED_HEALING_REDUCTION_EFFECTIVENESS_DETAIL % minf(100.0, healing_reduction_percent)
 			bonus_text += BLEED_ANTI_HEAL_DAMAGE_DETAIL % [
-				healing_reduction_percent,
+				healing_damage_percent,
 				raw_damage
 			]
 		DamageAndDoT.DoT.CRUMBLE:

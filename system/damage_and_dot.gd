@@ -107,6 +107,7 @@ const POISON_BASE_ATTRITION_EXPLOSION_EFFECTIVENESS := 30.0
 const POISON_ATTRITION_EXPLOSION_MASTERY_COEFFICIENT := 0.2
 
 const BLEED_HEALING_REDUCTION_MASTERY_COEFFICIENT := 0.5
+const BLEED_RUPTURE_HEALING_DAMAGE_MASTERY_COEFFICIENT := 0.2
 const BLEED_BONUS_FLAT_DAMAGE_POTENCY_COEFFICIENT := 1.5
 const BLEED_BONUS_FLAT_DAMAGE_STACKS_COEFFICIENT := 10.0
 const BLEED_RUPTURE_DAMAGE_CAP_COEFFICIENT := 10.0
@@ -278,13 +279,20 @@ static func get_bleed_healing_reduction(mastery : int, use_percent : bool = fals
 	
 	return value / 100.0
 
+static func get_bleed_healing_rupture_percentage(mastery : int, use_percent : bool = false) -> float:
+	var value := (BLEED_RUPTURE_HEALING_DAMAGE_MASTERY_COEFFICIENT * mastery)
+	if use_percent:
+		return value;
+	
+	return value / 100.0
+
 static func get_bleed_anti_heal_flat_damage_bonus(potency : int, stacks : int) -> float:
 	return BLEED_BONUS_FLAT_DAMAGE_POTENCY_COEFFICIENT * potency + BLEED_BONUS_FLAT_DAMAGE_STACKS_COEFFICIENT * stacks
 
 static func get_bleed_anti_heal_damage(total_bleed_damage : float, total_healing : float, mastery : int, potency : int, stacks : int) -> float:
 	return minf(
 		BLEED_RUPTURE_DAMAGE_CAP_COEFFICIENT * total_bleed_damage, 
-		total_healing * get_bleed_healing_reduction(mastery) + get_bleed_anti_heal_flat_damage_bonus(potency, stacks)
+		total_healing * get_bleed_healing_rupture_percentage(mastery) + get_bleed_anti_heal_flat_damage_bonus(potency, stacks)
 	)
 
 ## CRUMBLE
