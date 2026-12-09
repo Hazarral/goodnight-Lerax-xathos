@@ -60,3 +60,7 @@ Combat 1.0:
 - Buffs and debuffs (Stat modifiers, though the code says BuffAndDebuff)
 - Actual encounters and content (enemies, recruits, actions)
 - Runes (Will be considered, they are implemented as status effects or stat modifiers)
+
+## License
+Developed using Godot Engine.
+https://godotengine.org/license
