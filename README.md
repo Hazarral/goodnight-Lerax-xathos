@@ -8,6 +8,9 @@ This is a turn-based, text-based fantasy RPG where you are a Warlock of Death lo
 In more details, you are The Drächen (also spelled Draechen), a male dragon, a Warlock of Death, and Evernight's lover. Evernight is the Primordial Void, Death, The Axiom of Loss, he goes by many names. Your enemy is Lerax-xathos die Traumpest (aka The Plague of Dreams), who has been tainting 8 worlds. You only have 7 days to live initially, but killing will grant you more time, and there is a 1 centillion years reward from Evernight on slaying Lerax-xathos.
 
 ## Pitch (Text trailer, basically)
+<details>
+<summary><b>Open pitch</b></summary>
+  
 You are The Drächen, a proud, old, battle-hardened dragon, who soars the sky as well as he scales mountains with his strides.
 
 You have long abandoned your name, as your new name is given to you by your dear Patron and lover: Evernight, Death, The Primordial Void.
@@ -43,6 +46,14 @@ And so, you set off to chase Lerax-xathos die Traumpest, crossing paths with 8 w
 And at the end of your journey, a crude mockery of Nonexistence: Folasso, the home of the Plague of Dreams, die Traumpest. There, Lerax-xathos cowers in fear, as he is nothing more than a parasite.
 
 There, you shall wish him, "Goodnight, Lerax-xathos"
+</details>
+
+## Download
+Download the 4 files:
+- License (GODOT_LICENSE)
+- .exe game
+- .exe game with console
+- .pck (this is data)
 
 ## Features
 Combat 1.0:
