@@ -23,10 +23,26 @@ var _entity_name_counter : Dictionary[String, int] = {}
 const _ROMAN_VALUES : Array[int] = [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1]
 const _ROMAN_SYMBOLS : Array[String] = ["M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"]
 
+## Status effect registry here
+var status_effect_registry : Array[StatusEffect]
+
 func reset() -> void:
+	for i in range(status_effect_registry.size() - 1, -1, -1):
+		_unregister_hooks_from_all_entities(status_effect_registry[i])
+		status_effect_registry.remove_at(i)
+	
+	for entity in _get_all_entities_on_field():
+		entity.clear()
+	
 	ally_on_field.clear()
 	enemy_on_field.clear()
+	
+	for entity in enemy_reinforcement:
+		entity.clear()
 	enemy_reinforcement.clear()
+	
+	for combat_event in _combat_event_queue:
+		combat_event.clear()
 	_combat_event_queue.clear()
 	
 	turn_order.clear()
@@ -160,6 +176,7 @@ func add_reinforcement_to_field() -> void:
 		_register_or_increment_entity_name(entity.template.entity_name)
 		entity.display_suffix = _entity_name_counter[entity.template.entity_name]
 		
+		_register_hooks_for_reinforcement(entity)
 		EventBus.backfill_reinforcement.emit(entity)
 
 func backfill_reinforcements() -> void:
@@ -231,7 +248,7 @@ func is_combat_over() -> bool:
 
 func end_combat() -> void:
 	var current_turn_counter := turn_counter
-	reset()
+	reset.call_deferred()
 	var combat_log_entry := CombatEndedCombatLogEntry.new(
 		current_turn_counter,
 		null,
@@ -312,3 +329,41 @@ func get_highest_enemy_potency_and_mastery() -> EncounterPotencyAndMastery:
 		highest_mastery = maxi(highest_mastery, enemy.get_mastery())
 	
 	return EncounterPotencyAndMastery.new(highest_potency, highest_mastery)
+
+## Status effect stuff below
+
+func _get_all_entities_on_field() -> Array[Entity]:
+	return ally_on_field + enemy_on_field
+
+func register_status_effect(status_effect : StatusEffect) -> void:
+	## Requires this to be unique
+	if not status_effect in status_effect_registry:
+		status_effect_registry.append(status_effect)
+		print("COMBAT SYSTEM: status effect % registered" % status_effect.effect_name)
+		
+		# Hook immediately, each entity is registered at most once, tracked by the status effect, queried by the entity
+		_register_hooks_to_all_entities(status_effect)
+
+func remove_status_effect(status_effect : StatusEffect) -> void:
+	status_effect_registry.erase(status_effect)
+	_unregister_hooks_from_all_entities(status_effect)
+
+func _register_hooks_for_reinforcement(entity : Entity) -> void:
+	for status_effect in status_effect_registry:
+		if !status_effect.observes(entity):
+			continue
+		
+		entity.register_status_effect_hooks(status_effect)
+
+func _register_hooks_to_all_entities(status_effect : StatusEffect) -> void:
+	assert(status_effect in status_effect_registry, "Status effect %s not found in registry!" % status_effect.effect_name)
+	print("COMBAT SYSTEM: status effect % is registering hooks!" % status_effect.effect_name)
+	for entity in _get_all_entities_on_field():
+		print("COMBAT SYSTEM: %s - %s observes = %s " % [status_effect.effect_name, entity.get_entity_name_with_suffix(), status_effect.observes(entity)])
+		if status_effect.observes(entity):
+			entity.register_status_effect_hooks(status_effect)
+
+func _unregister_hooks_from_all_entities(status_effect : StatusEffect) -> void:
+	## Unconditional removal, it is safe
+	for entity in _get_all_entities_on_field():
+		entity.remove_status_effect_hooks(status_effect)

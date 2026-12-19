@@ -4,7 +4,6 @@
 
 [resource]
 script = ExtResource("1_20fdt")
-effect_name = "Void-Charged"
+effect_name = "Void Charged"
 default_duration = 2
-description = "[overidden in get_description()]"
 metadata/_custom_type_script = "uid://c2vmk8gyswkqx"

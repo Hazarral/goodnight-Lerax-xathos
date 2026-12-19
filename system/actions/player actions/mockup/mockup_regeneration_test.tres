@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="Action" format=3 uid="uid://csnl35skn4ynu"]
+
+[ext_resource type="Script" uid="uid://bph88anu45uoo" path="res://system/actions/action_event.gd" id="1_srxlt"]
+[ext_resource type="Script" uid="uid://djb5adhnvhmsn" path="res://system/ui/description_segments/description_segment.gd" id="2_0xhpt"]
+[ext_resource type="Script" uid="uid://b5etb2vg83gh1" path="res://system/actions/apply_status_effect_action_event.gd" id="2_hrbd7"]
+[ext_resource type="Script" uid="uid://doysxg78oub0w" path="res://system/actions/action.gd" id="3_ovy1l"]
+[ext_resource type="Script" uid="uid://x3uk4u3duw0u" path="res://system/status_effects/status_effect.gd" id="3_ukbk2"]
+[ext_resource type="Resource" uid="uid://xaey3do5d1rs" path="res://system/status_effects/instances/mockup/mock_regeneration.tres" id="4_hrbd7"]
+[ext_resource type="Script" uid="uid://dyb2pec6aaxji" path="res://system/ui/description_segments/text_segment.gd" id="6_5da1q"]
+[ext_resource type="Script" uid="uid://c2il1bbi1ss1b" path="res://system/utility_ai/utility.gd" id="8_s5ojw"]
+[ext_resource type="Script" uid="uid://dodttldcqs87q" path="res://system/utility_ai/utility_entry.gd" id="9_fcxu8"]
+
+[sub_resource type="Resource" id="Resource_qrbr5"]
+script = ExtResource("2_hrbd7")
+status_effects = Array[ExtResource("3_ukbk2")]([ExtResource("4_hrbd7")])
+target_mode = 2
+metadata/_custom_type_script = "uid://b5etb2vg83gh1"
+
+[sub_resource type="Resource" id="Resource_epo7o"]
+script = ExtResource("6_5da1q")
+text = "Test the mockup regeneration status effect"
+metadata/_custom_type_script = "uid://dyb2pec6aaxji"
+
+[sub_resource type="Resource" id="Resource_xtpmh"]
+script = ExtResource("9_fcxu8")
+tag = 2
+target_mode = 2
+
+[sub_resource type="Resource" id="Resource_cn7hm"]
+script = ExtResource("9_fcxu8")
+tag = 14
+target_mode = 2
+
+[sub_resource type="Resource" id="Resource_hrbd7"]
+script = ExtResource("8_s5ojw")
+utility_entries = Array[ExtResource("9_fcxu8")]([SubResource("Resource_xtpmh"), SubResource("Resource_cn7hm")])
+considerations = Array[int]([15, 16, 19, 20, 7])
+metadata/_custom_type_script = "uid://c2il1bbi1ss1b"
+
+[resource]
+script = ExtResource("3_ovy1l")
+credit = &"Hazarral"
+action_name = "Mockup Regeneration Test"
+cooldown = 3
+description_segments = Array[ExtResource("2_0xhpt")]([SubResource("Resource_epo7o")])
+action_events = Array[ExtResource("1_srxlt")]([SubResource("Resource_qrbr5")])
+utility = SubResource("Resource_hrbd7")
+metadata/_custom_type_script = "uid://doysxg78oub0w"

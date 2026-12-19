@@ -63,6 +63,9 @@ extends Resource
 var owner : Entity
 signal buff_and_debuff_expired(buff_and_debuff : BuffAndDebuff)
 
+func clear() -> void:
+	owner = null
+
 func get_packed_shields_additive() -> PackedFloat32Array:
 	return _pack_shields([
 		fire_shield_additive, water_shield_additive, wind_shield_additive, poison_shield_additive,

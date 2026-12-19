@@ -5,9 +5,21 @@ extends Resource
 @export var default_duration : int = -1
 @export_multiline var description : String
 
-var owner : Entity       # who the effect lives on — ticks, gets cleansed, shows in their status bar
-var source : Entity      # who caused/casts it — Potency/Mastery source, authority for resolution
-var stacks : int
+var owner : Entity						# who the effect lives on - ticks, gets cleansed, shows in their status bar
+var source : Entity						# who caused/casts it - Potency/Mastery source, authority for resolution
+
+enum ObservedEntityType {
+	SELF,	# Refer to owner, not source
+	PLAYERS,
+	PLAYERS_EXCLUDE_SELF,
+	ENEMIES,
+	ENEMIES_EXCLUDE_SELF,
+	ALL,
+	ALL_EXCLUDE_SELF
+}
+@export var observed_entity_type : ObservedEntityType = ObservedEntityType.SELF
+var observed_entities : Array[Entity] = []
+
 var is_permanent : bool
 var _is_expired := false
 
@@ -22,6 +34,11 @@ signal status_expired(status_effect : StatusEffect)
 signal status_purged(status_effect : StatusEffect)
 
 @abstract func register_hooks(manager : StatusEffectManager) -> void
+
+func clear() -> void:
+	owner = null
+	source = null
+	observed_entities.clear()
 
 func get_description() -> String:
 	return description
@@ -41,10 +58,41 @@ func _expire() -> void:
 func _purged() -> void:
 	status_purged.emit(self)
 
-# StatusEffect base
+# What happens on application, given target and caster
 func on_applied(_target : Entity, _caster : Entity) -> void:
 	pass
 
-# StatusEffect base
+# Should this effect attach to caster, or target?
 func attaches_to_caster() -> bool:
 	return false
+
+# Filter if this entity should be observed
+func observes(entity : Entity) -> bool:
+	match observed_entity_type:
+		ObservedEntityType.SELF:
+			return entity == owner
+		ObservedEntityType.PLAYERS:
+			return entity.is_player_faction()
+		ObservedEntityType.PLAYERS_EXCLUDE_SELF:
+			return entity.is_player_faction() and entity != owner 
+		ObservedEntityType.ENEMIES:
+			return !entity.is_player_faction()
+		ObservedEntityType.ENEMIES_EXCLUDE_SELF:
+			return !entity.is_player_faction() and entity != owner
+		ObservedEntityType.ALL:
+			return true
+		ObservedEntityType.ALL_EXCLUDE_SELF:
+			return entity != owner
+		_:
+			return false
+
+## The functions below are called by entity
+func is_observing(entity : Entity) -> bool:
+	return observed_entities.has(entity)	
+
+func add_observation(entity : Entity) -> void:
+	if not is_observing(entity):
+		observed_entities.append(entity)
+
+func remove_observation(entity : Entity) -> void:
+	observed_entities.erase(entity)

@@ -13,11 +13,10 @@
 [ext_resource type="Script" uid="uid://c2il1bbi1ss1b" path="res://system/utility_ai/utility.gd" id="11_bouiv"]
 [ext_resource type="Script" uid="uid://dodttldcqs87q" path="res://system/utility_ai/utility_entry.gd" id="12_uxw47"]
 
-[sub_resource type="Resource" id="Resource_uswrw"]
+[sub_resource type="Resource" id="Resource_cwnra"]
 script = ExtResource("2_jnf5m")
 status_effects = Array[ExtResource("3_6t233")]([ExtResource("4_jnf5m")])
-target_state = 2
-target_faction = 2
+target_mode = 2
 metadata/_custom_type_script = "uid://b5etb2vg83gh1"
 
 [sub_resource type="Resource" id="Resource_6t233"]
@@ -70,6 +69,6 @@ origin = 1
 action_name = "Ashen Flame Demo"
 cooldown = 2
 description_segments = Array[ExtResource("2_hj8px")]([SubResource("Resource_6t233"), SubResource("Resource_6d3hc"), SubResource("Resource_leou4"), SubResource("Resource_7yup0"), SubResource("Resource_oai2f")])
-action_events = Array[ExtResource("1_vmo07")]([SubResource("Resource_uswrw")])
+action_events = Array[ExtResource("1_vmo07")]([SubResource("Resource_cwnra")])
 utility = SubResource("Resource_a3xx6")
 metadata/_custom_type_script = "uid://doysxg78oub0w"
