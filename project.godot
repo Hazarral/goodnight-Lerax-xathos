@@ -34,7 +34,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/project-time-tracker/plugin.cfg")
+enabled=PackedStringArray("res://addons/copy-full-stack-trace/plugin.cfg", "res://addons/project-time-tracker/plugin.cfg")
 
 [input]
 

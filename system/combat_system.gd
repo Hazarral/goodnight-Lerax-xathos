@@ -31,9 +31,18 @@ func reset() -> void:
 		_unregister_hooks_from_all_entities(status_effect_registry[i])
 		status_effect_registry.remove_at(i)
 	
+	for entity in _get_all_entities_on_field():
+		entity.clear()
+	
 	ally_on_field.clear()
 	enemy_on_field.clear()
+	
+	for entity in enemy_reinforcement:
+		entity.clear()
 	enemy_reinforcement.clear()
+	
+	for combat_event in _combat_event_queue:
+		combat_event.clear()
 	_combat_event_queue.clear()
 	
 	turn_order.clear()
@@ -239,7 +248,7 @@ func is_combat_over() -> bool:
 
 func end_combat() -> void:
 	var current_turn_counter := turn_counter
-	reset()
+	reset.call_deferred()
 	var combat_log_entry := CombatEndedCombatLogEntry.new(
 		current_turn_counter,
 		null,

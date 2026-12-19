@@ -35,6 +35,11 @@ signal status_purged(status_effect : StatusEffect)
 
 @abstract func register_hooks(manager : StatusEffectManager) -> void
 
+func clear() -> void:
+	owner = null
+	source = null
+	observed_entities.clear()
+
 func get_description() -> String:
 	return description
 

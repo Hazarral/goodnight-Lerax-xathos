@@ -3,6 +3,11 @@ extends RefCounted
 
 var all_buffs_and_debuffs : Array[BuffAndDebuff]
 
+func clear() -> void:
+	for buff_and_debuff in all_buffs_and_debuffs:
+		buff_and_debuff.clear()
+	all_buffs_and_debuffs.clear()
+
 func get_all_buff_and_debuffs() -> Array[BuffAndDebuff]:
 	return all_buffs_and_debuffs
 

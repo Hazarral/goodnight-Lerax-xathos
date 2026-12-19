@@ -68,6 +68,20 @@ func _init(base_template : EntityTemplate, p_magnification : float = 1.0) -> voi
 	
 	_check_innate_action_cost()
 
+func clear() -> void:
+	for dot_instance_array in active_dots:
+		dot_instance_array.clear()
+	active_dots.clear()
+	
+	void_instance = null
+	
+	for known_action in known_actions:
+		known_action.clear()
+	known_actions.clear()
+	
+	status_effect_manager.clear()
+	buff_and_debuff_manager.clear()
+
 func _check_innate_action_cost() -> void:
 	for action in template.innate_actions:
 		assert(

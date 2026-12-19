@@ -10,6 +10,11 @@ func _init() -> void:
 	for checkpoint in StatusEffectPriorityList.CheckpointType.values():
 		_hooks[checkpoint] = [] as Array[HookBinding]
 
+func clear() -> void:
+	for effect in effects:
+		effect.clear()
+	effects.clear()
+
 func get_status_effects() -> Array[StatusEffect]:
 	return effects
 

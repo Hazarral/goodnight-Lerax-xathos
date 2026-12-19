@@ -11,4 +11,8 @@ func _init(p_source : Entity, p_target : Entity) -> void:
 	source = p_source
 	target = p_target
 
+func clear() -> void:
+	source = null
+	target = null
+
 @abstract func resolve() -> void
