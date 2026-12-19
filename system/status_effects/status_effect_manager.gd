@@ -27,8 +27,9 @@ func remove_effect_hooks(effect: StatusEffect) -> void:
 func execute_effect_hooks(type: StatusEffectPriorityList.CheckpointType, context : CheckpointContext) -> void:
 	var hooks_snapshot := _hooks[type].duplicate(false)
 	for hook : HookBinding in hooks_snapshot:
-		if hook.source_effect != null and hook.source_effect not in effects:
-			continue  # this effect was removed earlier in this same pass
+		if hook not in _hooks[type]:
+			continue
+		
 		hook.execute.call(context)
 
 func apply_status_effect(effect : StatusEffect, caster : Entity, chosen_target : Entity) -> void:
@@ -38,7 +39,10 @@ func apply_status_effect(effect : StatusEffect, caster : Entity, chosen_target :
 			existing.duration = existing.default_duration
 		return
 	
+	# Register this specific effect instance to the system so we can auto hook
 	effects.append(effect)
+	CombatSystem.register_status_effect(effect)
+	
 	# No longer register hook to self automatically
 	effect.on_applied(chosen_target, caster)
 	effect.status_expired.connect(remove_status_effect)
@@ -68,9 +72,10 @@ func remove_status_effect(effect : StatusEffect) -> void:
 	if effect not in effects:
 		return
 	
-	## Immediately invalidate hook execution first, then clean up
+	# Immediately invalidate hook execution first, then clean up
+	# This removes it from the registry entirely, no observation cleanup needed
 	effects.erase(effect)
-	remove_effect_hooks(effect)
+	CombatSystem.remove_status_effect(effect)
 	
 	var combat_log_entry := StatusEffectRemovedCombatLogEntry.new(
 		CombatSystem.get_turn_counter(),

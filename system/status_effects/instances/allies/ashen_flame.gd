@@ -12,6 +12,9 @@ func _init() -> void:
 	
 	is_permanent = true
 
+func attaches_to_caster() -> bool:
+	return true
+
 ## This is Roslum's Tier 3 passive
 func register_hooks(manager : StatusEffectManager) -> void:
 	manager.register_hook(
@@ -20,6 +23,7 @@ func register_hooks(manager : StatusEffectManager) -> void:
 	)
 
 func _apply_burn(_context : TurnEndContext) -> void:
+	print("Ashen Flame is applying burn...")
 	var targets := CombatSystem.get_valid_targets(ActionEvent.TargetFaction.ENEMY, ActionEvent.TargetState.ALL)
 	for target in targets:
 		var burn_instance := BurnInstance.new(source, target, DamageAndDoT.DamageType.FIRE, BURN_BASE_DAMAGE, BURN_STACKS, BURN_DURATION)

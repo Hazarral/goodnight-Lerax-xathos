@@ -13,6 +13,7 @@ func resolve(source : Entity, inherited_targets : Array[Entity], _potency : int,
 	
 	for entity : Entity in targets:
 		for effect in status_effects:
+			print("Working for %s" % effect.effect_name)
 			var attach_to := source if effect.attaches_to_caster() else entity
 			attach_to.apply_status_effect(effect, source, entity)
 	

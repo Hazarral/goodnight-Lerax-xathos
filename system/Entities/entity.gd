@@ -276,14 +276,14 @@ func is_player_faction() -> bool:
 
 func apply_dot(dot_instance : DoTInstance) -> void:
 	active_dots[dot_instance.damage_type].add_dot_instance(dot_instance)
-	if current_state != State.DEAD:
-		var combat_log_entry := DoTAfflictionCombatLogEntry.new(
-			CombatSystem.get_turn_counter(),
-			self,
-			"Affliction: Elemental DoT Affliction",
-			dot_instance.duplicate()
-		)
-		CombatLog.register(combat_log_entry)
+	
+	var combat_log_entry := DoTAfflictionCombatLogEntry.new(
+		CombatSystem.get_turn_counter(),
+		self,
+		"Affliction: Elemental DoT Affliction",
+		dot_instance.duplicate()
+	)
+	CombatLog.register(combat_log_entry)
 
 func apply_void(stacks : int) -> void:
 	## NOTE: Technically is_plahyer_faction can never change, and must be opposite to this entity	
@@ -1032,9 +1032,11 @@ func _resolve_void() -> void:
 	CombatLog.register(void_escalate_log_entry)
 
 func apply_status_effect(effect : StatusEffect, caster : Entity, chosen_target : Entity) -> void:
+	## NOTE: removal of status effect is either through expired or purged signals, which gets handled by StatusEffectManager automatically
 	var instance := effect.duplicate(true)
 	instance.owner = self          # self is now correctly whoever get_attachment_entity picked
 	instance.source = caster
+	
 	status_effect_manager.apply_status_effect(instance, caster, chosen_target)
 	
 	var combat_log_entry := StatusEffectAppliedCombatLogEntry.new(
@@ -1045,9 +1047,6 @@ func apply_status_effect(effect : StatusEffect, caster : Entity, chosen_target :
 	)
 	CombatLog.register(combat_log_entry)
 
-func remove_status_effect(effect : StatusEffect) -> void:
-	status_effect_manager.remove_status_effect(effect)
-
 func get_status_effects() -> Array[StatusEffect]:
 	return status_effect_manager.get_status_effects().duplicate(true)
 
@@ -1055,10 +1054,16 @@ func _resolve_status_effect_tick_down() -> void:
 	status_effect_manager.tick_down(self)
 
 func register_status_effect_hooks(status_effect : StatusEffect) -> void:
+	if status_effect.is_observing(self):
+		return
+	
+	# This is the problematic line, register_hooks is NOT idempotent, should not be called twice
 	status_effect.register_hooks(status_effect_manager)
+	status_effect.add_observation(self)
 
 func remove_status_effect_hooks(status_effect : StatusEffect) -> void:
 	status_effect_manager.remove_effect_hooks(status_effect)
+	status_effect.remove_observation(self)
 
 func _recompute_all_stats_preserving_percent(hp_percent: float, shield_percents: PackedFloat32Array) -> void:
 	current_hp = ceili(hp_percent * get_max_hp())

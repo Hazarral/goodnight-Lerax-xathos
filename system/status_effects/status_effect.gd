@@ -18,6 +18,7 @@ enum ObservedEntityType {
 	ALL_EXCLUDE_SELF
 }
 @export var observed_entity_type : ObservedEntityType = ObservedEntityType.SELF
+var observed_entities : Array[Entity] = []
 
 var is_permanent : bool
 var _is_expired := false
@@ -79,3 +80,14 @@ func observes(entity : Entity) -> bool:
 			return entity != owner
 		_:
 			return false
+
+## The functions below are called by entity
+func is_observing(entity : Entity) -> bool:
+	return observed_entities.has(entity)	
+
+func add_observation(entity : Entity) -> void:
+	if not is_observing(entity):
+		observed_entities.append(entity)
+
+func remove_observation(entity : Entity) -> void:
+	observed_entities.erase(entity)
