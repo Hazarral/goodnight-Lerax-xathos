@@ -13,7 +13,7 @@ func _init() -> void:
 func get_status_effects() -> Array[StatusEffect]:
 	return effects
 
-func register_hook(type: StatusEffectPriorityList.CheckpointType, binding: HookBinding) -> void:
+func register_hook(type : StatusEffectPriorityList.CheckpointType, binding : HookBinding) -> void:
 	_hooks[type].append(binding)
 	_hooks[type].sort_custom(StatusEffectPriorityList.compare_priority)
 
@@ -39,7 +39,7 @@ func apply_status_effect(effect : StatusEffect, caster : Entity, chosen_target :
 		return
 	
 	effects.append(effect)
-	effect.register_hooks(self)
+	# No longer register hook to self automatically
 	effect.on_applied(chosen_target, caster)
 	effect.status_expired.connect(remove_status_effect)
 	effect.status_purged.connect(remove_status_effect)

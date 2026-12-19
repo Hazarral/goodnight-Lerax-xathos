@@ -1054,6 +1054,12 @@ func get_status_effects() -> Array[StatusEffect]:
 func _resolve_status_effect_tick_down() -> void:
 	status_effect_manager.tick_down(self)
 
+func register_status_effect_hooks(status_effect : StatusEffect) -> void:
+	status_effect.register_hooks(status_effect_manager)
+
+func remove_status_effect_hooks(status_effect : StatusEffect) -> void:
+	status_effect_manager.remove_effect_hooks(status_effect)
+
 func _recompute_all_stats_preserving_percent(hp_percent: float, shield_percents: PackedFloat32Array) -> void:
 	current_hp = ceili(hp_percent * get_max_hp())
 	current_potency = get_potency()
