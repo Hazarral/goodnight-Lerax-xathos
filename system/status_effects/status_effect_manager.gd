@@ -46,7 +46,7 @@ func apply_status_effect(effect : StatusEffect, caster : Entity, chosen_target :
 	
 	# Register this specific effect instance to the system so we can auto hook
 	effect.reset_duration()
-	print("%s has duration %d, is permanent = %s" % [effect.effect_name, effect.duration, effect.is_permanent])
+	# print("%s has duration %d, is permanent = %s" % [effect.effect_name, effect.duration, effect.is_permanent])
 	effects.append(effect)
 	CombatSystem.register_status_effect(effect)
 	
