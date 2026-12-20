@@ -23,7 +23,6 @@ func register_hooks(manager : StatusEffectManager) -> void:
 	)
 
 func _apply_burn(_context : TurnEndContext) -> void:
-	print("Ashen Flame is applying burn...")
 	var targets := CombatSystem.get_valid_targets(ActionEvent.TargetFaction.ENEMY, ActionEvent.TargetState.ALL)
 	for target in targets:
 		var burn_instance := BurnInstance.new(source, target, DamageAndDoT.DamageType.FIRE, BURN_BASE_DAMAGE, BURN_STACKS, BURN_DURATION)
