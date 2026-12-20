@@ -14,6 +14,10 @@ func _init(p_action : Action, p_source : Entity) -> void:
 		if seg is DamageSegment or seg is HealSegment:
 			seg.set_source(source)
 
+func clear() -> void:
+	action = null
+	source = null
+
 func get_action_name() -> String:
 	return action.action_name
 

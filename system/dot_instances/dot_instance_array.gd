@@ -7,6 +7,9 @@ func _init(dot_instance : DoTInstance = null) -> void:
 	if dot_instance:
 		add_dot_instance(dot_instance)
 
+func clear() -> void:
+	data.clear()
+
 func has_dot() -> bool:
 	return not data.is_empty()
 

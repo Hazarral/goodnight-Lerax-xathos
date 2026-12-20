@@ -4,7 +4,7 @@ extends Resource
 @export var buff_and_debuff_name : StringName = ""
 
 @export_group("Duration and permanence")
-@export var duration : int = 0
+@export_range(1, 999, 1, "or_greater") var duration : int = 0
 @export var is_permanent : bool = false
 
 ## Health
@@ -62,6 +62,9 @@ extends Resource
 
 var owner : Entity
 signal buff_and_debuff_expired(buff_and_debuff : BuffAndDebuff)
+
+func clear() -> void:
+	owner = null
 
 func get_packed_shields_additive() -> PackedFloat32Array:
 	return _pack_shields([

@@ -12,6 +12,9 @@ func _init() -> void:
 	
 	is_permanent = true
 
+func attaches_to_caster() -> bool:
+	return true
+
 ## This is Roslum's Tier 3 passive
 func register_hooks(manager : StatusEffectManager) -> void:
 	manager.register_hook(
