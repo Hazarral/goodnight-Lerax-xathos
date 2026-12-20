@@ -14,9 +14,6 @@ func register_hooks(manager : StatusEffectManager) -> void:
 		HookBinding.new(self, 0, _heal)
 	)
 
-func on_applied(_target : Entity, _caster : Entity) -> void:
-	duration = default_duration
-
 func _heal(_context : TurnEndContext) -> void:
 	print("MockRegeneration triggered")
 	CombatSystem.register_combat_event(

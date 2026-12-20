@@ -45,6 +45,7 @@ func apply_status_effect(effect : StatusEffect, caster : Entity, chosen_target :
 		return
 	
 	# Register this specific effect instance to the system so we can auto hook
+	effect.reset_duration()
 	effects.append(effect)
 	CombatSystem.register_status_effect(effect)
 	

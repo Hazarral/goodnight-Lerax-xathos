@@ -14,6 +14,10 @@ func _init() -> void:
 		StatusEffectPriorityList.CheckpointType.POST_DEATH
 	]
 
+func clear() -> void:
+	prechosen_target = null
+	super()
+
 func register_hooks(manager : StatusEffectManager) -> void:
 	manager.register_hook(
 		registered_checkpoints[0],
@@ -57,7 +61,6 @@ func _apply_void(context : PreStatusEffectTickDownContext) -> void:
 # StatusEffect base
 func on_applied(target : Entity, _caster : Entity) -> void:
 	prechosen_target = target
-	duration = default_duration
 
 # A bit unintuitive, but it's how it works
 func attaches_to_caster() -> bool:

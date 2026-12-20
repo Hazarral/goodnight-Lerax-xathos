@@ -5,5 +5,6 @@
 [resource]
 script = ExtResource("1_47agl")
 effect_name = "Ashen Flame"
-description = "The flame of the God of Fire and Ash. Whenever any entity ends their turn, inflicts Burn on all enemies, dead or alive."
+is_permanent = true
+description = "The flame of the God of Fire and Ash. Whenever any entity ends their turn, inflicts Burn on all enemies."
 metadata/_custom_type_script = "uid://dvlu88pftqn5t"
