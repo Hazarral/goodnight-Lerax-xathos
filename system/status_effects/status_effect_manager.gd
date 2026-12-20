@@ -41,11 +41,12 @@ func apply_status_effect(effect : StatusEffect, caster : Entity, chosen_target :
 	var existing := _find_matching_effect(effect)
 	if existing:
 		if not existing.is_permanent:
-			existing.duration = existing.default_duration
+			existing.reset_duration()
 		return
 	
 	# Register this specific effect instance to the system so we can auto hook
 	effect.reset_duration()
+	# print("%s has duration %d, is permanent = %s" % [effect.effect_name, effect.duration, effect.is_permanent])
 	effects.append(effect)
 	CombatSystem.register_status_effect(effect)
 	

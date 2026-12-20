@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://nf30jicvf3ri" path="res://system/entities/entity_template.gd" id="2_18ehv"]
 [ext_resource type="Resource" uid="uid://k2ra83djv2ai" path="res://system/actions/player actions/Roslum/ashen_flame_demo.tres" id="2_a56jd"]
 [ext_resource type="Resource" uid="uid://cuknegaq73lou" path="res://system/actions/player actions/Roslum/overheat.tres" id="3_a56jd"]
+[ext_resource type="Script" uid="uid://x3uk4u3duw0u" path="res://system/status_effects/status_effect.gd" id="5_lq1ny"]
+[ext_resource type="Resource" uid="uid://b58ttfiferyc" path="res://system/status_effects/instances/allies/ashen_flame.tres" id="6_3quqr"]
 
 [resource]
 script = ExtResource("2_18ehv")
@@ -21,4 +23,5 @@ max_action_point = 6
 starting_action_point = 3
 action_point_regen_per_turn = 4
 innate_actions = Array[ExtResource("1_6dllg")]([ExtResource("2_a56jd"), ExtResource("3_a56jd")])
+passives = Array[ExtResource("5_lq1ny")]([ExtResource("6_3quqr")])
 metadata/_custom_type_script = "uid://nf30jicvf3ri"

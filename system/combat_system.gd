@@ -130,9 +130,9 @@ func initialize_factions(player_side : Array[Entity], enemy_side : Array[Entity]
 		push_error("Cannot initialize faction without %s side!" % ("player" if player_side.is_empty() else "enemy"))
 		return
 	
+	draechen_player = player_side.front() as Draechen
 	for entity in player_side:
 		# NOTE: For now, player can have as many entities on the field as they want
-		draechen_player = player_side.front() as Draechen
 		add_player_faction(entity)
 	
 	for entity in enemy_side:
@@ -140,6 +140,10 @@ func initialize_factions(player_side : Array[Entity], enemy_side : Array[Entity]
 			add_enemy_faction(entity)
 		else:
 			add_enemy_reinforcement(entity)
+	
+	# Init all passives properly
+	for entity in _get_all_entities_on_field():
+		entity.setup_passives()
 
 func build_turn_order() -> void:
 	turn_order.append_array(ally_on_field)
@@ -173,15 +177,21 @@ func add_reinforcement_to_field() -> void:
 		var entity : Entity = enemy_reinforcement.pop_front()
 		enemy_on_field.append(entity)
 		turn_order.append(entity)
+		
 		_register_or_increment_entity_name(entity.template.entity_name)
 		entity.display_suffix = _entity_name_counter[entity.template.entity_name]
 		
 		_register_hooks_for_reinforcement(entity)
+		entity.setup_passives()
+		
 		EventBus.backfill_reinforcement.emit(entity)
 
 func backfill_reinforcements() -> void:
 	while get_alive_targets(enemy_on_field).size() < MAX_ALIVE_ENEMY_ON_FIELD and not enemy_reinforcement.is_empty():
 		add_reinforcement_to_field()
+
+func is_first_encounter_turn() -> bool:
+	return turn_counter == 1
 
 func get_next_actor() -> Entity:
 	var entity = turn_order[current_turn_index]
