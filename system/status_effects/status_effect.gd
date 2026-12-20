@@ -2,7 +2,8 @@
 extends Resource
 
 @export var effect_name : String
-@export var default_duration : int = -1
+@export_range(1, 999, 1, "or_greater") var default_duration : int = 1
+@export var is_permanent : bool
 @export_multiline var description : String
 
 var owner : Entity						# who the effect lives on - ticks, gets cleansed, shows in their status bar
@@ -20,7 +21,6 @@ enum ObservedEntityType {
 @export var observed_entity_type : ObservedEntityType = ObservedEntityType.SELF
 var observed_entities : Array[Entity] = []
 
-var is_permanent : bool
 var _is_expired := false
 
 ## Only used if is_permanent == false
@@ -34,6 +34,10 @@ signal status_expired(status_effect : StatusEffect)
 signal status_purged(status_effect : StatusEffect)
 
 @abstract func register_hooks(manager : StatusEffectManager) -> void
+
+## This API is a bit weird...it sets the duration, but can also reset
+func reset_duration() -> void:
+	duration = default_duration
 
 func clear() -> void:
 	owner = null

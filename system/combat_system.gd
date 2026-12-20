@@ -62,7 +62,7 @@ func _register_or_increment_entity_name(entity_name : String) -> void:
 	else:
 		_entity_name_counter[entity_name] = 1
 	
-	print("%s counter = %d" % [entity_name, _entity_name_counter[entity_name]])
+	# print("%s counter = %d" % [entity_name, _entity_name_counter[entity_name]])
 
 func _to_roman_numeral(number : int) -> String:
 	if number <= 0:
@@ -339,7 +339,7 @@ func register_status_effect(status_effect : StatusEffect) -> void:
 	## Requires this to be unique
 	if not status_effect in status_effect_registry:
 		status_effect_registry.append(status_effect)
-		print("COMBAT SYSTEM: status effect % registered" % status_effect.effect_name)
+		# print("COMBAT SYSTEM: status effect % registered" % status_effect.effect_name)
 		
 		# Hook immediately, each entity is registered at most once, tracked by the status effect, queried by the entity
 		_register_hooks_to_all_entities(status_effect)
@@ -357,9 +357,9 @@ func _register_hooks_for_reinforcement(entity : Entity) -> void:
 
 func _register_hooks_to_all_entities(status_effect : StatusEffect) -> void:
 	assert(status_effect in status_effect_registry, "Status effect %s not found in registry!" % status_effect.effect_name)
-	print("COMBAT SYSTEM: status effect % is registering hooks!" % status_effect.effect_name)
+	# print("COMBAT SYSTEM: status effect % is registering hooks!" % status_effect.effect_name)
 	for entity in _get_all_entities_on_field():
-		print("COMBAT SYSTEM: %s - %s observes = %s " % [status_effect.effect_name, entity.get_entity_name_with_suffix(), status_effect.observes(entity)])
+		# print("COMBAT SYSTEM: %s - %s observes = %s " % [status_effect.effect_name, entity.get_entity_name_with_suffix(), status_effect.observes(entity)])
 		if status_effect.observes(entity):
 			entity.register_status_effect_hooks(status_effect)
 

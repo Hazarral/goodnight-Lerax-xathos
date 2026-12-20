@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_20fdt")
-effect_name = "Void Charged"
+effect_name = "Void-Charged"
 default_duration = 2
+description = "On expiration, apply 1 Void Stack to The Draechen. If the owner's shield is broken, they receive damage to Health, or die, Void-Charged is cancelled and does not apply Void."
 metadata/_custom_type_script = "uid://c2vmk8gyswkqx"
