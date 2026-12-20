@@ -67,6 +67,7 @@ func _init(base_template : EntityTemplate, p_magnification : float = 1.0) -> voi
 	current_state = State.ALIVE
 	
 	_check_innate_action_cost()
+	_check_passives()
 
 func clear() -> void:
 	for dot_instance_array in active_dots:
@@ -81,6 +82,13 @@ func clear() -> void:
 	
 	status_effect_manager.clear()
 	buff_and_debuff_manager.clear()
+
+func _check_passives() -> void:
+	for passive in template.passives:
+		assert(
+			passive != null,
+			"Null passive found in %s's template" % template.entity_name
+		)
 
 func _check_innate_action_cost() -> void:
 	for action in template.innate_actions:
@@ -134,6 +142,10 @@ func setup_action_points() -> void:
 func setup_innate_actions() -> void:
 	for action in template.innate_actions:
 		learn_action(action)
+
+func setup_passives() -> void:
+	for passive in template.passives:
+		apply_status_effect(passive, self, self)
 
 func get_entity_name_with_suffix() -> String:
 	return template.entity_name + CombatSystem.get_entity_name_suffix(self)
@@ -617,9 +629,10 @@ func begin_turn() -> void:
 	## Stage F: Tick down on all DoT
 	_resolve_dot_tick_down()
 	
-	## Stage G: Status Effect and buff/debuff tick down
-	_resolve_status_effect_tick_down()
-	_resolve_buff_and_debuff_tick_down()
+	if not CombatSystem.is_first_encounter_turn():
+		## Stage G: Status Effect and buff/debuff tick down
+		_resolve_status_effect_tick_down()
+		_resolve_buff_and_debuff_tick_down()
 	
 	## Stage H: Actions
 	start_action_phase()

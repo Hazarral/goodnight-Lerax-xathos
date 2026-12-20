@@ -39,6 +39,10 @@ extends Resource
 @export_group("Innate Actions")
 @export var innate_actions : Array[Action]
 
+@export_group("Passives")
+## These will be applied to the entity by the entity
+@export var passives : Array[StatusEffect]
+
 # The compiler creates the optimized array ONCE when spawning.
 func get_packed_shields() -> PackedInt64Array:
 	var packed := PackedInt64Array()
