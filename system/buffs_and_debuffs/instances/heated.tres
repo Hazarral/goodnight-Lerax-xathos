@@ -7,5 +7,5 @@ script = ExtResource("1_snqrd")
 buff_and_debuff_name = &"Heated"
 duration = 3
 potency_additive = 20.0
-potency_true_multiplicative = 0.5
+potency_true_multiplicative = 1.5
 metadata/_custom_type_script = "uid://cs47mymn2ir7n"

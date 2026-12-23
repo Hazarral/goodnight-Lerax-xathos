@@ -33,7 +33,7 @@ func _render_health_modifications() -> void:
 	description.text += DisplayUtility.HEALTH_DESCRIPTION % DisplayUtility.stat_args(
 		buff_and_debuff.health_additive,
 		buff_and_debuff.health_additive_multiplicative,
-		1 + buff_and_debuff.health_true_multiplicative
+		buff_and_debuff.health_true_multiplicative
 	)
 
 func _render_shield_modifications() -> void:
@@ -48,7 +48,7 @@ func _render_shield_modifications() -> void:
 			var stat_args := DisplayUtility.stat_args(
 				add[i],
 				add_mult[i],
-				1 + true_mult[i]
+				true_mult[i]
 			)
 			
 			var arg_array := [
@@ -68,7 +68,7 @@ func _render_potency_modifications() -> void:
 	description.text += DisplayUtility.POTENCY_DESCRIPTION % DisplayUtility.stat_args(
 		buff_and_debuff.potency_additive,
 		buff_and_debuff.potency_additive_multiplicative,
-		1 + buff_and_debuff.potency_true_multiplicative
+		buff_and_debuff.potency_true_multiplicative
 	)
 
 func _render_mastery_modifications() -> void:
@@ -78,25 +78,25 @@ func _render_mastery_modifications() -> void:
 	description.text += DisplayUtility.MASTERY_DESCRIPTION % DisplayUtility.stat_args(
 		buff_and_debuff.mastery_additive,
 		buff_and_debuff.mastery_additive_multiplicative,
-		1 + buff_and_debuff.mastery_true_multiplicative
+		buff_and_debuff.mastery_true_multiplicative
 	)
 
 func _render_final_damage_dealt_modifications() -> void:
 	if not buff_and_debuff.has_final_damage_dealt_modifications():
 		return
 	
-	description.text += DisplayUtility.FINAL_DAMAGE_DEALT_AND_RECEIVED % [
-		DisplayUtility.get_color_hex(buff_and_debuff.final_damage_dealt_true_multiplicative, 1.0),
-		1 + buff_and_debuff.final_damage_dealt_true_multiplicative
+	description.text += DisplayUtility.FINAL_DAMAGE_DEALT % [
+		DisplayUtility.get_color_hex(buff_and_debuff.final_damage_dealt_true_multiplicative, 1.0, false),
+		DisplayUtility.formatted_val(buff_and_debuff.final_damage_dealt_true_multiplicative)
 	]
 
 func _render_final_damage_received_modifications() -> void:
 	if not buff_and_debuff.has_final_damage_received_modifications():
 		return
 	
-	description.text += DisplayUtility.FINAL_DAMAGE_DEALT_AND_RECEIVED % [
-		DisplayUtility.get_color_hex(buff_and_debuff.final_damage_received_true_multiplicative, 1.0),
-		1 + buff_and_debuff.final_damage_received_true_multiplicative
+	description.text += DisplayUtility.FINAL_DAMAGE_RECEIVED % [
+		DisplayUtility.get_color_hex(buff_and_debuff.final_damage_received_true_multiplicative, 1.0, true),
+		DisplayUtility.formatted_val(buff_and_debuff.final_damage_received_true_multiplicative)
 	]
 
 func _on_dropdown_button_pressed() -> void:

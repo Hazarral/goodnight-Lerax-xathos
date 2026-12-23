@@ -59,9 +59,9 @@ func render() -> void:
 	)
 	
 	summary_description.text += DisplayUtility.FINAL_DAMAGE_DEALT_AND_RECEIVED % [
-		DisplayUtility.get_color_hex(summary.final_damage_dealt_true_multiplicative, 1.0),
+		DisplayUtility.get_color_hex(summary.final_damage_dealt_true_multiplicative, 1.0, false),
 		summary.final_damage_dealt_true_multiplicative,
-		DisplayUtility.get_color_hex(summary.final_damage_received_true_multiplicative, 1.0),
+		DisplayUtility.get_color_hex(summary.final_damage_received_true_multiplicative, 1.0, true),
 		summary.final_damage_received_true_multiplicative
 	]
 	

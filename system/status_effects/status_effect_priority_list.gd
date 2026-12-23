@@ -146,6 +146,7 @@ const VOID_CHARGED_POST_DAMAGE_TO_HP_TAKEN := 100
 
 ## --- PRE_DEATH / POST_DEATH ---
 const VOID_CHARGED_POST_DEATH := 100
+const A_GIFT_OF_LIFE_POST_DEATH := 110
 
 ## --- PRE_STATUS_EFFECT_TICK_DOWN ---
 ## Something which happens when any effect ticks down

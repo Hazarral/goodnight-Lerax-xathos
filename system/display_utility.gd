@@ -29,24 +29,24 @@ const INDIVIDUAL_SHIELD_DESCRIPTION := "[ul][color=%s]%s[/color]: [color=%s]%s%s
 const FINAL_DAMAGE_DEALT := "> Final Damage Dealt: [color=%s]x%s[/color]"
 const FINAL_DAMAGE_RECEIVED := "> Final Damage Received: [color=%s]x%s[/color]"
 
-static func get_color_hex(current_val : float, base_val : float) -> String:
+static func get_color_hex(current_val : float, base_val : float, reversed : bool) -> String:
 	if current_val > base_val:
-		return BUFF_COLOR
+		return DEBUFF_COLOR if reversed else BUFF_COLOR
 	
-	if abs(current_val - base_val) < 1e-4:
+	if is_equal_approx(current_val, base_val):
 		return NEUTRAL_COLOR
 	
-	return DEBUFF_COLOR
+	return BUFF_COLOR if reversed else DEBUFF_COLOR
 
 static func display_sign(value : float) -> String:
 	## Returns "+" for non-negative values; negative values print their own "-" via %.2f
 	return "+" if value >= 0.0 else ""
 
-static func stat_args(additive : float, additive_multiplicative : float, true_multiplicative : float) -> Array[Variant]:
+static func stat_args(additive : float, additive_multiplicative : float, true_multiplicative : float, reversed : bool = false) -> Array[Variant]:
 	return [
-		get_color_hex(additive, 0.0), display_sign(additive), formatted_val(additive),
-		get_color_hex(additive_multiplicative, 0.0), display_sign(additive_multiplicative), formatted_val(additive_multiplicative * 100.0),
-		get_color_hex(true_multiplicative, 1.0), formatted_val(true_multiplicative)
+		get_color_hex(additive, 0.0, reversed), display_sign(additive), formatted_val(additive),
+		get_color_hex(additive_multiplicative, 0.0, reversed), display_sign(additive_multiplicative), formatted_val(additive_multiplicative * 100.0),
+		get_color_hex(true_multiplicative, 1.0, reversed), formatted_val(true_multiplicative)
 	]
 
 static func formatted_val(value : float) -> String:

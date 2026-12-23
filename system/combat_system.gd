@@ -278,6 +278,14 @@ func inject_combat_event(damage_event : CombatEvent) -> void:
 	## Always force call, protected by lock so this is safe
 	process_combat_event_queue()
 
+func inject_multi_combat_event(multi_combat_event : MultiCombatEvent) -> void:
+	var events := multi_combat_event.data
+	
+	for i in range(events.size() - 1, -1, -1):
+		_combat_event_queue.insert(_queue_index, events[i])
+	
+	process_combat_event_queue()
+
 func process_combat_event_queue() -> void:
 	if is_processing_combat_event_queue:
 		return
