@@ -796,12 +796,12 @@ func _resolve_crumble_splash_effect() -> void:
 		if idx as DamageAndDoT.DamageType == DamageAndDoT.DamageType.EARTH:
 			continue
 		
-		var real_amount := minf(current_shields[idx], non_earth_shield_damage)
+		# The damage is no longer limited by current shield and benefit from damage taken multiplier
 		var damage_event := DamageEvent.new(
 			null, 
 			self, 
 			idx as DamageAndDoT.DamageType, 
-			real_amount
+			non_earth_shield_damage
 		)
 		multi_damage_event.add_event(damage_event)
 	
