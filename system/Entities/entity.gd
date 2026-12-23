@@ -920,8 +920,8 @@ func _trigger_frostbite_on_break(idx : int) -> void:
 		self,
 		DamageAndDoT.DamageType.ICE,
 		multiplier * max_shields[idx],
-		true,
-		DamageAndDoT.DamageTag.EFFECT
+		DamageAndDoT.DamageTag.EFFECT,
+		true
 	)
 	
 	CombatSystem.inject_combat_event(damage_event)
@@ -943,8 +943,8 @@ func _trigger_bleed_rupture_damage(heal_amount : float) -> void:
 		self,
 		DamageAndDoT.DamageType.PHYSICAL,
 		anti_heal_damage,
+		DamageAndDoT.DamageTag.EFFECT,
 		true,
-		DamageAndDoT.DamageTag.EFFECT
 	)
 	
 	var combat_log_entry := BleedRuptureCombatLogEntry.new(
@@ -1013,8 +1013,8 @@ func _trigger_shock_damage_on_action(cast_result : CastResult) -> void:
 		self,
 		DamageAndDoT.DamageType.LIGHTNING,
 		shock_damage_on_action,
-		true,
-		DamageAndDoT.DamageTag.EFFECT
+		DamageAndDoT.DamageTag.EFFECT,
+		true
 	)
 	
 	var combat_log_entry := ShockConvulsionCombatLogEntry.new(
