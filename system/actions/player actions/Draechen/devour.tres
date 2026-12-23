@@ -41,7 +41,6 @@ lightning_shield_true_multiplicative = 0.1
 earth_shield_true_multiplicative = -0.5
 ice_shield_true_multiplicative = -0.3
 potency_additive = 10.0
-potency_true_multiplicative = 1.0
 mastery_additive = -5.0
 mastery_true_multiplicative = 2.0
 metadata/_custom_type_script = "uid://cs47mymn2ir7n"

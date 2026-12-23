@@ -11,7 +11,7 @@ func resolve(source : Entity, inherited_targets : Array[Entity], _potency : int,
 		return false
 	
 	for entity : Entity in targets:
-		entity.apply_buff_and_debuff(buff_and_debuff.duplicate_deep(Resource.DEEP_DUPLICATE_ALL))
+		entity.apply_buff_and_debuff(buff_and_debuff)
 	
 	return true
 

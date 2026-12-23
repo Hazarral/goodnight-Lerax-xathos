@@ -3,8 +3,10 @@
 [ext_resource type="Script" uid="uid://doysxg78oub0w" path="res://system/actions/action.gd" id="1_x71e2"]
 [ext_resource type="Resource" uid="uid://tjput1jkyafk" path="res://system/entities/templates/enemy_side/fire_world_World_With_No_Name/basic/lust_drunk_slime_ai_profile.tres" id="1_xvlow"]
 [ext_resource type="Script" uid="uid://x3uk4u3duw0u" path="res://system/status_effects/status_effect.gd" id="2_xvlow"]
+[ext_resource type="Resource" uid="uid://2illglauwco4" path="res://system/actions/enemy actions/basic/nourish.tres" id="3_godb0"]
 [ext_resource type="Script" uid="uid://nf30jicvf3ri" path="res://system/entities/entity_template.gd" id="3_hmuwo"]
 [ext_resource type="Resource" uid="uid://cquucuvuqqst" path="res://system/status_effects/instances/enemies/wwnn/passives/a_gift_of_life.tres" id="4_hmuwo"]
+[ext_resource type="Resource" uid="uid://dr1emr5pmjk0v" path="res://system/actions/enemy actions/basic/engorgement.tres" id="4_oavsf"]
 
 [resource]
 script = ExtResource("3_hmuwo")
@@ -17,5 +19,6 @@ max_hp = 1000
 max_action_point = 3
 starting_action_point = 3
 action_point_regen_per_turn = 3
+innate_actions = Array[ExtResource("1_x71e2")]([ExtResource("3_godb0"), ExtResource("4_oavsf")])
 passives = Array[ExtResource("2_xvlow")]([ExtResource("4_hmuwo")])
 metadata/_custom_type_script = "uid://nf30jicvf3ri"

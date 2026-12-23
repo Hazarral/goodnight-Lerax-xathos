@@ -4,15 +4,14 @@ extends Resource
 @export var buff_and_debuff_name : StringName = ""
 
 @export_group("Duration and permanence")
-@export_range(1, 999, 1, "or_greater") var duration : int = 0
+@export_range(1, 999, 1, "or_greater") var duration : int = 1
 @export var is_permanent : bool = false
 
 ## Health
 @export_group("Health")
 @export var health_additive : float = 0.0
 @export var health_additive_multiplicative : float = 0.0
-@export var health_true_multiplicative : float = 0.0
-
+@export var health_true_multiplicative : float = 1.0
 @export_group("Shields Additive")
 @export var fire_shield_additive : float = 0.0
 @export var water_shield_additive : float = 0.0
@@ -34,31 +33,31 @@ extends Resource
 @export var ice_shield_additive_multiplicative : float = 0.0
 
 @export_group("Shields True Multiplicative")
-@export var fire_shield_true_multiplicative : float = 0.0
-@export var water_shield_true_multiplicative : float = 0.0
-@export var wind_shield_true_multiplicative : float = 0.0
-@export var poison_shield_true_multiplicative : float = 0.0
-@export var lightning_shield_true_multiplicative : float = 0.0
-@export var physical_shield_true_multiplicative : float = 0.0
-@export var earth_shield_true_multiplicative : float = 0.0
-@export var ice_shield_true_multiplicative : float = 0.0
+@export var fire_shield_true_multiplicative : float = 1.0
+@export var water_shield_true_multiplicative : float = 1.0
+@export var wind_shield_true_multiplicative : float = 1.0
+@export var poison_shield_true_multiplicative : float = 1.0
+@export var lightning_shield_true_multiplicative : float = 1.0
+@export var physical_shield_true_multiplicative : float = 1.0
+@export var earth_shield_true_multiplicative : float = 1.0
+@export var ice_shield_true_multiplicative : float = 1.0
 
 ## Potency
 @export_group("Potency")
 @export var potency_additive : float = 0.0
 @export var potency_additive_multiplicative : float = 0.0
-@export var potency_true_multiplicative : float = 0.0
+@export var potency_true_multiplicative : float = 1.0
 
 ## Mastery
 @export_group("Mastery")
 @export var mastery_additive : float = 0.0
 @export var mastery_additive_multiplicative : float = 0.0
-@export var mastery_true_multiplicative : float = 0.0
+@export var mastery_true_multiplicative : float = 1.0
 
 ## Damage dealt and received
 @export_group("Final damage dealt and received")
-@export var final_damage_dealt_true_multiplicative : float = 0.0
-@export var final_damage_received_true_multiplicative : float = 0.0
+@export var final_damage_dealt_true_multiplicative : float = 1.0
+@export var final_damage_received_true_multiplicative : float = 1.0
 
 var owner : Entity
 signal buff_and_debuff_expired(buff_and_debuff : BuffAndDebuff)
@@ -132,7 +131,7 @@ func get_shield_true_multiplicative(index : int) -> float:
 		DamageAndDoT.DamageType.PHYSICAL: return physical_shield_true_multiplicative
 		DamageAndDoT.DamageType.EARTH: return earth_shield_true_multiplicative
 		DamageAndDoT.DamageType.ICE: return ice_shield_true_multiplicative
-	return 0.0
+	return 1.0
 
 func tick_down() -> void:
 	if is_permanent:
@@ -146,30 +145,38 @@ func expire() -> void:
 	buff_and_debuff_expired.emit(self)
 
 func has_health_modifications() -> bool:
-	return (
-		health_additive != 0.0 or 
-		health_additive_multiplicative != 0.0 or 
-		health_true_multiplicative != 0.0
+	return not (
+		is_zero_approx(health_additive) and
+		is_zero_approx(health_additive_multiplicative) and
+		is_equal_approx(health_true_multiplicative, 1.0)
 	)
 
 func has_shield_modifications(damage_type : DamageAndDoT.DamageType) -> bool:
-	return (
-		get_shield_additive(damage_type) != 0.0 or 
-		get_shield_additive_multiplicative(damage_type) != 0.0 or 
-		get_shield_true_multiplicative(damage_type) != 0.0
+	return not (
+		is_zero_approx(get_shield_additive(damage_type)) and
+		is_zero_approx(get_shield_additive_multiplicative(damage_type)) and
+		is_equal_approx(get_shield_true_multiplicative(damage_type), 1.0)
 	)
 
 func has_potency_modifications() -> bool:
-	return potency_additive != 0.0 or potency_additive_multiplicative != 0.0 or potency_true_multiplicative != 0.0
+	return not (
+		is_zero_approx(potency_additive) and
+		is_zero_approx(potency_additive_multiplicative) and
+		is_equal_approx(potency_true_multiplicative, 1.0)
+	)
 
 func has_mastery_modifications() -> bool:
-	return mastery_additive != 0.0 or mastery_additive_multiplicative != 0.0 or mastery_true_multiplicative != 0.0
+	return not (
+		is_zero_approx(mastery_additive) and
+		is_zero_approx(mastery_additive_multiplicative) and
+		is_equal_approx(mastery_true_multiplicative, 1.0)
+	)
 
 func has_final_damage_dealt_modifications() -> bool:
-	return final_damage_dealt_true_multiplicative != 0.0
+	return not is_equal_approx(final_damage_dealt_true_multiplicative, 1.0)
 
 func has_final_damage_received_modifications() -> bool:
-	return final_damage_received_true_multiplicative != 0.0
+	return not is_equal_approx(final_damage_received_true_multiplicative, 1.0)
 
 func is_same_buff_and_debuff(other : BuffAndDebuff) -> bool:
 	return buff_and_debuff_name == other.buff_and_debuff_name

@@ -99,6 +99,7 @@ metadata/_custom_type_script = "uid://c2il1bbi1ss1b"
 
 [resource]
 script = ExtResource("11_75vsp")
+credit = &"Hazarral"
 origin = 1
 action_name = "Fireball"
 action_point_cost = 2

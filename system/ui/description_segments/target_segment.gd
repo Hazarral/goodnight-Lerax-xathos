@@ -33,7 +33,7 @@ func _count_text() -> String:
 	match target_mode:
 		ActionEvent.TargetMode.SINGLE_INDEPENDENT_FILTER:
 			return TARGET_COUNT_SINGLE_TEMPLATE
-		ActionEvent.TargetMode.SINGLE_INDEPENDENT_FILTER:
+		ActionEvent.TargetMode.ALL_INDEPENDENT_FILTER:
 			return TARGET_COUNT_ALL_TEMPLATE
 	return "ERROR: Not Independent Filter"
 

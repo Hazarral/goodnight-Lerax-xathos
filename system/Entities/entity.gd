@@ -1115,8 +1115,9 @@ func apply_buff_and_debuff(buff_and_debuff : BuffAndDebuff) -> void:
 		var old_max := get_max_shield(i)
 		shield_percents[i] = float(current_shields[i]) / old_max if old_max > 0 else 0.0
 	
-	buff_and_debuff.owner = self
-	buff_and_debuff_manager.add_buff_and_debuff(buff_and_debuff)
+	var instance := buff_and_debuff.duplicate(true)
+	instance.owner = self
+	buff_and_debuff_manager.add_buff_and_debuff(instance)
 	_recompute_all_stats_preserving_percent(hp_percent, shield_percents)
 	
 	var combat_log_entry := BuffAndDebuffAppliedCombatLogEntry.new(
