@@ -80,7 +80,8 @@ func resolve_damage(target : Entity, has_current : bool) -> void:
 			dot_instance.source, 
 			target, 
 			dot_instance.damage_type, 
-			total_amount
+			total_amount,
+			DamageAndDoT.DamageTag.DOT
 		)
 		
 		if target.current_state != Entity.State.DEAD:
@@ -103,7 +104,8 @@ func resolve_damage(target : Entity, has_current : bool) -> void:
 			dot_instance.source,
 			target,
 			dot_instance.damage_type,
-			echo_damage
+			echo_damage,
+			DamageAndDoT.DamageTag.EFFECT
 		)
 		
 		if target.current_state != Entity.State.DEAD:

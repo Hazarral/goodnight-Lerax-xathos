@@ -801,7 +801,8 @@ func _resolve_crumble_splash_effect() -> void:
 			null, 
 			self, 
 			idx as DamageAndDoT.DamageType, 
-			non_earth_shield_damage
+			non_earth_shield_damage,
+			DamageAndDoT.DamageTag.EFFECT
 		)
 		multi_damage_event.add_event(damage_event)
 	
@@ -848,7 +849,8 @@ func _resolve_wind_shear_spread_effect() -> void:
 					instance.source, 
 					target, 
 					instance.damage_type, 
-					DamageAndDoT.get_wind_shear_spread_damage(instance.calculate_damage(), highest_mastery)
+					DamageAndDoT.get_wind_shear_spread_damage(instance.calculate_damage(), highest_mastery),
+					DamageAndDoT.DamageTag.EFFECT
 				)
 				
 				CombatSystem.register_combat_event(damage_event)
@@ -885,7 +887,8 @@ func _resolve_wind_shear_blast_effect() -> void:
 				total_wind_shear_damage,
 				highest_potency,
 				afflicted_count
-			)
+			),
+			DamageAndDoT.DamageTag.EFFECT
 		)
 		
 		CombatSystem.register_combat_event(damage_event)
@@ -917,6 +920,7 @@ func _trigger_frostbite_on_break(idx : int) -> void:
 		self,
 		DamageAndDoT.DamageType.ICE,
 		multiplier * max_shields[idx],
+		DamageAndDoT.DamageTag.EFFECT,
 		true
 	)
 	
@@ -939,7 +943,8 @@ func _trigger_bleed_rupture_damage(heal_amount : float) -> void:
 		self,
 		DamageAndDoT.DamageType.PHYSICAL,
 		anti_heal_damage,
-		true
+		DamageAndDoT.DamageTag.EFFECT,
+		true,
 	)
 	
 	var combat_log_entry := BleedRuptureCombatLogEntry.new(
@@ -971,7 +976,8 @@ func _trigger_poison_explosion_on_death() -> void:
 			null,
 			entity,
 			DamageAndDoT.DamageType.POISON,
-			explosion_damage
+			explosion_damage,
+			DamageAndDoT.DamageTag.EFFECT
 		)
 		
 		CombatSystem.inject_combat_event(damage_event)
@@ -1007,6 +1013,7 @@ func _trigger_shock_damage_on_action(cast_result : CastResult) -> void:
 		self,
 		DamageAndDoT.DamageType.LIGHTNING,
 		shock_damage_on_action,
+		DamageAndDoT.DamageTag.EFFECT,
 		true
 	)
 	

@@ -25,6 +25,13 @@ enum DoT {
 	VOID = 8
 }
 
+enum DamageTag {
+	DIRECT,		## Direct damage caused by actions
+	DOT,		## DoT ticks only, excluding echo ticks
+	EFFECT,		## Any damage from the effects of the DoT's presence
+	PROC		## Other damage types proccing when other types deal damage
+}
+
 enum Coefficient {
 	DAMAGE_POTENCY = 0,
 	DAMAGE_MASTERY = 1,
