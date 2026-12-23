@@ -10,11 +10,22 @@ var amount : float
 ## If true, this will deal damage to HP no matter what
 var ignore_shield : bool
 
-func _init(p_source : Entity, p_target : Entity, p_damage_type : DamageAndDoT.DamageType, p_amount : float, p_ignore_shield : bool = false) -> void:
+## The damage tag used by this instance
+var damage_tag : DamageAndDoT.DamageTag
+
+func _init(
+	p_source : Entity, p_target : Entity, 
+	p_damage_type : DamageAndDoT.DamageType, 
+	p_amount : float, 
+	p_ignore_shield : bool = false, 
+	p_damage_tag : DamageAndDoT.DamageTag = DamageAndDoT.DamageTag.DIRECT
+	) -> void:
+	
 	super(p_source, p_target)
 	damage_type = p_damage_type
 	amount = p_amount
 	ignore_shield = p_ignore_shield
+	damage_tag = p_damage_tag
 
 func resolve() -> void:
 	var null_source_or_self_damage := source == null or source == target

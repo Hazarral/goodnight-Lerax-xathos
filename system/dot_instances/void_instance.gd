@@ -24,7 +24,8 @@ func deal_damage(the_draechen : Draechen) -> void:
 		null,
 		target,
 		DamageAndDoT.DamageType.VOID,
-		void_damage
+		void_damage,
+		DamageAndDoT.DamageTag.DOT
 	)
 	
 	CombatSystem.register_combat_event(damage_event)
