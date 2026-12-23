@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AGiftOfLife" format=3 uid="uid://cquucuvuqqst"]
+
+[ext_resource type="Script" uid="uid://ur6yaa152vfh" path="res://system/status_effects/instances/enemies/wwnn/passives/a_gift_of_life.gd" id="1_p5xsh"]
+
+[resource]
+script = ExtResource("1_p5xsh")
+effect_name = "A Gift of Life"
+is_permanent = true
+description = "Overridden by get_description()"
+metadata/_custom_type_script = "uid://ur6yaa152vfh"

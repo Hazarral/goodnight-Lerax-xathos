@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="BuffAndDebuff" format=3 uid="uid://c8mcepk3y42a1"]
+
+[ext_resource type="Script" uid="uid://cs47mymn2ir7n" path="res://system/buffs_and_debuffs/buff_and_debuff.gd" id="1_1t4w5"]
+
+[resource]
+script = ExtResource("1_1t4w5")
+buff_and_debuff_name = &"A Gift of Life"
+final_damage_received_true_multiplicative = 0.8
+metadata/_custom_type_script = "uid://cs47mymn2ir7n"
