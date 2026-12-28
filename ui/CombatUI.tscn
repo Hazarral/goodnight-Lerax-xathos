@@ -34,6 +34,7 @@ theme = ExtResource("1_theme")
 script = ExtResource("2_script")
 player_faction_entity_templates = Array[ExtResource("6_rqx7n")]([ExtResource("4_0ncfs"), ExtResource("7_bnnle")])
 encounter = ExtResource("6_28h72")
+use_utility_ai = true
 
 [node name="Background" type="ColorRect" parent="." unique_id=1394668291]
 layout_mode = 1

@@ -15,3 +15,8 @@ var buff_and_debuff_display_precision : int = 2:
 
 ## Use Utility AI, disable to test manually
 var use_utility_ai : bool = false
+func enable_utility_ai() -> void:
+	use_utility_ai = true
+
+func disable_utility_ai() -> void:
+	use_utility_ai = false

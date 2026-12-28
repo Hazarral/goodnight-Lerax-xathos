@@ -9,6 +9,8 @@ extends Control
 var player_side : Array[Entity]
 var enemy_side : Array[Entity]
 
+@export var use_utility_ai : bool
+
 @onready var enemy_roster_header := $Frame/Root/HBoxContainer/VBoxContainer/EntityInfoRow/EnemyPanel/EnemyCol/Header
 const ENEMY_ROSTER_BASE_HEADER := "ENEMIES"
 const ENEMY_ROSTER_HAS_REINFORCEMENT_HEADER := "ENEMIES (REINFORCEMENT: %d)"
@@ -90,6 +92,11 @@ func _ready() -> void:
 	
 	_combat_mockup()
 	_refresh_turn_ui()
+	
+	if use_utility_ai:
+		GlobalSettings.enable_utility_ai()
+	else:
+		GlobalSettings.disable_utility_ai()
 
 func _set_time_to_live() -> void:
 	print("Setting time to live...")
