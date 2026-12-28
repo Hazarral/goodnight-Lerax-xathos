@@ -5,7 +5,7 @@ extends Control
 @onready var lifespan_value_label := $Frame/Root/Topbar/TopbarRow/Lifespan/LifespanValue
 
 @export var player_faction_entity_templates : Array[EntityTemplate]
-@export var enemy_faction_entity_templates : Array[EntityTemplate]
+@export var encounter : Encounter
 var player_side : Array[Entity]
 var enemy_side : Array[Entity]
 
@@ -108,7 +108,7 @@ func _init_inspector() -> void:
 	inspector_mastery_label.text = ""
 
 func _combat_mockup() -> void:
-	CombatSystem.initialize_combat(player_faction_entity_templates, enemy_faction_entity_templates)
+	CombatSystem.initialize_combat(player_faction_entity_templates, encounter)
 	_add_roster_for_faction(true)
 	_add_roster_for_faction(false)
 	_update_enemy_roster_header()

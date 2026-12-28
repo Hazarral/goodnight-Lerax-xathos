@@ -58,6 +58,7 @@ static func formatted_val(value : float) -> String:
 static func clear_children(container_list : Array[Node]) -> void:
 	for container in container_list:
 		for child in container.get_children():
+			container.remove_child(child)
 			child.queue_free()
 
 static func formatted_permanence(duration : int, is_permanent : bool) -> String:

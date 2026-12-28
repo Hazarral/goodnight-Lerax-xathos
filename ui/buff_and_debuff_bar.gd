@@ -7,6 +7,7 @@ extends PanelContainer
 @onready var detail_list := $VBoxContainer/DetailList
 
 const BUFF_AND_DEBUFF_DETAIL := preload("res://ui/buff_and_debuff_detail.tscn")
+const DETAIL_DROPDOWN_BUTTON_TEXT := "▼ Active Modifiers (%d)"
 
 var entity : Entity
 
@@ -84,3 +85,5 @@ func _populate_buff_and_debuff_details() -> void:
 		detail_list.add_child(detail_bar)
 		detail_bar.setup(buff_and_debuff)
 		detail_bar.render()
+	
+	detail_dropdown_button.text = DETAIL_DROPDOWN_BUTTON_TEXT % all_buff_and_debuffs.size()
