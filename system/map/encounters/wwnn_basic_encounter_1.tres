@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Encounter" format=3 uid="uid://c8t6fvnpg1byl"]
+
+[ext_resource type="Script" uid="uid://nf30jicvf3ri" path="res://system/entities/entity_template.gd" id="1_5yxox"]
+[ext_resource type="Resource" uid="uid://bvla4v52rv7w4" path="res://system/entities/templates/enemy_side/fire_world_World_With_No_Name/basic/lust_drunk_wolf.tres" id="2_jap62"]
+[ext_resource type="Script" uid="uid://0a7rl1e1oxs2" path="res://system/map/encounters/encounter.gd" id="2_khbj1"]
+
+[resource]
+script = ExtResource("2_khbj1")
+enemy_templates = Array[ExtResource("1_5yxox")]([ExtResource("2_jap62"), ExtResource("2_jap62"), ExtResource("2_jap62")])
+metadata/_custom_type_script = "uid://0a7rl1e1oxs2"

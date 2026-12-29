@@ -5,9 +5,11 @@ extends Control
 @onready var lifespan_value_label := $Frame/Root/Topbar/TopbarRow/Lifespan/LifespanValue
 
 @export var player_faction_entity_templates : Array[EntityTemplate]
-@export var enemy_faction_entity_templates : Array[EntityTemplate]
+@export var encounter : Encounter
 var player_side : Array[Entity]
 var enemy_side : Array[Entity]
+
+@export var use_utility_ai : bool
 
 @onready var enemy_roster_header := $Frame/Root/HBoxContainer/VBoxContainer/EntityInfoRow/EnemyPanel/EnemyCol/Header
 const ENEMY_ROSTER_BASE_HEADER := "ENEMIES"
@@ -90,6 +92,11 @@ func _ready() -> void:
 	
 	_combat_mockup()
 	_refresh_turn_ui()
+	
+	if use_utility_ai:
+		GlobalSettings.enable_utility_ai()
+	else:
+		GlobalSettings.disable_utility_ai()
 
 func _set_time_to_live() -> void:
 	print("Setting time to live...")
@@ -108,7 +115,7 @@ func _init_inspector() -> void:
 	inspector_mastery_label.text = ""
 
 func _combat_mockup() -> void:
-	CombatSystem.initialize_combat(player_faction_entity_templates, enemy_faction_entity_templates)
+	CombatSystem.initialize_combat(player_faction_entity_templates, encounter)
 	_add_roster_for_faction(true)
 	_add_roster_for_faction(false)
 	_update_enemy_roster_header()

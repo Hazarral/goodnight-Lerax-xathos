@@ -88,7 +88,7 @@ func get_entity_name_suffix(entity : Entity) -> String:
 	
 	return " (%s)" % _to_roman_numeral(entity.display_suffix)
 
-func initialize_combat(player_side_templates : Array[EntityTemplate], enemy_side_templates : Array[EntityTemplate]) -> void:
+func initialize_combat(player_side_templates : Array[EntityTemplate], encounter : Encounter) -> void:
 	## 1. Ensure clean data before anything
 	initialize()
 	
@@ -104,7 +104,7 @@ func initialize_combat(player_side_templates : Array[EntityTemplate], enemy_side
 		else:
 			player_side.append(Entity.new(template))
 	
-	for template in enemy_side_templates:
+	for template in encounter.get_enemy_templates():
 		enemy_side.append(Entity.new(template))
 	
 	## 3. Now we initialize factions for proper storage
@@ -114,11 +114,11 @@ func initialize_combat(player_side_templates : Array[EntityTemplate], enemy_side
 	build_turn_order()
 	EventBus.combat_initialization_finished.emit()
 
-func initialize_encounter(player_party : Array[Entity], enemy_side_templates : Array[EntityTemplate]) -> void:
+func initialize_encounter(player_party : Array[Entity], encounter : Encounter) -> void:
 	## NOTE: Use this for the actual game, because player party is persistent
 	initialize()
 	var enemy_side : Array[Entity] = []
-	for template in enemy_side_templates:
+	for template in encounter.get_enemy_templates():
 		enemy_side.append(Entity.new(template))
 	
 	initialize_factions(player_party, enemy_side)
