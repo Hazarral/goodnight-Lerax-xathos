@@ -24,6 +24,7 @@ InputManager="*uid://dbjcvh3p6w342"
 CombatLog="*uid://qu3tsj1nbs1w"
 GlobalSettings="*uid://b7gfv4pgs8kti"
 ActionValidator="*uid://0qqf8r8dfbd8"
+PersistentRunManager="*uid://doehrlt8bp7d"
 
 [display]
 
