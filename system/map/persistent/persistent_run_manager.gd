@@ -6,6 +6,8 @@ const HOURS_PER_DAY := 36
 ## Time To Live (TTL), units in hours (h)
 var time_to_live : int = 0
 
+const TIME_TO_LIVE_TEXT := "%d Hour%s"
+
 ## TODO: Future stuff below
 
 ## The global buff and debuff pool for the entire party
@@ -123,3 +125,9 @@ func reduce_time_to_live(value : int) -> bool:
 	
 	time_to_live -= value
 	return true
+
+func get_time_to_live_str() -> String:
+	return TIME_TO_LIVE_TEXT % [
+		time_to_live,
+		DisplayUtility.plural_ending(time_to_live)
+	]
