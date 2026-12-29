@@ -11,10 +11,10 @@ func clear() -> void:
 func get_all_buff_and_debuffs() -> Array[BuffAndDebuff]:
 	return all_buffs_and_debuffs
 
-func add_buff_and_debuff(buff_and_debuff : BuffAndDebuff) -> void:
+func add_buff_and_debuff(buff_and_debuff : BuffAndDebuff, owner : Entity) -> void:
 	all_buffs_and_debuffs.append(buff_and_debuff)
 	print("Applied buff and debuff: duration %d, permanent = %s" % [buff_and_debuff.duration, buff_and_debuff.is_permanent])
-	buff_and_debuff.buff_and_debuff_expired.connect(remove_buff_and_debuff)
+	buff_and_debuff.buff_and_debuff_expired.connect(owner.remove_buff_and_debuff)
 
 func remove_buff_and_debuff(buff_and_debuff : BuffAndDebuff) -> void:
 	all_buffs_and_debuffs.erase(buff_and_debuff)

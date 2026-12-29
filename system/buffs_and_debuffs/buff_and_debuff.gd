@@ -144,6 +144,9 @@ func tick_down() -> void:
 func expire() -> void:
 	buff_and_debuff_expired.emit(self)
 
+func set_owner(entity : Entity) -> void:
+	owner = entity
+
 func has_health_modifications() -> bool:
 	return not (
 		is_zero_approx(health_additive) and

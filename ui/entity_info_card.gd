@@ -100,15 +100,10 @@ func render() -> void:
 	
 	name_label.text = entity.get_entity_name_with_suffix()
 	state_label.text = STATE_TEXT % _get_entity_state_name() 
+	
 	sync_shield_state()
 	sync_action_point()
-	
-	hp_label.text = HP_TEXT % [
-		entity.current_hp,
-		entity.get_max_hp()
-	]
-	
-	_set_display_hp(entity.current_hp)
+	sync_hp()
 
 func _on_mouse_entered() -> void:
 	modulate = Color(0.75, 0.75, 0.75)  # grey-out on hover
@@ -136,10 +131,13 @@ func tween_hp(target_hp : int, duration: float) -> void:
 
 # A helper setter so the tween can update the label string every frame
 func _set_display_hp(display_hp : int) -> void:
+	var max_hp := entity.get_max_hp()
+	
+	hp_bar.max_value = max_hp
 	hp_bar.value = display_hp
 	hp_label.text = HP_TEXT % [
 		display_hp,
-		entity.get_max_hp()
+		max_hp
 	]
 
 func sync_shield_state() -> void:
@@ -152,3 +150,6 @@ func sync_action_point() -> void:
 		entity.template.max_action_point, 
 		entity.template.action_point_regen_per_turn
 	]
+
+func sync_hp() -> void:
+	_set_display_hp(entity.current_hp)
