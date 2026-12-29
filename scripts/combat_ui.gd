@@ -90,6 +90,9 @@ func _ready() -> void:
 	EventBus.backfill_reinforcement.connect(_add_reinforcement)
 	targeting_phase_bar.cancel_button.pressed.connect(_clear_pending_target_state_cancelled)
 	
+	## Must go before combat init
+	PersistentRunManager.init_run()
+	
 	_combat_mockup()
 	_refresh_turn_ui()
 	
@@ -100,7 +103,7 @@ func _ready() -> void:
 
 func _set_time_to_live() -> void:
 	print("Setting time to live...")
-	lifespan_value_label.text = CombatSystem.get_the_draechen().get_time_to_live_str()
+	lifespan_value_label.text = PersistentRunManager.get_time_to_live_str()
 
 func _init_inspector() -> void:
 	for entity_card : EntityInfoCard in player_roster_list.get_children():
@@ -296,10 +299,10 @@ func _refresh_active_turn_cards() -> void:
 	var current_entity := CombatSystem.get_current_actor()
 	for card : EntityInfoCard in player_roster_list.get_children():
 		card.set_active_turn(card.entity == current_entity)
-		#card.render()
+		card.render()
 	for card : EntityInfoCard in enemy_roster_list.get_children():
 		card.set_active_turn(card.entity == current_entity)
-		#card.render()
+		card.render()
 
 func _refresh_turn_ui() -> void:
 	if not is_choosing_card:
@@ -316,6 +319,10 @@ func _update_end_turn_button() -> void:
 
 func _on_end_turn_button_pressed() -> void:
 	if CombatLog.is_log_playing():
+		return
+	
+	if not CombatSystem.get_current_actor().is_player_faction():
+		## Cannot end turn if it isn't player's side
 		return
 	
 	is_choosing_card = false

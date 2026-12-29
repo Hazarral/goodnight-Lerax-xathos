@@ -14,6 +14,9 @@ enum Origin {
 	FOLASSO						## Void, final boss
 }
 
+## Excluding The Primordial Void
+const PLAYABLE_WORLD_COUNT : int = 9
+
 const THE_PRIMORDIAL_VOID_NAME := "The Primordial Void"
 const WORLD_WITH_NO_NAME_NAME := "World With No Name"
 const VASSEON_NAME := "Vasseon"

@@ -100,3 +100,6 @@ func add_observation(entity : Entity) -> void:
 
 func remove_observation(entity : Entity) -> void:
 	observed_entities.erase(entity)
+
+func set_owner(entity : Entity) -> void:
+	owner = entity

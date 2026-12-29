@@ -6,6 +6,109 @@
 [ext_resource type="Resource" uid="uid://k2ra83djv2ai" path="res://system/actions/player actions/Roslum/ashen_flame_demo.tres" id="2_a56jd"]
 [ext_resource type="Resource" uid="uid://cuknegaq73lou" path="res://system/actions/player actions/Roslum/overheat.tres" id="3_a56jd"]
 [ext_resource type="Script" uid="uid://x3uk4u3duw0u" path="res://system/status_effects/status_effect.gd" id="5_lq1ny"]
+[ext_resource type="Script" uid="uid://bph88anu45uoo" path="res://system/actions/action_event.gd" id="5_ttgnf"]
+[ext_resource type="Script" uid="uid://djb5adhnvhmsn" path="res://system/ui/description_segments/description_segment.gd" id="6_7ypxb"]
+[ext_resource type="Script" uid="uid://dyb2pec6aaxji" path="res://system/ui/description_segments/text_segment.gd" id="7_7x8ao"]
+[ext_resource type="Script" uid="uid://cs47mymn2ir7n" path="res://system/buffs_and_debuffs/buff_and_debuff.gd" id="8_1atx2"]
+[ext_resource type="Script" uid="uid://cf6kdelbuccca" path="res://system/actions/apply_buff_and_debuff_action_event.gd" id="9_4ka3b"]
+[ext_resource type="Script" uid="uid://c2il1bbi1ss1b" path="res://system/utility_ai/utility.gd" id="10_tuasy"]
+[ext_resource type="Script" uid="uid://dodttldcqs87q" path="res://system/utility_ai/utility_entry.gd" id="11_nl3qc"]
+[ext_resource type="Script" uid="uid://bynvgjn3rbg0e" path="res://system/actions/damage_action_event.gd" id="12_7ypxb"]
+
+[sub_resource type="Resource" id="Resource_u37hb"]
+script = ExtResource("8_1atx2")
+buff_and_debuff_name = &"Flat shield"
+health_additive = 100.0
+fire_shield_additive = 100.0
+water_shield_additive = 100.0
+metadata/_custom_type_script = "uid://cs47mymn2ir7n"
+
+[sub_resource type="Resource" id="Resource_xfgh3"]
+script = ExtResource("9_4ka3b")
+buff_and_debuff = SubResource("Resource_u37hb")
+target_mode = 2
+metadata/_custom_type_script = "uid://cf6kdelbuccca"
+
+[sub_resource type="Resource" id="Resource_cwnra"]
+script = ExtResource("7_7x8ao")
+text = "Add +100 Health and +100 Fire and Water shield."
+metadata/_custom_type_script = "uid://dyb2pec6aaxji"
+
+[sub_resource type="Resource" id="Resource_wdyma"]
+script = ExtResource("11_nl3qc")
+tag = 2
+target_mode = 2
+
+[sub_resource type="Resource" id="Resource_bfc1y"]
+script = ExtResource("11_nl3qc")
+tag = 15
+target_mode = 2
+
+[sub_resource type="Resource" id="Resource_emwug"]
+script = ExtResource("11_nl3qc")
+tag = 16
+target_mode = 2
+
+[sub_resource type="Resource" id="Resource_gccix"]
+script = ExtResource("10_tuasy")
+utility_entries = Array[ExtResource("11_nl3qc")]([SubResource("Resource_wdyma"), SubResource("Resource_bfc1y"), SubResource("Resource_emwug")])
+considerations = Array[int]([15, 16, 19, 20, 7, 17, 2, 18, 3])
+metadata/_custom_type_script = "uid://c2il1bbi1ss1b"
+
+[sub_resource type="Resource" id="Resource_28h72"]
+script = ExtResource("1_6dllg")
+action_name = "Buff test"
+description_segments = Array[ExtResource("6_7ypxb")]([SubResource("Resource_cwnra")])
+action_events = Array[ExtResource("5_ttgnf")]([SubResource("Resource_xfgh3")])
+utility = SubResource("Resource_gccix")
+metadata/_custom_type_script = "uid://doysxg78oub0w"
+
+[sub_resource type="Resource" id="Resource_7x8ao"]
+script = ExtResource("12_7ypxb")
+damage_type = 8
+ignore_shield = true
+amount = 100
+target_mode = 2
+metadata/_custom_type_script = "uid://bynvgjn3rbg0e"
+
+[sub_resource type="Resource" id="Resource_1atx2"]
+script = ExtResource("12_7ypxb")
+amount = 100
+target_mode = 4
+metadata/_custom_type_script = "uid://bynvgjn3rbg0e"
+
+[sub_resource type="Resource" id="Resource_qjcwn"]
+script = ExtResource("12_7ypxb")
+damage_type = 1
+amount = 100
+target_mode = 4
+metadata/_custom_type_script = "uid://bynvgjn3rbg0e"
+
+[sub_resource type="Resource" id="Resource_4ka3b"]
+script = ExtResource("7_7x8ao")
+text = "Deal 100 Void damage to self, ignoring shield. Deal 100 Fire damage and 100 Water damage to self."
+metadata/_custom_type_script = "uid://dyb2pec6aaxji"
+
+[sub_resource type="Resource" id="Resource_tuasy"]
+script = ExtResource("11_nl3qc")
+tag = 2
+
+[sub_resource type="Resource" id="Resource_nl3qc"]
+script = ExtResource("11_nl3qc")
+
+[sub_resource type="Resource" id="Resource_a7ad1"]
+script = ExtResource("10_tuasy")
+utility_entries = Array[ExtResource("11_nl3qc")]([SubResource("Resource_tuasy"), SubResource("Resource_nl3qc")])
+considerations = Array[int]([15, 16, 19, 20, 7, 0, 1, 4])
+metadata/_custom_type_script = "uid://c2il1bbi1ss1b"
+
+[sub_resource type="Resource" id="Resource_gt45t"]
+script = ExtResource("1_6dllg")
+action_name = "Self damage debug"
+description_segments = Array[ExtResource("6_7ypxb")]([SubResource("Resource_4ka3b")])
+action_events = Array[ExtResource("5_ttgnf")]([SubResource("Resource_7x8ao"), SubResource("Resource_1atx2"), SubResource("Resource_qjcwn")])
+utility = SubResource("Resource_a7ad1")
+metadata/_custom_type_script = "uid://doysxg78oub0w"
 
 [resource]
 script = ExtResource("2_18ehv")
@@ -21,5 +124,5 @@ physical_shield = 500
 max_action_point = 6
 starting_action_point = 3
 action_point_regen_per_turn = 4
-innate_actions = Array[ExtResource("1_6dllg")]([ExtResource("2_a56jd"), ExtResource("3_a56jd")])
+innate_actions = Array[ExtResource("1_6dllg")]([ExtResource("2_a56jd"), ExtResource("3_a56jd"), SubResource("Resource_28h72"), SubResource("Resource_gt45t")])
 metadata/_custom_type_script = "uid://nf30jicvf3ri"

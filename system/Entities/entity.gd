@@ -5,7 +5,7 @@ var template : EntityTemplate
 var magnification : float
 
 var current_hp : int
-var max_shields : PackedInt64Array
+var _base_max_shields : PackedInt64Array
 var current_shields : PackedInt64Array
 var current_potency : int
 var current_mastery : int
@@ -108,7 +108,7 @@ func get_max_hp() -> int:
 	return ceili(buff_and_debuff_manager.compute_health(_get_base_max_hp()))
 
 func _get_base_max_shield(i : int) -> float:
-	return max_shields[i] * magnification
+	return _base_max_shields[i] * magnification
 
 func get_max_shield(i : int) -> int:
 	return ceili(buff_and_debuff_manager.compute_shield(i, _get_base_max_shield(i)))
@@ -126,7 +126,7 @@ func get_mastery() -> int:
 	return ceili(buff_and_debuff_manager.compute_mastery(_get_base_mastery()))
 
 func setup_shields() -> void:
-	max_shields = template.get_packed_shields()
+	_base_max_shields = template.get_packed_shields()
 	current_shields.resize(DamageAndDoT.ELEMENT_COUNT)
 	for i in range(DamageAndDoT.ELEMENT_COUNT):
 		current_shields[i] = get_max_shield(i)
@@ -181,34 +181,34 @@ func has_shield(damage_type : DamageAndDoT.DamageType) -> bool:
 	if damage_type == DamageAndDoT.DamageType.VOID:
 		return false
 	
-	return max_shields[damage_type] > 0
+	return get_max_shield(damage_type) > 0
 
 func get_current_shield(index : int) -> int:
 	return current_shields[index]
 
 func is_any_shield_breached() -> bool:
 	for i in range(DamageAndDoT.ELEMENT_COUNT):
-		if max_shields[i] > 0 and current_shields[i] <= 0:
+		if get_max_shield(i) > 0 and current_shields[i] <= 0:
 			return true
 	return false
 
 func are_all_shields_breached() -> bool:
 	for i in range(DamageAndDoT.ELEMENT_COUNT):
-		if max_shields[i] > 0 and current_shields[i] > 0:
+		if get_max_shield(i) > 0 and current_shields[i] > 0:
 			return false
 	
 	return true
 
 func has_no_shields() -> bool:
 	for i in range(DamageAndDoT.ELEMENT_COUNT):
-		if max_shields[i] > 0:
+		if get_max_shield(i) > 0:
 			return false
 	return true
 
 func get_active_shield_indices() -> Array[int]:
 	var arr : Array[int] = []
 	for i in range(DamageAndDoT.ELEMENT_COUNT):
-		if max_shields[i] > 0 and current_shields[i] > 0:
+		if get_max_shield(i) > 0 and current_shields[i] > 0:
 			arr.append(i)
 	
 	return arr
@@ -216,15 +216,16 @@ func get_active_shield_indices() -> Array[int]:
 func get_active_shield_count() -> int:
 	var result := 0
 	for i in range(DamageAndDoT.ELEMENT_COUNT):
-		if max_shields[i] > 0 and current_shields[i] > 0:
+		if get_max_shield(i) > 0 and current_shields[i] > 0:
 			result += 1
 	
 	return result
 
 func get_total_max_shield() -> int:
 	var result := 0
-	for shield in max_shields:
-		result += shield
+	
+	for i in range(DamageAndDoT.ELEMENT_COUNT):
+		result += get_max_shield(i)
 	
 	return result
 
@@ -357,7 +358,7 @@ func take_damage(damage_type : DamageAndDoT.DamageType, incoming_damage : float,
 		return
 		
 	# 2. Resonance (Direct Match) Case
-	if max_shields[damage_type] > 0:
+	if get_max_shield(damage_type) > 0:
 		var shield_hp = current_shields[damage_type]
 		
 		if shield_hp > 0:
@@ -762,12 +763,20 @@ func _regen_shields() -> void:
 	attrition_list.resize(DamageAndDoT.ELEMENT_COUNT)
 	
 	for i in range(DamageAndDoT.ELEMENT_COUNT):
-		if max_shields[i] > 0:
+		var effective_max := get_max_shield(i)
+		
+		if effective_max > 0:
 			var attrition := ceili(get_attrition(i as DamageAndDoT.DamageType))
-			current_shields[i] = maxi(0, max_shields[i] - attrition)
+			current_shields[i] = maxi(0, effective_max - attrition)
 			attrition_list[i] = attrition
 		else:
+			current_shields[i] = 0
 			attrition_list[i] = 0
+	
+	var max_shields := PackedInt64Array()
+	max_shields.resize(DamageAndDoT.ELEMENT_COUNT)
+	for i in DamageAndDoT.ELEMENT_COUNT:
+		max_shields[i] = get_max_shield(i)
 	
 	var shield_after_regen := current_shields.duplicate()
 	var combat_log_entry := ShieldRegenCombatLogEntry.new(
@@ -919,7 +928,7 @@ func _trigger_frostbite_on_break(idx : int) -> void:
 		null,
 		self,
 		DamageAndDoT.DamageType.ICE,
-		multiplier * max_shields[idx],
+		multiplier * get_max_shield(idx),
 		DamageAndDoT.DamageTag.EFFECT,
 		true
 	)
@@ -1068,7 +1077,7 @@ func _resolve_void() -> void:
 func apply_status_effect(effect : StatusEffect, caster : Entity, chosen_target : Entity) -> void:
 	## NOTE: removal of status effect is either through expired or purged signals, which gets handled by StatusEffectManager automatically
 	var instance := effect.duplicate(true)
-	instance.owner = self          # self is now correctly whoever get_attachment_entity picked
+	instance.set_owner(self)          # self is now correctly whoever get_attachment_entity picked
 	instance.source = caster
 	
 	status_effect_manager.apply_status_effect(instance, caster, chosen_target)
@@ -1099,26 +1108,44 @@ func remove_status_effect_hooks(status_effect : StatusEffect) -> void:
 	status_effect_manager.remove_effect_hooks(status_effect)
 	status_effect.remove_observation(self)
 
-func _recompute_all_stats_preserving_percent(hp_percent: float, shield_percents: PackedFloat32Array) -> void:
-	current_hp = ceili(hp_percent * get_max_hp())
+## ==================
+## Buffs and debuffs
+## ==================
+
+func _recompute_all_stats() -> void:
+	if current_state == State.ALIVE:
+		current_hp = mini(current_hp, get_max_hp())
+	else:
+		## Dead people don't get hp bump, too bad
+		current_hp = 0
+	
 	current_potency = get_potency()
 	current_mastery = get_mastery()
+	
 	for i in range(DamageAndDoT.ELEMENT_COUNT):
-		current_shields[i] = ceili(shield_percents[i] * get_max_shield(i))
+		current_shields[i] = mini(current_shields[i], get_max_shield(i))
 
 func apply_buff_and_debuff(buff_and_debuff : BuffAndDebuff) -> void:
 	var old_max_hp := get_max_hp()
-	var hp_percent := float(current_hp) / old_max_hp if old_max_hp > 0 else 0.0
-	var shield_percents := PackedFloat32Array()
-	shield_percents.resize(DamageAndDoT.ELEMENT_COUNT)
+	var old_max_shields := PackedInt64Array()
+	old_max_shields.resize(DamageAndDoT.ELEMENT_COUNT)
+	
 	for i in DamageAndDoT.ELEMENT_COUNT:
-		var old_max := get_max_shield(i)
-		shield_percents[i] = float(current_shields[i]) / old_max if old_max > 0 else 0.0
+		old_max_shields[i] = get_max_shield(i)
 	
 	var instance := buff_and_debuff.duplicate(true)
-	instance.owner = self
-	buff_and_debuff_manager.add_buff_and_debuff(instance)
-	_recompute_all_stats_preserving_percent(hp_percent, shield_percents)
+	instance.set_owner(self)
+	buff_and_debuff_manager.add_buff_and_debuff(instance, self)
+	
+	# Grant positive effective Health increase. This amount is absolute
+	if current_state == State.ALIVE:
+		current_hp += maxi(0, get_max_hp() - old_max_hp)
+	
+	# Grant positive effective shield increases.
+	for i in range(DamageAndDoT.ELEMENT_COUNT):
+		current_shields[i] += maxi(0, get_max_shield(i) - old_max_shields[i])
+	
+	_recompute_all_stats()
 	
 	var combat_log_entry := BuffAndDebuffAppliedCombatLogEntry.new(
 		CombatSystem.get_turn_counter(),
@@ -1129,16 +1156,8 @@ func apply_buff_and_debuff(buff_and_debuff : BuffAndDebuff) -> void:
 	CombatLog.register(combat_log_entry)
 
 func remove_buff_and_debuff(buff_and_debuff : BuffAndDebuff) -> void:
-	var old_max_hp := get_max_hp()
-	var hp_percent := float(current_hp) / old_max_hp if old_max_hp > 0 else 0.0
-	var shield_percents := PackedFloat32Array()
-	shield_percents.resize(DamageAndDoT.ELEMENT_COUNT)
-	for i in DamageAndDoT.ELEMENT_COUNT:
-		var old_max := get_max_shield(i)
-		shield_percents[i] = float(current_shields[i]) / old_max if old_max > 0 else 0.0
-	
 	buff_and_debuff_manager.remove_buff_and_debuff(buff_and_debuff)
-	_recompute_all_stats_preserving_percent(hp_percent, shield_percents)
+	_recompute_all_stats()
 
 func get_all_buff_and_debuffs() -> Array[BuffAndDebuff]:
 	return buff_and_debuff_manager.get_all_buff_and_debuffs().duplicate(true)
