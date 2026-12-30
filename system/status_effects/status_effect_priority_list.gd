@@ -104,6 +104,8 @@ const VOID_CHARGED_POST_SHIELD_BREAK := 100
 ## --- POST_CAST_SUCCESS ---
 ## Fires once a caster's action has been confirmed to execute
 ## (AP spent, cooldown started) after its effects applied.
+const THE_SUN_SHALL_RISE_POST_CAST_SUCCESS := 100
+const THE_INEVITABLE_DAWN_POST_CAST_SUCCESS := 110
 
 ## --- PRE_POISON_EXPLOSION / POST_POISON_EXPLOSION ---
 ## Death-triggered Poison AoE detonation (Async effect).

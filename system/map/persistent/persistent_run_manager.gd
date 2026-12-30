@@ -57,6 +57,10 @@ const PER_FINAL_BOSS_MAGNIFICATION_INCREASE := [
 	0.35, 0.4
 ]
 
+## Permanent stacking buffs
+# I don't know where to put this yet, but it is persistent and must retain through fights
+var zarith_the_sun_shall_rise_stacks : int = 0
+
 func init_run() -> void:
 	_init_time_to_live()
 	_init_buff_and_debuff_pool()

@@ -742,6 +742,16 @@ func cast_action(index : int, preselected_target : Entity = null) -> void:
 		print("Cast cancelled by target selection.")
 		return
 	
+	var post_cast_success_context := PostCastSuccessContext.new(
+		self, 
+		cast_result.ap_spent, 
+		action_wrapper.get_cooldown()
+	)
+	status_effect_manager.execute_effect_hooks(
+		StatusEffectPriorityList.CheckpointType.POST_CAST_SUCCESS, 
+		post_cast_success_context
+	)
+	
 	var combat_log_entry := CastActionCombatLogEntry.new(
 		CombatSystem.get_turn_counter(),
 		self,
