@@ -21,11 +21,12 @@ func add_buff_and_debuff(buff_and_debuff : BuffAndDebuff, owner : Entity) -> voi
 	
 	if matching_buff_and_debuff == null:
 		## New buff and debuff
+		var stacks := buff_and_debuff.get_stacks()
 		all_buffs_and_debuffs.append(buff_and_debuff)
 		buff_and_debuff.buff_and_debuff_expired.connect(owner.remove_buff_and_debuff)
 		print("Applied buff and debuff: name = %s, stacks = %d, max stacks = %d, duration %d, permanent = %s" % [
 			buff_and_debuff.buff_and_debuff_name,
-			buff_and_debuff.get_stacks(), 
+			stacks, 
 			buff_and_debuff.get_max_stacks(),
 			buff_and_debuff.duration, 
 			buff_and_debuff.is_permanent
@@ -35,7 +36,8 @@ func add_buff_and_debuff(buff_and_debuff : BuffAndDebuff, owner : Entity) -> voi
 			CombatSystem.get_turn_counter(),
 			owner,
 			"Buff and Debuff applied",
-			buff_and_debuff
+			buff_and_debuff,
+			stacks
 		)
 		CombatLog.register(combat_log_entry)
 		return
@@ -56,7 +58,8 @@ func add_buff_and_debuff(buff_and_debuff : BuffAndDebuff, owner : Entity) -> voi
 			CombatSystem.get_turn_counter(),
 			owner,
 			"Buff and Debuff refreshed successfully",
-			buff_and_debuff
+			buff_and_debuff,
+			added_stacks
 		)
 		CombatLog.register(combat_log_entry)
 

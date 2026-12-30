@@ -12,6 +12,7 @@
 [sub_resource type="Resource" id="Resource_p40vt"]
 script = ExtResource("3_k53ak")
 buff_and_debuff = ExtResource("2_mwl2r")
+initial_stacks = 3
 target_mode = 2
 metadata/_custom_type_script = "uid://cf6kdelbuccca"
 
