@@ -11,15 +11,25 @@ func set_ui_playback_delay(value : float) -> void:
 	ui_playback_delay = value
 
 ## Buff and Debuff bar, as well as the details
+const DEFAULT_BUFF_AND_DEBUFF_DISPLAY_PRECISION : int = 2
+const MIN_BUFF_AND_DEBUFF_DISPLAY_PRECISION : int = 1
+const MAX_BUFF_AND_DEBUFF_DISPLAY_PRECISION : int = 6
 var buff_and_debuff_display_fixed_precision : bool = false
-var buff_and_debuff_display_precision : int = 2:
+var buff_and_debuff_display_precision : int = DEFAULT_BUFF_AND_DEBUFF_DISPLAY_PRECISION:
 	set(value):
-		buff_and_debuff_display_precision = clampi(value, 1, 4)
+		buff_and_debuff_display_precision = clampi(
+			value, 
+			MIN_BUFF_AND_DEBUFF_DISPLAY_PRECISION, 
+			MAX_BUFF_AND_DEBUFF_DISPLAY_PRECISION
+		)
+
+func set_buff_and_debuff_fixed_precision(enable : bool) -> void:
+	buff_and_debuff_display_fixed_precision = enable
+
+func set_buff_and_debuff_display_precision(value : int) -> void:
+	buff_and_debuff_display_precision = value
 
 ## Use Utility AI, disable to test manually
 var use_utility_ai : bool = false
-func enable_utility_ai() -> void:
-	use_utility_ai = true
-
-func disable_utility_ai() -> void:
-	use_utility_ai = false
+func set_utility_ai(enable : bool) -> void:
+	use_utility_ai = enable

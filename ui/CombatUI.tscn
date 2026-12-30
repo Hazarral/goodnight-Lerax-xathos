@@ -36,6 +36,7 @@ player_faction_entity_templates = Array[ExtResource("6_rqx7n")]([ExtResource("4_
 encounter = ExtResource("6_28h72")
 use_utility_ai = true
 ui_playback_delay = 0.0
+buff_and_debuff_display_precision = 6
 
 [node name="Background" type="ColorRect" parent="." unique_id=1394668291]
 layout_mode = 1

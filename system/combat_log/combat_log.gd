@@ -172,7 +172,8 @@ func play_logs() -> void:
 		_playback_cursor = index + 1
 		
 		## The mandatory delay
-		await get_tree().create_timer(GlobalSettings.ui_playback_delay).timeout
+		if GlobalSettings.ui_playback_delay > 0.0:
+			await get_tree().create_timer(GlobalSettings.ui_playback_delay).timeout
 		
 		index += 1
 	

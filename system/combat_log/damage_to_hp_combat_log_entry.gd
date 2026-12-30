@@ -58,5 +58,6 @@ func execute_visuals() -> void:
 	if CombatLog.entity_info_card_registry.has(actor):
 		var card := CombatLog.entity_info_card_registry[actor]
 		var tween_time := GlobalSettings.ui_playback_delay
-
-		card.tween_hp(current_hp_after, tween_time)
+		
+		if tween_time > 0.0:
+			card.tween_hp(current_hp_after, tween_time)
