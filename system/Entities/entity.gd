@@ -1146,14 +1146,6 @@ func apply_buff_and_debuff(buff_and_debuff : BuffAndDebuff) -> void:
 		current_shields[i] += maxi(0, get_max_shield(i) - old_max_shields[i])
 	
 	_recompute_all_stats()
-	
-	var combat_log_entry := BuffAndDebuffAppliedCombatLogEntry.new(
-		CombatSystem.get_turn_counter(),
-		self,
-		"Buff and Debuff applied",
-		buff_and_debuff
-	)
-	CombatLog.register(combat_log_entry)
 
 func remove_buff_and_debuff(buff_and_debuff : BuffAndDebuff) -> void:
 	buff_and_debuff_manager.remove_buff_and_debuff(buff_and_debuff)

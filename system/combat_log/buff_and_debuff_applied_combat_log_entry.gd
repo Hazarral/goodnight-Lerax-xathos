@@ -3,7 +3,7 @@ extends CombatLogEntry
 
 var buff_and_debuff : BuffAndDebuff
 
-const BASIC_TEMPLATE := "> %s receives [color=%s]%s[/color]"
+const BASIC_TEMPLATE := "> %s receives [color=%s]%s Stack%s[/color] of [color=%s]%s[/color]"
 const EXTRA_PERMANENT_TEMPLATE := " permanently"
 const EXTRA_TURN_TEMPLATE := " for %d Turn%s"
 
@@ -17,8 +17,10 @@ func _init(
 	buff_and_debuff = p_buff_and_debuff
 
 func render_basic() -> String:
+	var stacks := buff_and_debuff.get_stacks()
 	var text := BASIC_TEMPLATE % [
 		actor.get_entity_name_with_suffix(),
+		DamageAndDoT.GENERIC_COLOR_HEX, stacks, DisplayUtility.plural_ending(stacks),
 		DamageAndDoT.GENERIC_COLOR_HEX, buff_and_debuff.buff_and_debuff_name
 	]
 	

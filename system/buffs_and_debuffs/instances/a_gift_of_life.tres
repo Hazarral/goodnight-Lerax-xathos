@@ -5,5 +5,6 @@
 [resource]
 script = ExtResource("1_1t4w5")
 buff_and_debuff_name = &"A Gift of Life"
+has_unlimited_stacking = true
 final_damage_received_true_multiplicative = 0.8
 metadata/_custom_type_script = "uid://cs47mymn2ir7n"

@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="Action" format=3 uid="uid://b0oshc0th1p3v"]
+
+[ext_resource type="Script" uid="uid://bph88anu45uoo" path="res://system/actions/action_event.gd" id="1_uvoj7"]
+[ext_resource type="Script" uid="uid://djb5adhnvhmsn" path="res://system/ui/description_segments/description_segment.gd" id="2_2qdqg"]
+[ext_resource type="Resource" uid="uid://0pdjo08ech5e" path="res://system/buffs_and_debuffs/instances/flat_shield.tres" id="2_mwl2r"]
+[ext_resource type="Script" uid="uid://cf6kdelbuccca" path="res://system/actions/apply_buff_and_debuff_action_event.gd" id="3_k53ak"]
+[ext_resource type="Script" uid="uid://doysxg78oub0w" path="res://system/actions/action.gd" id="3_nfiym"]
+[ext_resource type="Script" uid="uid://dyb2pec6aaxji" path="res://system/ui/description_segments/text_segment.gd" id="5_r3n7x"]
+[ext_resource type="Script" uid="uid://c2il1bbi1ss1b" path="res://system/utility_ai/utility.gd" id="7_s7k0a"]
+[ext_resource type="Script" uid="uid://dodttldcqs87q" path="res://system/utility_ai/utility_entry.gd" id="8_yatxm"]
+
+[sub_resource type="Resource" id="Resource_p40vt"]
+script = ExtResource("3_k53ak")
+buff_and_debuff = ExtResource("2_mwl2r")
+target_mode = 2
+metadata/_custom_type_script = "uid://cf6kdelbuccca"
+
+[sub_resource type="Resource" id="Resource_7j622"]
+script = ExtResource("5_r3n7x")
+text = "Apply +100 Health, +100 Fire Shield, +100 Water Shield to self."
+metadata/_custom_type_script = "uid://dyb2pec6aaxji"
+
+[sub_resource type="Resource" id="Resource_mdf4b"]
+script = ExtResource("8_yatxm")
+tag = 2
+target_mode = 2
+
+[sub_resource type="Resource" id="Resource_4uuvo"]
+script = ExtResource("8_yatxm")
+tag = 15
+target_mode = 2
+
+[sub_resource type="Resource" id="Resource_c4ct3"]
+script = ExtResource("8_yatxm")
+tag = 16
+target_mode = 2
+
+[sub_resource type="Resource" id="Resource_mwl2r"]
+script = ExtResource("7_s7k0a")
+utility_entries = Array[ExtResource("8_yatxm")]([SubResource("Resource_mdf4b"), SubResource("Resource_4uuvo"), SubResource("Resource_c4ct3")])
+considerations = Array[int]([15, 16, 19, 20, 7, 17, 2, 18, 3])
+metadata/_custom_type_script = "uid://c2il1bbi1ss1b"
+
+[resource]
+script = ExtResource("3_nfiym")
+credit = &"Hazarral"
+action_name = "Apply Flat Shield Buff"
+description_segments = Array[ExtResource("2_2qdqg")]([SubResource("Resource_7j622")])
+action_events = Array[ExtResource("1_uvoj7")]([SubResource("Resource_p40vt")])
+utility = SubResource("Resource_mwl2r")
+metadata/_custom_type_script = "uid://doysxg78oub0w"
