@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://b5etb2vg83gh1" path="res://system/actions/apply_status_effect_action_event.gd" id="2_jnf5m"]
 [ext_resource type="Script" uid="uid://x3uk4u3duw0u" path="res://system/status_effects/status_effect.gd" id="3_6t233"]
 [ext_resource type="Script" uid="uid://doysxg78oub0w" path="res://system/actions/action.gd" id="3_gkwm7"]
-[ext_resource type="Resource" uid="uid://b58ttfiferyc" path="res://system/status_effects/instances/allies/ashen_flame.tres" id="4_jnf5m"]
+[ext_resource type="Resource" uid="uid://b58ttfiferyc" path="res://system/status_effects/instances/allies/wwnn/ashen_flame.tres" id="4_jnf5m"]
 [ext_resource type="Script" uid="uid://dyb2pec6aaxji" path="res://system/ui/description_segments/text_segment.gd" id="6_r7nb3"]
 [ext_resource type="Script" uid="uid://d0c4l5ycbx5ue" path="res://system/ui/description_segments/line_break_segment.gd" id="7_bouiv"]
 [ext_resource type="Script" uid="uid://dkl0chnt0ao1p" path="res://system/ui/description_segments/apply_status_segment.gd" id="8_uxw47"]

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TheInevitableDawn" format=3 uid="uid://bci22wvxri31b"]
+
+[ext_resource type="Script" uid="uid://dhe541coo8tcx" path="res://system/status_effects/instances/allies/wwnn/the_inevitable_dawn.gd" id="1_10lhh"]
+
+[resource]
+script = ExtResource("1_10lhh")
+effect_name = "The Inevitable Dawn"
+is_permanent = true
+description = "Overridden by get_description()"
+metadata/_custom_type_script = "uid://dhe541coo8tcx"

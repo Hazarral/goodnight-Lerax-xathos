@@ -6,7 +6,7 @@ const POTENCY_SCALING := 10.0
 const MASTERY_SCALING := 10.0
 const STACKS := 1
 
-const DAMAGE_RECEIVED_REDUCTION_BUFF := preload("res://system/buffs_and_debuffs/instances/a_gift_of_life.tres")
+const DAMAGE_RECEIVED_REDUCTION_BUFF := preload("res://system/buffs_and_debuffs/instances/wwnn_enemies/a_gift_of_life.tres")
 
 const DESCRIPTION := "On death, grants all player characters [color=%s]%.2fx Final Damage Received[/color] for [color=%s]%d Turn%s[/color] and heals them for [color=%s]%.2f Health[/color]." 
 

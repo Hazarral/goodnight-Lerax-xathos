@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TheSunShalRise" format=3 uid="uid://cjqv07fl0abns"]
+
+[ext_resource type="Script" uid="uid://csqnwtg3ntmv8" path="res://system/status_effects/instances/allies/wwnn/the_sun_shall_rise.gd" id="1_40r3y"]
+
+[resource]
+script = ExtResource("1_40r3y")
+effect_name = "The Sun Shall Rise"
+is_permanent = true
+description = "Overridden by get_description()"
+metadata/_custom_type_script = "uid://csqnwtg3ntmv8"

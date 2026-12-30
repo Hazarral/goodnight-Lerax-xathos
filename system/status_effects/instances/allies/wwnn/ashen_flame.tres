@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="AshenFlame" format=3 uid="uid://b58ttfiferyc"]
 
-[ext_resource type="Script" uid="uid://dvlu88pftqn5t" path="res://system/status_effects/instances/allies/ashen_flame.gd" id="1_47agl"]
+[ext_resource type="Script" uid="uid://dvlu88pftqn5t" path="res://system/status_effects/instances/allies/wwnn/ashen_flame.gd" id="1_47agl"]
 
 [resource]
 script = ExtResource("1_47agl")

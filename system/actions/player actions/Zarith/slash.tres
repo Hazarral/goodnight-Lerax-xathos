@@ -1,0 +1,98 @@
+[gd_resource type="Resource" script_class="Action" format=3 uid="uid://dieonu3dulne8"]
+
+[ext_resource type="Script" uid="uid://bph88anu45uoo" path="res://system/actions/action_event.gd" id="1_kqv5k"]
+[ext_resource type="Script" uid="uid://bynvgjn3rbg0e" path="res://system/actions/damage_action_event.gd" id="2_o646p"]
+[ext_resource type="Script" uid="uid://djb5adhnvhmsn" path="res://system/ui/description_segments/description_segment.gd" id="3_bo2jf"]
+[ext_resource type="Script" uid="uid://dyb2pec6aaxji" path="res://system/ui/description_segments/text_segment.gd" id="4_bxo7r"]
+[ext_resource type="Script" uid="uid://d0c4l5ycbx5ue" path="res://system/ui/description_segments/line_break_segment.gd" id="5_hqn5s"]
+[ext_resource type="Script" uid="uid://b5tvpmksfnn2p" path="res://system/ui/description_segments/damage_segment.gd" id="6_580st"]
+[ext_resource type="Script" uid="uid://cfp2mohxm1c47" path="res://system/ui/description_segments/target_segment.gd" id="7_omuvq"]
+[ext_resource type="Script" uid="uid://doysxg78oub0w" path="res://system/actions/action.gd" id="8_wvrlb"]
+[ext_resource type="Script" uid="uid://c2il1bbi1ss1b" path="res://system/utility_ai/utility.gd" id="9_2p8ca"]
+[ext_resource type="Script" uid="uid://dodttldcqs87q" path="res://system/utility_ai/utility_entry.gd" id="10_fcriy"]
+
+[sub_resource type="Resource" id="Resource_6ecxr"]
+script = ExtResource("2_o646p")
+amount = 20
+mastery_scaling = 1.0
+target_faction = 1
+target_mode = 3
+metadata/_custom_type_script = "uid://bynvgjn3rbg0e"
+
+[sub_resource type="Resource" id="Resource_xnpca"]
+script = ExtResource("4_bxo7r")
+text = "Basic swing of a swordsman, he thinks."
+metadata/_custom_type_script = "uid://dyb2pec6aaxji"
+
+[sub_resource type="Resource" id="Resource_74lml"]
+script = ExtResource("5_hqn5s")
+metadata/_custom_type_script = "uid://d0c4l5ycbx5ue"
+
+[sub_resource type="Resource" id="Resource_nxwc1"]
+script = ExtResource("4_bxo7r")
+text = "Deals"
+metadata/_custom_type_script = "uid://dyb2pec6aaxji"
+
+[sub_resource type="Resource" id="Resource_m6jpw"]
+script = ExtResource("6_580st")
+damage_type = 5
+base_damage = 20.0
+potency_scaling = 1.0
+metadata/_custom_type_script = "uid://b5tvpmksfnn2p"
+
+[sub_resource type="Resource" id="Resource_bwwn5"]
+script = ExtResource("4_bxo7r")
+text = "and"
+metadata/_custom_type_script = "uid://dyb2pec6aaxji"
+
+[sub_resource type="Resource" id="Resource_v7wi4"]
+script = ExtResource("6_580st")
+base_damage = 20.0
+mastery_scaling = 1.0
+metadata/_custom_type_script = "uid://b5tvpmksfnn2p"
+
+[sub_resource type="Resource" id="Resource_bs63j"]
+script = ExtResource("7_omuvq")
+target_faction = 1
+metadata/_custom_type_script = "uid://cfp2mohxm1c47"
+
+[sub_resource type="Resource" id="Resource_h1du5"]
+script = ExtResource("2_o646p")
+damage_type = 5
+amount = 20
+potency_scaling = 1.0
+target_faction = 1
+target_mode = 0
+metadata/_custom_type_script = "uid://bynvgjn3rbg0e"
+
+[sub_resource type="Resource" id="Resource_r4u0q"]
+script = ExtResource("10_fcriy")
+tag = 2
+target_faction = 1
+
+[sub_resource type="Resource" id="Resource_0e2j4"]
+script = ExtResource("10_fcriy")
+target_faction = 1
+
+[sub_resource type="Resource" id="Resource_beefk"]
+script = ExtResource("10_fcriy")
+target_faction = 1
+target_mode = 3
+
+[sub_resource type="Resource" id="Resource_crp8t"]
+script = ExtResource("9_2p8ca")
+utility_entries = Array[ExtResource("10_fcriy")]([SubResource("Resource_r4u0q"), SubResource("Resource_0e2j4"), SubResource("Resource_beefk")])
+considerations = Array[int]([15, 16, 19, 20, 7, 0, 1, 4])
+metadata/_custom_type_script = "uid://c2il1bbi1ss1b"
+
+[resource]
+script = ExtResource("8_wvrlb")
+credit = &"Hazarral"
+origin = 1
+action_name = "Slash"
+action_point_cost = 1
+description_segments = Array[ExtResource("3_bo2jf")]([SubResource("Resource_xnpca"), SubResource("Resource_74lml"), SubResource("Resource_nxwc1"), SubResource("Resource_m6jpw"), SubResource("Resource_bwwn5"), SubResource("Resource_v7wi4"), SubResource("Resource_bs63j")])
+single_target_action_event = SubResource("Resource_h1du5")
+action_events = Array[ExtResource("1_kqv5k")]([SubResource("Resource_6ecxr")])
+utility = SubResource("Resource_crp8t")
+metadata/_custom_type_script = "uid://doysxg78oub0w"

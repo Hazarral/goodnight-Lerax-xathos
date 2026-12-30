@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="RecruitTemplate" format=3 uid="uid://bv5m3g56hflfv"]
+
+[ext_resource type="Resource" uid="uid://cs2x0wi31w166" path="res://system/entities/templates/player_side/wwnn/zarith_ai_profile.tres" id="1_vo3u4"]
+[ext_resource type="Script" uid="uid://doysxg78oub0w" path="res://system/actions/action.gd" id="1_wnlba"]
+[ext_resource type="Script" uid="uid://x3uk4u3duw0u" path="res://system/status_effects/status_effect.gd" id="2_vo3u4"]
+[ext_resource type="Resource" uid="uid://dieonu3dulne8" path="res://system/actions/player actions/Zarith/slash.tres" id="3_ho3uw"]
+[ext_resource type="Resource" uid="uid://dlo8pbg80gvqf" path="res://system/actions/player actions/Zarith/cleave.tres" id="3_i6tw8"]
+[ext_resource type="Script" uid="uid://ck4vxttlpy1om" path="res://system/entities/templates/recruit_template.gd" id="3_jle8n"]
+[ext_resource type="Resource" uid="uid://b1wxwdtr82d4s" path="res://system/actions/player actions/Zarith/twilight.tres" id="5_ho3uw"]
+[ext_resource type="Resource" uid="uid://cjqv07fl0abns" path="res://system/status_effects/instances/allies/wwnn/the_sun_shall_rise.tres" id="7_8xexy"]
+[ext_resource type="Resource" uid="uid://bci22wvxri31b" path="res://system/status_effects/instances/allies/wwnn/the_inevitable_dawn.tres" id="8_fyw4g"]
+
+[resource]
+script = ExtResource("3_jle8n")
+origin = 1
+credit = &"Hazarral"
+entity_name = "Zarith"
+is_player_faction = true
+ai_profile = ExtResource("1_vo3u4")
+potency = 20
+mastery = 20
+max_hp = 2000
+fire_shield = 50
+water_shield = 50
+wind_shield = 50
+poison_shield = 50
+lightning_shield = 50
+physical_shield = 50
+earth_shield = 50
+ice_shield = 50
+max_action_point = 5
+starting_action_point = 5
+action_point_regen_per_turn = 4
+innate_actions = Array[ExtResource("1_wnlba")]([ExtResource("3_ho3uw"), ExtResource("3_i6tw8"), ExtResource("5_ho3uw")])
+passives = Array[ExtResource("2_vo3u4")]([ExtResource("7_8xexy"), ExtResource("8_fyw4g")])
+metadata/_custom_type_script = "uid://ck4vxttlpy1om"
