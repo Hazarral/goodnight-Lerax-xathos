@@ -4,6 +4,7 @@ extends StatusEffect
 const BASE_HEALING := 100
 const POTENCY_SCALING := 10.0
 const MASTERY_SCALING := 10.0
+const STACKS := 1
 
 const DAMAGE_RECEIVED_REDUCTION_BUFF := preload("res://system/buffs_and_debuffs/instances/a_gift_of_life.tres")
 
@@ -38,7 +39,7 @@ func _trigger(_context : DeathContext) -> void:
 	var heal_amount := _get_heal_amount()
 	var multi_heal_event := MultiCombatEvent.new(source)
 	for entity in CombatSystem.get_valid_targets(ActionEvent.TargetFaction.PLAYER, ActionEvent.TargetState.ALL):
-		entity.apply_buff_and_debuff(DAMAGE_RECEIVED_REDUCTION_BUFF)
+		entity.apply_buff_and_debuff(DAMAGE_RECEIVED_REDUCTION_BUFF, STACKS)
 		var heal_event := HealEvent.new(source, entity, heal_amount)
 		multi_heal_event.add_event(heal_event)
 	CombatSystem.inject_multi_combat_event(multi_heal_event)

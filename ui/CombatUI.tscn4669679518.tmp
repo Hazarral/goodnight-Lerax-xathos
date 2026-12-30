@@ -1,0 +1,449 @@
+[gd_scene format=3 uid="uid://00irjgp2o0tn"]
+
+[ext_resource type="Theme" uid="uid://b22qfjr0ovdew" path="res://ui/CombatTheme.tres" id="1_theme"]
+[ext_resource type="Script" uid="uid://drekl6s4imnxo" path="res://scripts/combat_ui.gd" id="2_script"]
+[ext_resource type="Resource" uid="uid://rnqvtjaoiwov" path="res://system/entities/templates/player_side/player_the_draechen.tres" id="4_0ncfs"]
+[ext_resource type="Resource" uid="uid://ey2bmj4vfqqr" path="res://system/map/encounters/wwnn_elite_encounter_1.tres" id="6_28h72"]
+[ext_resource type="Script" uid="uid://nf30jicvf3ri" path="res://system/entities/entity_template.gd" id="6_rqx7n"]
+[ext_resource type="Resource" uid="uid://bt5owsd6ij6gr" path="res://system/entities/templates/player_side/wwnn/roslum.tres" id="7_bnnle"]
+[ext_resource type="PackedScene" uid="uid://bi7f7265qr116" path="res://ui/action_button.tscn" id="8_v1jbt"]
+[ext_resource type="PackedScene" uid="uid://bm0xfhl4g6ngo" path="res://ui/void_bar.tscn" id="9_bnnle"]
+[ext_resource type="PackedScene" uid="uid://ct0jge8exhfgf" path="res://ui/buff_and_debuff_bar.tscn" id="10_lmode"]
+[ext_resource type="Shader" uid="uid://c7uk1xaqh7ixm" path="res://ui/shaders/targeting_phase.gdshader" id="12_28h72"]
+[ext_resource type="Script" uid="uid://drdu2tmuequr4" path="res://ui/targeting_phase_canvas_layer.gd" id="12_cwnra"]
+[ext_resource type="PackedScene" uid="uid://5pr35fxsp354" path="res://ui/target_phase_bar.tscn" id="14_xfgh3"]
+
+[sub_resource type="Theme" id="Theme_qbsgc"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jpyye"]
+shader = ExtResource("12_28h72")
+shader_parameter/key_a = Color(0.4667, 0, 0, 1)
+shader_parameter/key_b = Color(0.2314, 0, 0, 1)
+shader_parameter/tolerance = 0.1200000057
+shader_parameter/feather = 0.005
+shader_parameter/gray_amount = 0.0
+
+[node name="CombatUI" type="Control" unique_id=1152202896]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+player_faction_entity_templates = Array[ExtResource("6_rqx7n")]([ExtResource("4_0ncfs"), ExtResource("7_bnnle")])
+encounter = ExtResource("6_28h72")
+use_utility_ai = true
+ui_playback_delay = 0.0
+buff_and_debuff_display_precision = 6
+
+[node name="Background" type="ColorRect" parent="." unique_id=1394668291]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.047, 0.043, 0.055, 1)
+
+[node name="Frame" type="MarginContainer" parent="." unique_id=1620882336]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="Root" type="VBoxContainer" parent="Frame" unique_id=1407618481]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Topbar" type="PanelContainer" parent="Frame/Root" unique_id=689072876]
+layout_mode = 2
+theme_type_variation = &"RaisedPanel"
+
+[node name="TopbarRow" type="HBoxContainer" parent="Frame/Root/Topbar" unique_id=1682216773]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Lifespan" type="VBoxContainer" parent="Frame/Root/Topbar/TopbarRow" unique_id=490550482]
+layout_mode = 2
+size_flags_horizontal = 4
+alignment = 2
+
+[node name="LifespanLabel" type="Label" parent="Frame/Root/Topbar/TopbarRow/Lifespan" unique_id=948809278]
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+theme_override_font_sizes/font_size = 20
+text = "TIME TO LIVE"
+horizontal_alignment = 2
+
+[node name="LifespanValue" type="Label" parent="Frame/Root/Topbar/TopbarRow/Lifespan" unique_id=756974847]
+layout_mode = 2
+theme_type_variation = &"EmberLabel"
+theme_override_font_sizes/font_size = 15
+text = "4 days, 6 hrs"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Frame/Root" unique_id=1641242799]
+custom_minimum_size = Vector2(0, 340)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Frame/Root/HBoxContainer" unique_id=1498050149]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="EntityInfoRow" type="HBoxContainer" parent="Frame/Root/HBoxContainer/VBoxContainer" unique_id=545540713]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PartyPanel" type="PanelContainer" parent="Frame/Root/HBoxContainer/VBoxContainer/EntityInfoRow" unique_id=751493100]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+
+[node name="PartyCol" type="VBoxContainer" parent="Frame/Root/HBoxContainer/VBoxContainer/EntityInfoRow/PartyPanel" unique_id=343256538]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="Label" parent="Frame/Root/HBoxContainer/VBoxContainer/EntityInfoRow/PartyPanel/PartyCol" unique_id=1612595729]
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+text = "YOUR PARTY"
+
+[node name="RosterScroll" type="ScrollContainer" parent="Frame/Root/HBoxContainer/VBoxContainer/EntityInfoRow/PartyPanel/PartyCol" unique_id=599630738]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RosterList" type="VBoxContainer" parent="Frame/Root/HBoxContainer/VBoxContainer/EntityInfoRow/PartyPanel/PartyCol/RosterScroll" unique_id=434083413]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="EnemyPanel" type="PanelContainer" parent="Frame/Root/HBoxContainer/VBoxContainer/EntityInfoRow" unique_id=1248686686]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+
+[node name="EnemyCol" type="VBoxContainer" parent="Frame/Root/HBoxContainer/VBoxContainer/EntityInfoRow/EnemyPanel" unique_id=1304019750]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="Label" parent="Frame/Root/HBoxContainer/VBoxContainer/EntityInfoRow/EnemyPanel/EnemyCol" unique_id=1007214872]
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+text = "ENEMIES"
+
+[node name="RosterScroll" type="ScrollContainer" parent="Frame/Root/HBoxContainer/VBoxContainer/EntityInfoRow/EnemyPanel/EnemyCol" unique_id=517870269]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RosterList" type="VBoxContainer" parent="Frame/Root/HBoxContainer/VBoxContainer/EntityInfoRow/EnemyPanel/EnemyCol/RosterScroll" unique_id=1448608430]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="InspectorPanel" type="PanelContainer" parent="Frame/Root/HBoxContainer/VBoxContainer/EntityInfoRow" unique_id=1009306168]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="InspectorCol" type="VBoxContainer" parent="Frame/Root/HBoxContainer/VBoxContainer/EntityInfoRow/InspectorPanel" unique_id=1443366090]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="Label" parent="Frame/Root/HBoxContainer/VBoxContainer/EntityInfoRow/InspectorPanel/InspectorCol" unique_id=1095148201]
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+text = "INSPECTOR (TRUE SIGHT)"
+
+[node name="InspScroll" type="ScrollContainer" parent="Frame/Root/HBoxContainer/VBoxContainer/EntityInfoRow/InspectorPanel/InspectorCol" unique_id=57609054]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="InspBody" type="VBoxContainer" parent="Frame/Root/HBoxContainer/VBoxContainer/EntityInfoRow/InspectorPanel/InspectorCol/InspScroll" unique_id=379258]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="TitleRow" type="HBoxContainer" parent="Frame/Root/HBoxContainer/VBoxContainer/EntityInfoRow/InspectorPanel/InspectorCol/InspScroll/InspBody" unique_id=1068601400]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Name" type="Label" parent="Frame/Root/HBoxContainer/VBoxContainer/EntityInfoRow/InspectorPanel/InspectorCol/InspScroll/InspBody/TitleRow" unique_id=1370425191]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_type_variation = &"NameLabel"
+theme_override_font_sizes/font_size = 25
+text = "EntityName"
+
+[node name="State" type="Label" parent="Frame/Root/HBoxContainer/VBoxContainer/EntityInfoRow/InspectorPanel/InspectorCol/InspScroll/InspBody/TitleRow" unique_id=2052893267]
+layout_mode = 2
+size_flags_vertical = 1
+theme_type_variation = &"NameLabel"
+theme_override_font_sizes/font_size = 25
+text = "[STATE]"
+horizontal_alignment = 2
+
+[node name="HPLine" type="Label" parent="Frame/Root/HBoxContainer/VBoxContainer/EntityInfoRow/InspectorPanel/InspectorCol/InspScroll/InspBody" unique_id=2085227888]
+layout_mode = 2
+theme_type_variation = &"MonoLabelBright"
+theme_override_font_sizes/font_size = 20
+text = "HP: X / X"
+
+[node name="PotencyLine" type="Label" parent="Frame/Root/HBoxContainer/VBoxContainer/EntityInfoRow/InspectorPanel/InspectorCol/InspScroll/InspBody" unique_id=1413498432]
+layout_mode = 2
+theme_type_variation = &"MonoLabelBright"
+theme_override_font_sizes/font_size = 20
+text = "Potency: X (+y)"
+
+[node name="MasteryLine" type="Label" parent="Frame/Root/HBoxContainer/VBoxContainer/EntityInfoRow/InspectorPanel/InspectorCol/InspScroll/InspBody" unique_id=1555152114]
+layout_mode = 2
+theme_type_variation = &"MonoLabelBright"
+theme_override_font_sizes/font_size = 20
+text = "Mastery: X (+y)"
+
+[node name="ShieldGrid" type="GridContainer" parent="Frame/Root/HBoxContainer/VBoxContainer/EntityInfoRow/InspectorPanel/InspectorCol/InspScroll/InspBody" unique_id=1719927465]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 4
+
+[node name="VoidBar" parent="Frame/Root/HBoxContainer/VBoxContainer/EntityInfoRow/InspectorPanel/InspectorCol/InspScroll/InspBody" unique_id=680535464 instance=ExtResource("9_bnnle")]
+layout_mode = 2
+
+[node name="ElementalDoTList" type="VBoxContainer" parent="Frame/Root/HBoxContainer/VBoxContainer/EntityInfoRow/InspectorPanel/InspectorCol/InspScroll/InspBody" unique_id=930276820]
+layout_mode = 2
+
+[node name="StatusEffectLabel" type="Label" parent="Frame/Root/HBoxContainer/VBoxContainer/EntityInfoRow/InspectorPanel/InspectorCol/InspScroll/InspBody" unique_id=1559059715]
+layout_mode = 2
+text = "- Status Effects -"
+horizontal_alignment = 1
+
+[node name="StatusEffectList" type="VBoxContainer" parent="Frame/Root/HBoxContainer/VBoxContainer/EntityInfoRow/InspectorPanel/InspectorCol/InspScroll/InspBody" unique_id=1663441655]
+layout_mode = 2
+
+[node name="BuffAndDebuffLabel" type="Label" parent="Frame/Root/HBoxContainer/VBoxContainer/EntityInfoRow/InspectorPanel/InspectorCol/InspScroll/InspBody" unique_id=1048768846]
+layout_mode = 2
+text = "- Buffs and Debuffs -"
+horizontal_alignment = 1
+
+[node name="BuffAndDebuffBar" parent="Frame/Root/HBoxContainer/VBoxContainer/EntityInfoRow/InspectorPanel/InspectorCol/InspScroll/InspBody" unique_id=743208292 instance=ExtResource("10_lmode")]
+layout_mode = 2
+
+[node name="ActionBar" type="PanelContainer" parent="Frame/Root/HBoxContainer/VBoxContainer" unique_id=962627189]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+theme_type_variation = &"RaisedPanel"
+
+[node name="ActionBarRow" type="HBoxContainer" parent="Frame/Root/HBoxContainer/VBoxContainer/ActionBar" unique_id=1053541163]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="Frame/Root/HBoxContainer/VBoxContainer/ActionBar/ActionBarRow" unique_id=2008118611]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Frame/Root/HBoxContainer/VBoxContainer/ActionBar/ActionBarRow/MarginContainer" unique_id=1672440537]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Frame/Root/HBoxContainer/VBoxContainer/ActionBar/ActionBarRow/MarginContainer/VBoxContainer" unique_id=1911302802]
+layout_mode = 2
+
+[node name="PortraitBox" type="PanelContainer" parent="Frame/Root/HBoxContainer/VBoxContainer/ActionBar/ActionBarRow/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1042154836]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_type_variation = &"CardPanel"
+
+[node name="PortraitCell" type="VBoxContainer" parent="Frame/Root/HBoxContainer/VBoxContainer/ActionBar/ActionBarRow/MarginContainer/VBoxContainer/HBoxContainer" unique_id=439180414]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="PortraitName" type="Label" parent="Frame/Root/HBoxContainer/VBoxContainer/ActionBar/ActionBarRow/MarginContainer/VBoxContainer/HBoxContainer/PortraitCell" unique_id=1805180956]
+layout_mode = 2
+size_flags_horizontal = 0
+theme = SubResource("Theme_qbsgc")
+theme_type_variation = &"NameLabel"
+theme_override_font_sizes/font_size = 20
+text = "Draechen"
+
+[node name="PotencyLabel" type="Label" parent="Frame/Root/HBoxContainer/VBoxContainer/ActionBar/ActionBarRow/MarginContainer/VBoxContainer/HBoxContainer/PortraitCell" unique_id=1535197067]
+layout_mode = 2
+size_flags_horizontal = 2
+theme_type_variation = &"NameLabel"
+theme_override_font_sizes/font_size = 15
+text = "Potency: X"
+
+[node name="MasteryLabel" type="Label" parent="Frame/Root/HBoxContainer/VBoxContainer/ActionBar/ActionBarRow/MarginContainer/VBoxContainer/HBoxContainer/PortraitCell" unique_id=547243573]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"NameLabel"
+theme_override_font_sizes/font_size = 15
+text = "Mastery: X"
+
+[node name="EndTurnButton" type="Button" parent="Frame/Root/HBoxContainer/VBoxContainer/ActionBar/ActionBarRow/MarginContainer/VBoxContainer" unique_id=1837436638]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme = ExtResource("1_theme")
+theme_override_font_sizes/font_size = 20
+text = "End Turn"
+
+[node name="ActionScroll" type="ScrollContainer" parent="Frame/Root/HBoxContainer/VBoxContainer/ActionBar/ActionBarRow" unique_id=717535405]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Frame/Root/HBoxContainer/VBoxContainer/ActionBar/ActionBarRow/ActionScroll" unique_id=1496125928]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="APBlock" type="VBoxContainer" parent="Frame/Root/HBoxContainer/VBoxContainer/ActionBar/ActionBarRow/ActionScroll/VBoxContainer" unique_id=2033460896]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="APLabel" type="Label" parent="Frame/Root/HBoxContainer/VBoxContainer/ActionBar/ActionBarRow/ActionScroll/VBoxContainer/APBlock" unique_id=235915660]
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+text = "ACTION POINTS  6 / 10"
+
+[node name="APPips" type="HBoxContainer" parent="Frame/Root/HBoxContainer/VBoxContainer/ActionBar/ActionBarRow/ActionScroll/VBoxContainer/APBlock" unique_id=1945833613]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Pip1" type="Panel" parent="Frame/Root/HBoxContainer/VBoxContainer/ActionBar/ActionBarRow/ActionScroll/VBoxContainer/APBlock/APPips" unique_id=1801259963]
+custom_minimum_size = Vector2(11, 11)
+layout_mode = 2
+theme_type_variation = &"VoidBadge"
+
+[node name="Pip2" type="Panel" parent="Frame/Root/HBoxContainer/VBoxContainer/ActionBar/ActionBarRow/ActionScroll/VBoxContainer/APBlock/APPips" unique_id=1977587349]
+custom_minimum_size = Vector2(11, 11)
+layout_mode = 2
+theme_type_variation = &"VoidBadge"
+
+[node name="Pip3" type="Panel" parent="Frame/Root/HBoxContainer/VBoxContainer/ActionBar/ActionBarRow/ActionScroll/VBoxContainer/APBlock/APPips" unique_id=1614814622]
+custom_minimum_size = Vector2(11, 11)
+layout_mode = 2
+
+[node name="ActionList" type="VBoxContainer" parent="Frame/Root/HBoxContainer/VBoxContainer/ActionBar/ActionBarRow/ActionScroll/VBoxContainer" unique_id=1095021438]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 5
+
+[node name="BiteBtn" parent="Frame/Root/HBoxContainer/VBoxContainer/ActionBar/ActionBarRow/ActionScroll/VBoxContainer/ActionList" unique_id=1563405365 instance=ExtResource("8_v1jbt")]
+layout_mode = 2
+
+[node name="LogPanel" type="PanelContainer" parent="Frame/Root/HBoxContainer" unique_id=305808400]
+custom_minimum_size = Vector2(525, 0)
+layout_mode = 2
+
+[node name="LogCol" type="VBoxContainer" parent="Frame/Root/HBoxContainer/LogPanel" unique_id=503906168]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Header" type="Label" parent="Frame/Root/HBoxContainer/LogPanel/LogCol" unique_id=924506501]
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+text = "COMBAT LOG"
+
+[node name="TabBar" type="TabBar" parent="Frame/Root/HBoxContainer/LogPanel/LogCol" unique_id=1341007422]
+layout_mode = 2
+current_tab = 0
+tab_count = 3
+tab_0/title = "Basic"
+tab_0/tooltip = "Basic information :3"
+tab_1/title = "Advanced"
+tab_1/tooltip = "Advanced information for advanced players"
+tab_2/title = "Developer"
+tab_2/tooltip = "Short, dense description of the parameters involved"
+
+[node name="LogScroll" type="ScrollContainer" parent="Frame/Root/HBoxContainer/LogPanel/LogCol" unique_id=1670322581]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LogText" type="RichTextLabel" parent="Frame/Root/HBoxContainer/LogPanel/LogCol/LogScroll" unique_id=1338062492]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+focus_mode = 2
+theme_override_colors/default_color = Color(0.9098039, 0.8862745, 0.83137256, 1)
+theme_override_font_sizes/normal_font_size = 15
+bbcode_enabled = true
+text = "[color=#d97757]— Turn 4 —[/color]
+Draechen casts [b]Fire Breath[/b] on Enemy 1.
+Fire Shield absorbs [color=#d97757]64[/color] dmg.
+Enemy 1's [b]Void[/b] escalates — [color=#ff006a]41 dmg[/color] direct to HP."
+scroll_following = true
+selection_enabled = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Frame/Root/HBoxContainer/LogPanel/LogCol" unique_id=1065037713]
+layout_mode = 2
+
+[node name="ExportRawLog" type="Button" parent="Frame/Root/HBoxContainer/LogPanel/LogCol/HBoxContainer" unique_id=655004288]
+layout_mode = 2
+text = "Export Raw Log"
+
+[node name="ExportParsedLog" type="Button" parent="Frame/Root/HBoxContainer/LogPanel/LogCol/HBoxContainer" unique_id=1857219920]
+layout_mode = 2
+text = "Export Parsed Log"
+
+[node name="TargetingPhaseLayer" type="CanvasLayer" parent="." unique_id=1468170411]
+layer = 2
+script = ExtResource("12_cwnra")
+
+[node name="ColorRect" type="ColorRect" parent="TargetingPhaseLayer" unique_id=1449597109]
+material = SubResource("ShaderMaterial_jpyye")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = 86.0
+offset_right = -1.0
+offset_bottom = 86.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TargetPhaseBarAnchor" type="Control" parent="TargetingPhaseLayer" unique_id=114493880]
+custom_minimum_size = Vector2(400, 100)
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -3.0517578e-05
+offset_right = 3.0517578e-05
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="TargetPhaseBar" parent="TargetingPhaseLayer/TargetPhaseBarAnchor" unique_id=1676737660 instance=ExtResource("14_xfgh3")]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 580.0
+offset_top = 782.0
+offset_right = 980.0
+offset_bottom = 860.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+
+[connection signal="pressed" from="Frame/Root/HBoxContainer/VBoxContainer/ActionBar/ActionBarRow/MarginContainer/VBoxContainer/EndTurnButton" to="." method="_on_end_turn_button_pressed"]
+[connection signal="tab_changed" from="Frame/Root/HBoxContainer/LogPanel/LogCol/TabBar" to="." method="_on_tab_bar_tab_changed"]
+[connection signal="pressed" from="Frame/Root/HBoxContainer/LogPanel/LogCol/HBoxContainer/ExportRawLog" to="." method="_on_export_raw_log_pressed"]
+[connection signal="pressed" from="Frame/Root/HBoxContainer/LogPanel/LogCol/HBoxContainer/ExportParsedLog" to="." method="_on_export_parsed_log_pressed"]

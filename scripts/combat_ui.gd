@@ -4,13 +4,6 @@ extends Control
 ## Lifespan
 @onready var lifespan_value_label := $Frame/Root/Topbar/TopbarRow/Lifespan/LifespanValue
 
-@export var player_faction_entity_templates : Array[EntityTemplate]
-@export var encounter : Encounter
-var player_side : Array[Entity]
-var enemy_side : Array[Entity]
-
-@export var use_utility_ai : bool
-
 @onready var enemy_roster_header := $Frame/Root/HBoxContainer/VBoxContainer/EntityInfoRow/EnemyPanel/EnemyCol/Header
 const ENEMY_ROSTER_BASE_HEADER := "ENEMIES"
 const ENEMY_ROSTER_HAS_REINFORCEMENT_HEADER := "ENEMIES (REINFORCEMENT: %d)"
@@ -82,6 +75,22 @@ var current_combat_log_mode := CombatLog.DisplayMode.BASIC
 @onready var targeting_phase_layer := $TargetingPhaseLayer
 @onready var targeting_phase_bar := $TargetingPhaseLayer/TargetPhaseBarAnchor/TargetPhaseBar
 
+## Exported stuff
+@export var player_faction_entity_templates : Array[EntityTemplate]
+@export var encounter : Encounter
+var player_side : Array[Entity]
+var enemy_side : Array[Entity]
+
+@export var use_utility_ai : bool
+@export_range(0.0, 1.0, GlobalSettings.UI_PLAYBACK_DELAY_STEP) var ui_playback_delay : float = GlobalSettings.DEFAULT_UI_PLAYBACK_DELAY
+@export var use_buff_and_debuff_fixed_precision : bool
+
+@export_range(
+	GlobalSettings.MIN_BUFF_AND_DEBUFF_DISPLAY_PRECISION, 
+	GlobalSettings.MAX_BUFF_AND_DEBUFF_DISPLAY_PRECISION
+) 
+var buff_and_debuff_display_precision : int = GlobalSettings.DEFAULT_BUFF_AND_DEBUFF_DISPLAY_PRECISION
+
 func _ready() -> void:
 	EventBus.combat_initialization_finished.connect(_set_time_to_live)
 	EventBus.target_requested.connect(_on_target_requested)
@@ -96,10 +105,10 @@ func _ready() -> void:
 	_combat_mockup()
 	_refresh_turn_ui()
 	
-	if use_utility_ai:
-		GlobalSettings.enable_utility_ai()
-	else:
-		GlobalSettings.disable_utility_ai()
+	GlobalSettings.set_utility_ai(use_utility_ai)
+	GlobalSettings.set_ui_playback_delay(ui_playback_delay)
+	GlobalSettings.set_buff_and_debuff_fixed_precision(use_buff_and_debuff_fixed_precision)
+	GlobalSettings.set_buff_and_debuff_display_precision(buff_and_debuff_display_precision)
 
 func _set_time_to_live() -> void:
 	print("Setting time to live...")

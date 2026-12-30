@@ -1125,7 +1125,7 @@ func _recompute_all_stats() -> void:
 	for i in range(DamageAndDoT.ELEMENT_COUNT):
 		current_shields[i] = mini(current_shields[i], get_max_shield(i))
 
-func apply_buff_and_debuff(buff_and_debuff : BuffAndDebuff) -> void:
+func apply_buff_and_debuff(buff_and_debuff : BuffAndDebuff, initial_stacks : int) -> void:
 	var old_max_hp := get_max_hp()
 	var old_max_shields := PackedInt64Array()
 	old_max_shields.resize(DamageAndDoT.ELEMENT_COUNT)
@@ -1135,6 +1135,7 @@ func apply_buff_and_debuff(buff_and_debuff : BuffAndDebuff) -> void:
 	
 	var instance := buff_and_debuff.duplicate(true)
 	instance.set_owner(self)
+	instance.set_stacks(initial_stacks)
 	buff_and_debuff_manager.add_buff_and_debuff(instance, self)
 	
 	# Grant positive effective Health increase. This amount is absolute
@@ -1146,14 +1147,6 @@ func apply_buff_and_debuff(buff_and_debuff : BuffAndDebuff) -> void:
 		current_shields[i] += maxi(0, get_max_shield(i) - old_max_shields[i])
 	
 	_recompute_all_stats()
-	
-	var combat_log_entry := BuffAndDebuffAppliedCombatLogEntry.new(
-		CombatSystem.get_turn_counter(),
-		self,
-		"Buff and Debuff applied",
-		buff_and_debuff
-	)
-	CombatLog.register(combat_log_entry)
 
 func remove_buff_and_debuff(buff_and_debuff : BuffAndDebuff) -> void:
 	buff_and_debuff_manager.remove_buff_and_debuff(buff_and_debuff)

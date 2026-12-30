@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BuffAndDebuff" format=3 uid="uid://0pdjo08ech5e"]
+
+[ext_resource type="Script" uid="uid://cs47mymn2ir7n" path="res://system/buffs_and_debuffs/buff_and_debuff.gd" id="1_2qead"]
+
+[resource]
+script = ExtResource("1_2qead")
+buff_and_debuff_name = &"Flat Shield"
+max_stacks = 5
+health_additive = 100.0
+fire_shield_additive = 100.0
+water_shield_additive = 100.0
+metadata/_custom_type_script = "uid://cs47mymn2ir7n"

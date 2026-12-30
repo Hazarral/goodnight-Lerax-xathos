@@ -61,9 +61,9 @@ func render() -> void:
 	
 	summary_description.text += DisplayUtility.FINAL_DAMAGE_DEALT_AND_RECEIVED % [
 		DisplayUtility.get_color_hex(summary.final_damage_dealt_true_multiplicative, 1.0, false),
-		summary.final_damage_dealt_true_multiplicative,
+		DisplayUtility.formatted_val(summary.final_damage_dealt_true_multiplicative),
 		DisplayUtility.get_color_hex(summary.final_damage_received_true_multiplicative, 1.0, true),
-		summary.final_damage_received_true_multiplicative
+		DisplayUtility.formatted_val(summary.final_damage_received_true_multiplicative)
 	]
 	
 	_populate_buff_and_debuff_details()

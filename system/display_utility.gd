@@ -50,10 +50,12 @@ static func stat_args(additive : float, additive_multiplicative : float, true_mu
 	]
 
 static func formatted_val(value : float) -> String:
-	if GlobalSettings.buff_and_debuff_display_fixed_precision:
-		return ("%.%df" % GlobalSettings.buff_and_debuff_display_precision) % value
+	var precision := GlobalSettings.buff_and_debuff_display_precision
 	
-	return String.num(value, GlobalSettings.buff_and_debuff_display_precision)
+	if GlobalSettings.buff_and_debuff_display_fixed_precision:
+		return "%.*f" % [precision, value]
+	
+	return String.num(value, precision)
 
 static func clear_children(container_list : Array[Node]) -> void:
 	for container in container_list:

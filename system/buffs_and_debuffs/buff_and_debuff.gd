@@ -3,9 +3,12 @@ extends Resource
 
 @export var buff_and_debuff_name : StringName = ""
 
-@export_group("Duration and permanence")
+@export_group("Duration and stacking")
 @export_range(1, 999, 1, "or_greater") var duration : int = 1
 @export var is_permanent : bool = false
+## max_stacks = 1 means non-stackable semantically
+@export_range(1, 999, 1, "or_greater") var max_stacks : int = 1
+@export var has_unlimited_stacking : bool = false
 
 ## Health
 @export_group("Health")
@@ -59,11 +62,48 @@ extends Resource
 @export var final_damage_dealt_true_multiplicative : float = 1.0
 @export var final_damage_received_true_multiplicative : float = 1.0
 
+var stacks : int = 1
 var owner : Entity
 signal buff_and_debuff_expired(buff_and_debuff : BuffAndDebuff)
 
 func clear() -> void:
 	owner = null
+
+func add_stacks(amount : int) -> bool:
+	if amount <= 0:
+		push_error("add_stacks(amount) has a non-positive amount %d" % amount)
+		return false
+	
+	if has_unlimited_stacking:
+		stacks += amount
+		return true
+	
+	if stacks >= max_stacks:
+		## No error logging, this is usual, stacks already at max capacity
+		return false
+	
+	stacks = mini(stacks + amount, max_stacks)
+	return true
+
+func set_stacks(initial_amount : int) -> void:
+	if initial_amount <= 0:
+		push_error("set_stacks(initial_amount) has a non-positive amount %d" % initial_amount)
+		return
+	
+	if not has_unlimited_stacking and initial_amount > max_stacks:
+		push_error("set_stacks(initial_amount) has initial amount %d > max stacks %d" % [initial_amount, max_stacks])
+		return
+	
+	stacks = initial_amount
+
+func get_stacks() -> int:
+	return stacks
+
+func get_max_stacks() -> int:
+	if has_unlimited_stacking:
+		return -1
+	
+	return max_stacks
 
 func get_packed_shields_additive() -> PackedFloat32Array:
 	return _pack_shields([

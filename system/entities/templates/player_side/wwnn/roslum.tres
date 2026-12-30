@@ -9,59 +9,10 @@
 [ext_resource type="Script" uid="uid://bph88anu45uoo" path="res://system/actions/action_event.gd" id="5_ttgnf"]
 [ext_resource type="Script" uid="uid://djb5adhnvhmsn" path="res://system/ui/description_segments/description_segment.gd" id="6_7ypxb"]
 [ext_resource type="Script" uid="uid://dyb2pec6aaxji" path="res://system/ui/description_segments/text_segment.gd" id="7_7x8ao"]
-[ext_resource type="Script" uid="uid://cs47mymn2ir7n" path="res://system/buffs_and_debuffs/buff_and_debuff.gd" id="8_1atx2"]
-[ext_resource type="Script" uid="uid://cf6kdelbuccca" path="res://system/actions/apply_buff_and_debuff_action_event.gd" id="9_4ka3b"]
 [ext_resource type="Script" uid="uid://c2il1bbi1ss1b" path="res://system/utility_ai/utility.gd" id="10_tuasy"]
 [ext_resource type="Script" uid="uid://dodttldcqs87q" path="res://system/utility_ai/utility_entry.gd" id="11_nl3qc"]
+[ext_resource type="Resource" uid="uid://b0oshc0th1p3v" path="res://system/actions/player actions/mockup/flat_shield_buff.tres" id="11_ttgnf"]
 [ext_resource type="Script" uid="uid://bynvgjn3rbg0e" path="res://system/actions/damage_action_event.gd" id="12_7ypxb"]
-
-[sub_resource type="Resource" id="Resource_u37hb"]
-script = ExtResource("8_1atx2")
-buff_and_debuff_name = &"Flat shield"
-health_additive = 100.0
-fire_shield_additive = 100.0
-water_shield_additive = 100.0
-metadata/_custom_type_script = "uid://cs47mymn2ir7n"
-
-[sub_resource type="Resource" id="Resource_xfgh3"]
-script = ExtResource("9_4ka3b")
-buff_and_debuff = SubResource("Resource_u37hb")
-target_mode = 2
-metadata/_custom_type_script = "uid://cf6kdelbuccca"
-
-[sub_resource type="Resource" id="Resource_cwnra"]
-script = ExtResource("7_7x8ao")
-text = "Add +100 Health and +100 Fire and Water shield."
-metadata/_custom_type_script = "uid://dyb2pec6aaxji"
-
-[sub_resource type="Resource" id="Resource_wdyma"]
-script = ExtResource("11_nl3qc")
-tag = 2
-target_mode = 2
-
-[sub_resource type="Resource" id="Resource_bfc1y"]
-script = ExtResource("11_nl3qc")
-tag = 15
-target_mode = 2
-
-[sub_resource type="Resource" id="Resource_emwug"]
-script = ExtResource("11_nl3qc")
-tag = 16
-target_mode = 2
-
-[sub_resource type="Resource" id="Resource_gccix"]
-script = ExtResource("10_tuasy")
-utility_entries = Array[ExtResource("11_nl3qc")]([SubResource("Resource_wdyma"), SubResource("Resource_bfc1y"), SubResource("Resource_emwug")])
-considerations = Array[int]([15, 16, 19, 20, 7, 17, 2, 18, 3])
-metadata/_custom_type_script = "uid://c2il1bbi1ss1b"
-
-[sub_resource type="Resource" id="Resource_28h72"]
-script = ExtResource("1_6dllg")
-action_name = "Buff test"
-description_segments = Array[ExtResource("6_7ypxb")]([SubResource("Resource_cwnra")])
-action_events = Array[ExtResource("5_ttgnf")]([SubResource("Resource_xfgh3")])
-utility = SubResource("Resource_gccix")
-metadata/_custom_type_script = "uid://doysxg78oub0w"
 
 [sub_resource type="Resource" id="Resource_7x8ao"]
 script = ExtResource("12_7ypxb")
@@ -124,5 +75,5 @@ physical_shield = 500
 max_action_point = 6
 starting_action_point = 3
 action_point_regen_per_turn = 4
-innate_actions = Array[ExtResource("1_6dllg")]([ExtResource("2_a56jd"), ExtResource("3_a56jd"), SubResource("Resource_28h72"), SubResource("Resource_gt45t")])
+innate_actions = Array[ExtResource("1_6dllg")]([ExtResource("2_a56jd"), ExtResource("3_a56jd"), SubResource("Resource_gt45t"), ExtResource("11_ttgnf")])
 metadata/_custom_type_script = "uid://nf30jicvf3ri"
