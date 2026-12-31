@@ -7,6 +7,7 @@
 [ext_resource type="Resource" uid="uid://btph61taj5u2p" path="res://system/actions/enemy actions/basic/flow_of_fire.tres" id="3_d5s0q"]
 [ext_resource type="Resource" uid="uid://bih7beom31ukx" path="res://system/actions/enemy actions/basic/ignite.tres" id="4_ao4wx"]
 [ext_resource type="Resource" uid="uid://g0gfyafsh524" path="res://system/actions/enemy actions/basic/fireball.tres" id="5_rjdeu"]
+[ext_resource type="Script" uid="uid://x3uk4u3duw0u" path="res://system/status_effects/status_effect.gd" id="7_ub4xa"]
 
 [resource]
 script = ExtResource("2_v0mx4")
@@ -15,8 +16,8 @@ entity_name = "Lust-Drunk Demon"
 ai_profile = ExtResource("1_vjjqo")
 potency = 5
 mastery = 20
-max_hp = 250
-fire_shield = 300
+max_hp = 1250
+fire_shield = 600
 max_action_point = 4
 starting_action_point = 4
 action_point_regen_per_turn = 2
