@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://d0c4l5ycbx5ue" path="res://system/ui/description_segments/line_break_segment.gd" id="6_lhp40"]
 [ext_resource type="Script" uid="uid://b5tvpmksfnn2p" path="res://system/ui/description_segments/damage_segment.gd" id="7_rbg3i"]
 [ext_resource type="Script" uid="uid://c2vel0thkoyid" path="res://system/ui/description_segments/comma_segment.gd" id="8_2hmr5"]
+[ext_resource type="Script" uid="uid://cfp2mohxm1c47" path="res://system/ui/description_segments/target_segment.gd" id="8_u15mi"]
 [ext_resource type="Script" uid="uid://boalnkb0mp4cw" path="res://system/ui/description_segments/dot_segment.gd" id="9_ocn0d"]
 [ext_resource type="Script" uid="uid://c2il1bbi1ss1b" path="res://system/utility_ai/utility.gd" id="11_qr8be"]
 [ext_resource type="Script" uid="uid://dodttldcqs87q" path="res://system/utility_ai/utility_entry.gd" id="12_xvhjf"]
@@ -16,7 +17,7 @@
 [sub_resource type="Resource" id="Resource_8ab5x"]
 script = ExtResource("2_o22xe")
 damage_type = 7
-amount = 500
+amount = 20
 potency_scaling = 2.0
 target_faction = 1
 metadata/_custom_type_script = "uid://bynvgjn3rbg0e"
@@ -24,8 +25,8 @@ metadata/_custom_type_script = "uid://bynvgjn3rbg0e"
 [sub_resource type="Resource" id="Resource_avnm5"]
 script = ExtResource("3_u15mi")
 damage_type = 7
-base_damage = 200.0
-stacks = 1
+base_damage = 100.0
+stacks = 3
 duration = 1
 target_faction = 1
 target_mode = 3
@@ -48,9 +49,15 @@ metadata/_custom_type_script = "uid://dyb2pec6aaxji"
 [sub_resource type="Resource" id="Resource_o22xe"]
 script = ExtResource("7_rbg3i")
 damage_type = 7
-base_damage = 500.0
+base_damage = 20.0
 potency_scaling = 2.0
 metadata/_custom_type_script = "uid://b5tvpmksfnn2p"
+
+[sub_resource type="Resource" id="Resource_2hmr5"]
+script = ExtResource("8_u15mi")
+target_mode = 1
+target_faction = 1
+metadata/_custom_type_script = "uid://cfp2mohxm1c47"
 
 [sub_resource type="Resource" id="Resource_u15mi"]
 script = ExtResource("8_2hmr5")
@@ -64,8 +71,8 @@ metadata/_custom_type_script = "uid://dyb2pec6aaxji"
 [sub_resource type="Resource" id="Resource_xkfty"]
 script = ExtResource("9_ocn0d")
 damage_over_time_type = 7
-stacks = 1
-base_damage = 200.0
+stacks = 3
+base_damage = 100.0
 duration = 1
 metadata/_custom_type_script = "uid://boalnkb0mp4cw"
 
@@ -104,7 +111,7 @@ origin = 1
 action_name = "Hailstorm"
 action_point_cost = 3
 cooldown = 1
-description_segments = Array[ExtResource("2_g0l6v")]([SubResource("Resource_phfuk"), SubResource("Resource_asr36"), SubResource("Resource_cc3ce"), SubResource("Resource_o22xe"), SubResource("Resource_u15mi"), SubResource("Resource_lhp40"), SubResource("Resource_xkfty"), SubResource("Resource_rbg3i")])
+description_segments = Array[ExtResource("2_g0l6v")]([SubResource("Resource_phfuk"), SubResource("Resource_asr36"), SubResource("Resource_cc3ce"), SubResource("Resource_o22xe"), SubResource("Resource_2hmr5"), SubResource("Resource_u15mi"), SubResource("Resource_lhp40"), SubResource("Resource_xkfty"), SubResource("Resource_rbg3i")])
 action_events = Array[ExtResource("1_bvj0y")]([SubResource("Resource_8ab5x"), SubResource("Resource_avnm5")])
 utility = SubResource("Resource_4dk3m")
 metadata/_custom_type_script = "uid://doysxg78oub0w"

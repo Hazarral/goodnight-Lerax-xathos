@@ -2,12 +2,12 @@ class_name Iceborne
 extends StatusEffect
 
 const BASE_EFFECTIVENESS := 20.0
-const POTENCY_COEFFICIENT := 0.2
+const MASTERY_COEFFICIENT := 0.2
 const DAMAGE_TYPE := DamageAndDoT.DamageType.ICE
 const DAMAGE_TAG := DamageAndDoT.DamageTag.PROC
 const IGNORE_SHIELD := true
 
-const DESCRIPTION := "C'ele's direct hits deal an extra [color=%s]%s%% = (%s + %sP)%% of the original hit as Ice Damage[/color] ignoring shields."
+const DESCRIPTION := "C'ele's direct hits deal an extra [color=%s]%s%% = (%s + %sM)%% of the original hit as Ice Damage[/color] ignoring shields."
 
 func _init() -> void:
 	registered_checkpoints = [
@@ -24,7 +24,7 @@ func register_hooks(manager : StatusEffectManager) -> void:
 	)
 
 func _get_effectiveness(use_percent : bool) -> float:
-	var val := BASE_EFFECTIVENESS + POTENCY_COEFFICIENT * source.get_potency()
+	var val := BASE_EFFECTIVENESS + MASTERY_COEFFICIENT * source.get_mastery()
 	if use_percent:
 		return val
 	
@@ -35,7 +35,7 @@ func get_description() -> String:
 		DamageAndDoT.get_damage_color_hex(DAMAGE_TYPE),
 		DisplayUtility.formatted_val(_get_effectiveness(true)),
 		DisplayUtility.formatted_val(BASE_EFFECTIVENESS),
-		DisplayUtility.formatted_val(POTENCY_COEFFICIENT)
+		DisplayUtility.formatted_val(MASTERY_COEFFICIENT)
 	]
 
 func attaches_to_caster() -> bool:

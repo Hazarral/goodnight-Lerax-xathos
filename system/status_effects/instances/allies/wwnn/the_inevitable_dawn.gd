@@ -1,13 +1,12 @@
 class_name TheInevitableDawn
 extends StatusEffect
 
-const BASE_DAMAGE := 50
-const POTENCY_SCALING := 0.3
-const MASTERY_SCALING := 0.3
-const MAX_HP_SCALING := 0.08
+const POTENCY_SCALING := 0.1
+const MASTERY_SCALING := 0.1
+const MAX_HP_SCALING := 0.1
 const DAMAGE_TYPE := DamageAndDoT.DamageType.PHYSICAL
 
-const DESCRIPTION := "Whenever Zarith successfully casts an action, deals [color=%s]%s Physical Damage (%s + %sP + %sM + %s%% of Zarith's maximum Health)[/color] to all living enemies."
+const DESCRIPTION := "Whenever Zarith successfully casts an action, deals [color=%s]%s Physical Damage (%sP + %sM + %s%% of Zarith's maximum Health)[/color] to all living enemies."
 
 func _init() -> void:
 	registered_checkpoints = [
@@ -25,8 +24,7 @@ func register_hooks(manager : StatusEffectManager) -> void:
 
 func _get_damage_amount() -> float:
 	return (
-		BASE_DAMAGE
-		+ POTENCY_SCALING * source.get_potency()
+		POTENCY_SCALING * source.get_potency()
 		+ MASTERY_SCALING * source.get_mastery()
 		+ MAX_HP_SCALING * source.get_max_hp()
 	)
@@ -35,7 +33,6 @@ func get_description() -> String:
 	return DESCRIPTION % [
 		DamageAndDoT.get_damage_color_hex(DAMAGE_TYPE),
 		DisplayUtility.formatted_val(_get_damage_amount()),
-		DisplayUtility.formatted_val(BASE_DAMAGE),
 		DisplayUtility.formatted_val(POTENCY_SCALING),
 		DisplayUtility.formatted_val(MASTERY_SCALING),
 		DisplayUtility.formatted_val(MAX_HP_SCALING * 100.0)
