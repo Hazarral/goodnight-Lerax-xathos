@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RecruitTemplate" format=3 uid="uid://dk6h4ser24gte"]
+
+[ext_resource type="Script" uid="uid://doysxg78oub0w" path="res://system/actions/action.gd" id="1_0olfe"]
+[ext_resource type="Resource" uid="uid://vjk85leaw1yl" path="res://system/entities/templates/player_side/wwnn/c'ele_ai_profile.tres" id="1_d6gy7"]
+[ext_resource type="Script" uid="uid://x3uk4u3duw0u" path="res://system/status_effects/status_effect.gd" id="2_d6gy7"]
+[ext_resource type="Script" uid="uid://ck4vxttlpy1om" path="res://system/entities/templates/recruit_template.gd" id="3_c7mo2"]
+[ext_resource type="Resource" uid="uid://bqtlpyui3bwa0" path="res://system/actions/player actions/C'ele/crystal_lance.tres" id="3_cqoek"]
+[ext_resource type="Resource" uid="uid://baqvoi6del01c" path="res://system/actions/player actions/C'ele/hailstorm.tres" id="4_33sgn"]
+[ext_resource type="Resource" uid="uid://dq4ityfn3jwot" path="res://system/status_effects/instances/allies/wwnn/iceborne.tres" id="4_c7mo2"]
+[ext_resource type="Resource" uid="uid://fa2cb00vgev0" path="res://system/actions/player actions/C'ele/the_winter's_vow.tres" id="5_0hxkt"]
+
+[resource]
+script = ExtResource("3_c7mo2")
+origin = 1
+credit = &"Hazarral"
+entity_name = "C'ele"
+is_player_faction = true
+ai_profile = ExtResource("1_d6gy7")
+potency = 40
+mastery = 5
+max_hp = 800
+fire_shield = 200
+water_shield = 500
+ice_shield = 500
+max_action_point = 7
+starting_action_point = 5
+action_point_regen_per_turn = 5
+innate_actions = Array[ExtResource("1_0olfe")]([ExtResource("3_cqoek"), ExtResource("4_33sgn"), ExtResource("5_0hxkt")])
+passives = Array[ExtResource("2_d6gy7")]([ExtResource("4_c7mo2")])
+metadata/_custom_type_script = "uid://ck4vxttlpy1om"

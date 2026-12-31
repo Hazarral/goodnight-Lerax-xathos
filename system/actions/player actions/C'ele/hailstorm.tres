@@ -1,0 +1,110 @@
+[gd_resource type="Resource" script_class="Action" format=3 uid="uid://baqvoi6del01c"]
+
+[ext_resource type="Script" uid="uid://bph88anu45uoo" path="res://system/actions/action_event.gd" id="1_bvj0y"]
+[ext_resource type="Script" uid="uid://djb5adhnvhmsn" path="res://system/ui/description_segments/description_segment.gd" id="2_g0l6v"]
+[ext_resource type="Script" uid="uid://bynvgjn3rbg0e" path="res://system/actions/damage_action_event.gd" id="2_o22xe"]
+[ext_resource type="Script" uid="uid://dl0omykhmcmxj" path="res://system/actions/apply_dot_action_event.gd" id="3_u15mi"]
+[ext_resource type="Script" uid="uid://doysxg78oub0w" path="res://system/actions/action.gd" id="3_uh267"]
+[ext_resource type="Script" uid="uid://dyb2pec6aaxji" path="res://system/ui/description_segments/text_segment.gd" id="5_xkfty"]
+[ext_resource type="Script" uid="uid://d0c4l5ycbx5ue" path="res://system/ui/description_segments/line_break_segment.gd" id="6_lhp40"]
+[ext_resource type="Script" uid="uid://b5tvpmksfnn2p" path="res://system/ui/description_segments/damage_segment.gd" id="7_rbg3i"]
+[ext_resource type="Script" uid="uid://c2vel0thkoyid" path="res://system/ui/description_segments/comma_segment.gd" id="8_2hmr5"]
+[ext_resource type="Script" uid="uid://boalnkb0mp4cw" path="res://system/ui/description_segments/dot_segment.gd" id="9_ocn0d"]
+[ext_resource type="Script" uid="uid://c2il1bbi1ss1b" path="res://system/utility_ai/utility.gd" id="11_qr8be"]
+[ext_resource type="Script" uid="uid://dodttldcqs87q" path="res://system/utility_ai/utility_entry.gd" id="12_xvhjf"]
+
+[sub_resource type="Resource" id="Resource_8ab5x"]
+script = ExtResource("2_o22xe")
+damage_type = 7
+amount = 500
+potency_scaling = 2.0
+target_faction = 1
+metadata/_custom_type_script = "uid://bynvgjn3rbg0e"
+
+[sub_resource type="Resource" id="Resource_avnm5"]
+script = ExtResource("3_u15mi")
+damage_type = 7
+base_damage = 200.0
+stacks = 1
+duration = 1
+target_faction = 1
+target_mode = 3
+metadata/_custom_type_script = "uid://dl0omykhmcmxj"
+
+[sub_resource type="Resource" id="Resource_phfuk"]
+script = ExtResource("5_xkfty")
+text = "Clouds above, fall, and impale."
+metadata/_custom_type_script = "uid://dyb2pec6aaxji"
+
+[sub_resource type="Resource" id="Resource_asr36"]
+script = ExtResource("6_lhp40")
+metadata/_custom_type_script = "uid://d0c4l5ycbx5ue"
+
+[sub_resource type="Resource" id="Resource_cc3ce"]
+script = ExtResource("5_xkfty")
+text = "Deals"
+metadata/_custom_type_script = "uid://dyb2pec6aaxji"
+
+[sub_resource type="Resource" id="Resource_o22xe"]
+script = ExtResource("7_rbg3i")
+damage_type = 7
+base_damage = 500.0
+potency_scaling = 2.0
+metadata/_custom_type_script = "uid://b5tvpmksfnn2p"
+
+[sub_resource type="Resource" id="Resource_u15mi"]
+script = ExtResource("8_2hmr5")
+metadata/_custom_type_script = "uid://c2vel0thkoyid"
+
+[sub_resource type="Resource" id="Resource_lhp40"]
+script = ExtResource("5_xkfty")
+text = "applies"
+metadata/_custom_type_script = "uid://dyb2pec6aaxji"
+
+[sub_resource type="Resource" id="Resource_xkfty"]
+script = ExtResource("9_ocn0d")
+damage_over_time_type = 7
+stacks = 1
+base_damage = 200.0
+duration = 1
+metadata/_custom_type_script = "uid://boalnkb0mp4cw"
+
+[sub_resource type="Resource" id="Resource_rbg3i"]
+script = ExtResource("5_xkfty")
+text = "to all targets hit"
+metadata/_custom_type_script = "uid://dyb2pec6aaxji"
+
+[sub_resource type="Resource" id="Resource_xxujl"]
+script = ExtResource("12_xvhjf")
+tag = 3
+target_faction = 1
+target_mode = 1
+
+[sub_resource type="Resource" id="Resource_lm0sh"]
+script = ExtResource("12_xvhjf")
+target_faction = 1
+target_mode = 1
+
+[sub_resource type="Resource" id="Resource_8gw04"]
+script = ExtResource("12_xvhjf")
+tag = 11
+target_faction = 1
+target_mode = 3
+
+[sub_resource type="Resource" id="Resource_4dk3m"]
+script = ExtResource("11_qr8be")
+utility_entries = Array[ExtResource("12_xvhjf")]([SubResource("Resource_xxujl"), SubResource("Resource_lm0sh"), SubResource("Resource_8gw04")])
+considerations = Array[int]([15, 16, 19, 20, 7, 0, 1, 4, 10])
+metadata/_custom_type_script = "uid://c2il1bbi1ss1b"
+
+[resource]
+script = ExtResource("3_uh267")
+credit = &"Hazarral"
+origin = 1
+action_name = "Hailstorm"
+action_point_cost = 3
+cooldown = 1
+description_segments = Array[ExtResource("2_g0l6v")]([SubResource("Resource_phfuk"), SubResource("Resource_asr36"), SubResource("Resource_cc3ce"), SubResource("Resource_o22xe"), SubResource("Resource_u15mi"), SubResource("Resource_lhp40"), SubResource("Resource_xkfty"), SubResource("Resource_rbg3i")])
+action_events = Array[ExtResource("1_bvj0y")]([SubResource("Resource_8ab5x"), SubResource("Resource_avnm5")])
+utility = SubResource("Resource_4dk3m")
+metadata/_custom_type_script = "uid://doysxg78oub0w"

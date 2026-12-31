@@ -7,7 +7,7 @@ const MASTERY_SCALING := 0.3
 const MAX_HP_SCALING := 0.08
 const DAMAGE_TYPE := DamageAndDoT.DamageType.PHYSICAL
 
-const DESCRIPTION := "Whenever Zarith successfully casts an action, deals [color=%s]%s Physical Damage[/color] (%s + %sP + %sM + %s%% of Zarith's maximum Health) to all living enemies."
+const DESCRIPTION := "Whenever Zarith successfully casts an action, deals [color=%s]%s Physical Damage (%s + %sP + %sM + %s%% of Zarith's maximum Health)[/color] to all living enemies."
 
 func _init() -> void:
 	registered_checkpoints = [

@@ -50,9 +50,9 @@ static func stat_args(additive : float, additive_multiplicative : float, true_mu
 	]
 
 static func formatted_val(value : float) -> String:
-	var precision := GlobalSettings.buff_and_debuff_display_precision
+	var precision := GlobalSettings.display_precision
 	
-	if GlobalSettings.buff_and_debuff_display_fixed_precision:
+	if GlobalSettings.display_fixed_precision:
 		return "%.*f" % [precision, value]
 	
 	return String.num(value, precision)

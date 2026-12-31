@@ -345,7 +345,6 @@ func take_damage(damage_type : DamageAndDoT.DamageType, incoming_damage : float,
 	var real_damage := ceili(incoming_damage * get_final_damage_received_true_multiplicative())
 	
 	if ignore_shield:
-		print("This damage ignores shield...")
 		_reduce_hp(damage_type, real_damage, ignore_shield)
 		return
 	
@@ -1102,6 +1101,10 @@ func apply_status_effect(effect : StatusEffect, caster : Entity, chosen_target :
 
 func get_status_effects() -> Array[StatusEffect]:
 	return status_effect_manager.get_status_effects().duplicate(true)
+
+func execute_hooks(checkpoint : StatusEffectPriorityList.CheckpointType, context : CheckpointContext) -> void:
+	## Public method to execute checkpoints from outside
+	status_effect_manager.execute_effect_hooks(checkpoint, context)
 
 func _resolve_status_effect_tick_down() -> void:
 	status_effect_manager.tick_down(self)

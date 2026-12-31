@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Iceborne" format=3 uid="uid://dq4ityfn3jwot"]
+
+[ext_resource type="Script" uid="uid://cjv51m8gpqu8j" path="res://system/status_effects/instances/allies/wwnn/iceborne.gd" id="1_gbuen"]
+
+[resource]
+script = ExtResource("1_gbuen")
+effect_name = "Iceborne"
+is_permanent = true
+description = "Overridden in get_description()"
+observed_entity_type = 3
+metadata/_custom_type_script = "uid://cjv51m8gpqu8j"
