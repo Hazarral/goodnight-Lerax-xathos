@@ -50,7 +50,7 @@ metadata/_custom_type_script = "uid://dyb2pec6aaxji"
 script = ExtResource("7_h0tm8")
 damage_type = 7
 base_damage = 1000.0
-potency_scaling = 10.0
+potency_scaling = 15.0
 metadata/_custom_type_script = "uid://b5tvpmksfnn2p"
 
 [sub_resource type="Resource" id="Resource_yknwl"]
@@ -102,7 +102,7 @@ metadata/_custom_type_script = "uid://cfp2mohxm1c47"
 script = ExtResource("3_l8n0w")
 damage_type = 7
 amount = 1000
-potency_scaling = 10.0
+potency_scaling = 15.0
 target_faction = 1
 target_mode = 0
 metadata/_custom_type_script = "uid://bynvgjn3rbg0e"

@@ -7,6 +7,6 @@ script = ExtResource("1_x7ks5")
 buff_and_debuff_name = &"The Sun Shall Rise"
 is_permanent = true
 has_unlimited_stacking = true
-health_additive = 15.0
+health_additive = 20.0
 health_additive_multiplicative = 0.01
 metadata/_custom_type_script = "uid://cs47mymn2ir7n"

@@ -14,7 +14,7 @@
 [sub_resource type="Resource" id="Resource_y3tw6"]
 script = ExtResource("2_4xkc1")
 buff_name = &"Twilight"
-max_hp_scaling = 0.1
+max_hp_scaling = 0.2
 metadata/_custom_type_script = "uid://b7phscjtuoj3k"
 
 [sub_resource type="Resource" id="Resource_m678m"]
@@ -54,7 +54,7 @@ metadata/_custom_type_script = "uid://dyb2pec6aaxji"
 [sub_resource type="Resource" id="Resource_nfqk0"]
 script = ExtResource("4_2tjbg")
 highlighted = true
-text = "10% of Zarith's Maximum Health"
+text = "20% of Zarith's Maximum Health"
 metadata/_custom_type_script = "uid://dyb2pec6aaxji"
 
 [sub_resource type="Resource" id="Resource_fx30q"]

@@ -72,7 +72,9 @@ func _init(base_template : EntityTemplate, p_magnification : float = 1.0) -> voi
 func clear() -> void:
 	for dot_instance_array in active_dots:
 		dot_instance_array.clear()
-	active_dots.clear()
+	
+	for i in DamageAndDoT.ELEMENT_COUNT:
+		active_dots[i] = DoTInstanceArray.new()
 	
 	void_instance = null
 	
