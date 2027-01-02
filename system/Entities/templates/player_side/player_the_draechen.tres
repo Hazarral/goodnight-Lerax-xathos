@@ -12,7 +12,6 @@
 [ext_resource type="Resource" uid="uid://wcpqmkjpo5v3" path="res://system/actions/player actions/Draechen/rupture.tres" id="9_mf2d4"]
 [ext_resource type="Resource" uid="uid://br1kxfl53dhth" path="res://system/actions/player actions/Draechen/crumbling_ground.tres" id="10_tnehb"]
 [ext_resource type="Resource" uid="uid://blnmhbujyq2dn" path="res://system/actions/player actions/Draechen/blizzard.tres" id="11_6l2ey"]
-[ext_resource type="Resource" uid="uid://g0gfyafsh524" path="res://system/actions/enemy actions/basic/fireball.tres" id="12_fxwl2"]
 [ext_resource type="Resource" uid="uid://cynf8sly8hj1p" path="res://system/actions/player actions/Draechen/heal.tres" id="13_viaak"]
 [ext_resource type="Resource" uid="uid://chfo1o7314g3d" path="res://system/actions/player actions/Draechen/exalted_restoration.tres" id="14_atlsi"]
 [ext_resource type="Resource" uid="uid://bmqs81xadc286" path="res://system/actions/player actions/Draechen/void_kiss.tres" id="15_01tdu"]
@@ -30,18 +29,18 @@ is_player_faction = true
 ai_profile = ExtResource("1_jysen")
 potency = 20
 mastery = 20
-max_hp = 2000
-fire_shield = 500
-water_shield = 500
-wind_shield = 500
-poison_shield = 500
-lightning_shield = 500
-physical_shield = 500
-earth_shield = 500
-ice_shield = 500
+max_hp = 5000
+fire_shield = 1000
+water_shield = 1000
+wind_shield = 1000
+poison_shield = 1000
+lightning_shield = 1000
+physical_shield = 1000
+earth_shield = 1000
+ice_shield = 1000
 max_action_point = 16
 starting_action_point = 10
 action_point_regen_per_turn = 10
-innate_actions = Array[ExtResource("1_hadhy")]([ExtResource("2_pm54n"), ExtResource("3_ro7e5"), ExtResource("4_s4enl"), ExtResource("5_oxgyq"), ExtResource("6_3fsw4"), ExtResource("7_h0j81"), ExtResource("8_gcco3"), ExtResource("9_mf2d4"), ExtResource("10_tnehb"), ExtResource("11_6l2ey"), ExtResource("12_fxwl2"), ExtResource("13_viaak"), ExtResource("14_atlsi"), ExtResource("15_01tdu"), ExtResource("16_dxchh"), ExtResource("18_tqcwv")])
+innate_actions = Array[ExtResource("1_hadhy")]([ExtResource("2_pm54n"), ExtResource("3_ro7e5"), ExtResource("4_s4enl"), ExtResource("5_oxgyq"), ExtResource("6_3fsw4"), ExtResource("7_h0j81"), ExtResource("8_gcco3"), ExtResource("9_mf2d4"), ExtResource("10_tnehb"), ExtResource("11_6l2ey"), ExtResource("13_viaak"), ExtResource("14_atlsi"), ExtResource("15_01tdu"), ExtResource("16_dxchh"), ExtResource("18_tqcwv")])
 passives = Array[ExtResource("19_f4fbs")]([ExtResource("20_dqcmw")])
 metadata/_custom_type_script = "uid://nf30jicvf3ri"

@@ -30,4 +30,18 @@ func _init(
 func resolve() -> void:
 	var null_source_or_self_damage := source == null or source == target
 	var multiplier := 1.0 if null_source_or_self_damage else source.get_final_damage_dealt_true_multiplicative()	
+	
+	## Pre-damage taken context here
+	var pre_damage_taken_context := PreDamageTakenContext.new(
+		target, 
+		amount,
+		multiplier,
+		target.get_final_damage_received_true_multiplicative(),
+		source,
+		damage_type,
+		damage_tag,
+		ignore_shield
+	)
+	target.execute_hooks(StatusEffectPriorityList.CheckpointType.PRE_DAMAGE_TAKEN, pre_damage_taken_context)
+	
 	target.take_damage(damage_type, amount * multiplier, ignore_shield)

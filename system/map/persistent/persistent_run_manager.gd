@@ -45,9 +45,9 @@ var magnification : float = 1.0
 
 ## Magnification increase per completed node, indexed by world visit order
 const PER_NODE_MAGNIFICATION_INCREASE := [
-	0.01, 0.02, 0.03, 
-	0.04, 0.05, 0.06, 
-	0.07, 0.08, 0.09
+	0.02, 0.03, 0.04, 
+	0.05, 0.06, 0.07, 
+	0.09, 0.09, 0.10
 ]
 
 ## Magnification increase per final boss of each world, only 8 because defeating Lerax-Xathos will not increase anything

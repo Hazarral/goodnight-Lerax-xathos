@@ -32,6 +32,7 @@ enum CheckpointType {
 	POST_BLEED_HEALING_REDUCTION,
 	PRE_BLEED_RUPTURE,
 	POST_BLEED_RUPTURE,
+	PRE_DAMAGE_TAKEN, 			## This is literally onhit effect
 	PRE_DAMAGE_TO_HP_TAKEN,
 	POST_DAMAGE_TO_HP_TAKEN,
 	PRE_ELEMENTAL_RESONANCE,	## Cannot interfere with damage, so it can only happen before or after damage event
@@ -128,6 +129,12 @@ const THE_INEVITABLE_DAWN_POST_CAST_SUCCESS := 110
 ## Truly asynchronous: fires whenever ANY heal resolves anywhere,
 ## dealing the reduced-healing portion as Physical damage to HP.
 ## Naturally brackets PRE_HEAL/POST_HEAL rather than a turn stage.
+
+## --- PRE_DAMAGE_TAKEN ---
+## Generic onhit effect checkpoint, start on take_damage(), exactly once before any damage resolution path
+## This is before any damage is delivered, so the DamageEvent just asks if anyone wants to do on-hit
+## This also means lower number = higher priority for on-hit due to injection being LIFO
+const ICEBORNE_PRE_DAMAGE_TAKEN := 100
 
 ## --- PRE_DAMAGE_TO_HP_TAKEN / POST_DAMAGE_TO_HP_TAKEN ---
 ## Generic bracket around ANY damage-to-HP resolution, regardless

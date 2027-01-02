@@ -1,0 +1,153 @@
+[gd_resource type="Resource" script_class="Action" format=3 uid="uid://fa2cb00vgev0"]
+
+[ext_resource type="Script" uid="uid://bph88anu45uoo" path="res://system/actions/action_event.gd" id="1_seln0"]
+[ext_resource type="Script" uid="uid://dl0omykhmcmxj" path="res://system/actions/apply_dot_action_event.gd" id="2_ephfd"]
+[ext_resource type="Script" uid="uid://bynvgjn3rbg0e" path="res://system/actions/damage_action_event.gd" id="3_l8n0w"]
+[ext_resource type="Script" uid="uid://djb5adhnvhmsn" path="res://system/ui/description_segments/description_segment.gd" id="4_rs2gu"]
+[ext_resource type="Script" uid="uid://dyb2pec6aaxji" path="res://system/ui/description_segments/text_segment.gd" id="5_kjrpm"]
+[ext_resource type="Script" uid="uid://d0c4l5ycbx5ue" path="res://system/ui/description_segments/line_break_segment.gd" id="6_7yp7d"]
+[ext_resource type="Script" uid="uid://b5tvpmksfnn2p" path="res://system/ui/description_segments/damage_segment.gd" id="7_h0tm8"]
+[ext_resource type="Script" uid="uid://cfp2mohxm1c47" path="res://system/ui/description_segments/target_segment.gd" id="8_pt74b"]
+[ext_resource type="Script" uid="uid://c2vel0thkoyid" path="res://system/ui/description_segments/comma_segment.gd" id="9_n1dxc"]
+[ext_resource type="Script" uid="uid://boalnkb0mp4cw" path="res://system/ui/description_segments/dot_segment.gd" id="10_jimpo"]
+[ext_resource type="Script" uid="uid://doysxg78oub0w" path="res://system/actions/action.gd" id="11_6sy3j"]
+[ext_resource type="Script" uid="uid://c2il1bbi1ss1b" path="res://system/utility_ai/utility.gd" id="12_3dt7c"]
+[ext_resource type="Script" uid="uid://dodttldcqs87q" path="res://system/utility_ai/utility_entry.gd" id="13_oung0"]
+
+[sub_resource type="Resource" id="Resource_4luu0"]
+script = ExtResource("2_ephfd")
+damage_type = 7
+base_damage = 200.0
+stacks = 3
+duration = 1
+target_faction = 1
+target_mode = 3
+metadata/_custom_type_script = "uid://dl0omykhmcmxj"
+
+[sub_resource type="Resource" id="Resource_w06rp"]
+script = ExtResource("3_l8n0w")
+damage_type = 7
+amount = 500
+potency_scaling = 2.0
+target_faction = 1
+metadata/_custom_type_script = "uid://bynvgjn3rbg0e"
+
+[sub_resource type="Resource" id="Resource_vhn3e"]
+script = ExtResource("5_kjrpm")
+text = "Everwinter, lend me thy strength."
+metadata/_custom_type_script = "uid://dyb2pec6aaxji"
+
+[sub_resource type="Resource" id="Resource_jqlvt"]
+script = ExtResource("6_7yp7d")
+metadata/_custom_type_script = "uid://d0c4l5ycbx5ue"
+
+[sub_resource type="Resource" id="Resource_lxn10"]
+script = ExtResource("5_kjrpm")
+text = "Deals"
+metadata/_custom_type_script = "uid://dyb2pec6aaxji"
+
+[sub_resource type="Resource" id="Resource_dfk6e"]
+script = ExtResource("7_h0tm8")
+damage_type = 7
+base_damage = 1000.0
+potency_scaling = 15.0
+metadata/_custom_type_script = "uid://b5tvpmksfnn2p"
+
+[sub_resource type="Resource" id="Resource_yknwl"]
+script = ExtResource("8_pt74b")
+target_faction = 1
+metadata/_custom_type_script = "uid://cfp2mohxm1c47"
+
+[sub_resource type="Resource" id="Resource_8b55g"]
+script = ExtResource("9_n1dxc")
+metadata/_custom_type_script = "uid://c2vel0thkoyid"
+
+[sub_resource type="Resource" id="Resource_2ibkk"]
+script = ExtResource("5_kjrpm")
+text = "applies"
+metadata/_custom_type_script = "uid://dyb2pec6aaxji"
+
+[sub_resource type="Resource" id="Resource_umsce"]
+script = ExtResource("10_jimpo")
+damage_over_time_type = 7
+stacks = 3
+base_damage = 200.0
+duration = 1
+metadata/_custom_type_script = "uid://boalnkb0mp4cw"
+
+[sub_resource type="Resource" id="Resource_ax4v7"]
+script = ExtResource("5_kjrpm")
+text = "to the target hit."
+metadata/_custom_type_script = "uid://dyb2pec6aaxji"
+
+[sub_resource type="Resource" id="Resource_w23cr"]
+script = ExtResource("5_kjrpm")
+text = "Then deals"
+metadata/_custom_type_script = "uid://dyb2pec6aaxji"
+
+[sub_resource type="Resource" id="Resource_ugds6"]
+script = ExtResource("7_h0tm8")
+damage_type = 7
+base_damage = 500.0
+potency_scaling = 2.0
+metadata/_custom_type_script = "uid://b5tvpmksfnn2p"
+
+[sub_resource type="Resource" id="Resource_wbogs"]
+script = ExtResource("8_pt74b")
+target_mode = 1
+target_faction = 1
+metadata/_custom_type_script = "uid://cfp2mohxm1c47"
+
+[sub_resource type="Resource" id="Resource_f4ab2"]
+script = ExtResource("3_l8n0w")
+damage_type = 7
+amount = 1000
+potency_scaling = 15.0
+target_faction = 1
+target_mode = 0
+metadata/_custom_type_script = "uid://bynvgjn3rbg0e"
+
+[sub_resource type="Resource" id="Resource_v384c"]
+script = ExtResource("13_oung0")
+tag = 2
+target_faction = 1
+
+[sub_resource type="Resource" id="Resource_2ycc4"]
+script = ExtResource("13_oung0")
+target_faction = 1
+
+[sub_resource type="Resource" id="Resource_1k382"]
+script = ExtResource("13_oung0")
+tag = 11
+target_faction = 1
+target_mode = 3
+
+[sub_resource type="Resource" id="Resource_k518g"]
+script = ExtResource("13_oung0")
+tag = 3
+target_faction = 1
+target_mode = 1
+
+[sub_resource type="Resource" id="Resource_ih1tv"]
+script = ExtResource("13_oung0")
+target_faction = 1
+target_mode = 1
+
+[sub_resource type="Resource" id="Resource_d8ijn"]
+script = ExtResource("12_3dt7c")
+utility_entries = Array[ExtResource("13_oung0")]([SubResource("Resource_v384c"), SubResource("Resource_2ycc4"), SubResource("Resource_1k382"), SubResource("Resource_k518g"), SubResource("Resource_ih1tv")])
+considerations = Array[int]([15, 16, 19, 20, 7, 0, 1, 4, 10])
+metadata/_custom_type_script = "uid://c2il1bbi1ss1b"
+
+[resource]
+script = ExtResource("11_6sy3j")
+credit = &"Hazarral"
+origin = 1
+action_name = "The Winter's Vow"
+action_point_cost = 7
+cooldown = 5
+description_segments = Array[ExtResource("4_rs2gu")]([SubResource("Resource_vhn3e"), SubResource("Resource_jqlvt"), SubResource("Resource_lxn10"), SubResource("Resource_dfk6e"), SubResource("Resource_yknwl"), SubResource("Resource_8b55g"), SubResource("Resource_2ibkk"), SubResource("Resource_umsce"), SubResource("Resource_ax4v7"), SubResource("Resource_w23cr"), SubResource("Resource_ugds6"), SubResource("Resource_wbogs")])
+single_target_action_event = SubResource("Resource_f4ab2")
+action_events = Array[ExtResource("1_seln0")]([SubResource("Resource_4luu0"), SubResource("Resource_w06rp")])
+utility = SubResource("Resource_d8ijn")
+metadata/_custom_type_script = "uid://doysxg78oub0w"

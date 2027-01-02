@@ -27,9 +27,9 @@ metadata/_custom_type_script = "uid://dyb2pec6aaxji"
 
 [sub_resource type="Resource" id="Resource_f476e"]
 script = ExtResource("6_skjnw")
-base_healing = 50.0
-potency_scaling = 1.0
-mastery_scaling = 1.0
+base_healing = 300.0
+potency_scaling = 2.0
+mastery_scaling = 2.0
 metadata/_custom_type_script = "uid://cfps8viah6gb1"
 
 [sub_resource type="Resource" id="Resource_46ch2"]
@@ -39,9 +39,9 @@ metadata/_custom_type_script = "uid://cfp2mohxm1c47"
 
 [sub_resource type="Resource" id="Resource_e48hm"]
 script = ExtResource("2_e48hm")
-amount = 50
-potency_scaling = 1.0
-mastery_scaling = 1.0
+amount = 300
+potency_scaling = 2.0
+mastery_scaling = 2.0
 target_faction = 2
 target_mode = 0
 metadata/_custom_type_script = "uid://jdkkvelphwtm"
@@ -66,8 +66,7 @@ metadata/_custom_type_script = "uid://c2il1bbi1ss1b"
 script = ExtResource("2_apa6y")
 credit = &"Hazarral"
 action_name = "Heal"
-action_point_cost = 4
-cooldown = 2
+action_point_cost = 2
 description_segments = Array[ExtResource("3_ugxad")]([SubResource("Resource_q6v30"), SubResource("Resource_w284u"), SubResource("Resource_rultl"), SubResource("Resource_f476e"), SubResource("Resource_46ch2")])
 single_target_action_event = SubResource("Resource_e48hm")
 utility = SubResource("Resource_xfgh3")

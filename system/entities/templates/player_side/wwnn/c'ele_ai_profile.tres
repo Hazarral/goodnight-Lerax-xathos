@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="AIProfile" format=3 uid="uid://vjk85leaw1yl"]
+
+[ext_resource type="Script" uid="uid://drfr6qp8erlfl" path="res://system/utility_ai/ai_profile.gd" id="1_xx2fj"]
+
+[resource]
+script = ExtResource("1_xx2fj")
+metadata/_custom_type_script = "uid://drfr6qp8erlfl"
