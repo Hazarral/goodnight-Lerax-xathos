@@ -16,7 +16,6 @@ func _init() -> void:
 	
 	is_permanent = true
 
-## This is Roslum's Tier 3 passive
 func register_hooks(manager : StatusEffectManager) -> void:
 	manager.register_hook(
 		registered_checkpoints[0],
