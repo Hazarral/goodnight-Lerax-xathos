@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TheShadowsGnaw" format=3 uid="uid://dp6jbsom2smjf"]
+
+[ext_resource type="Script" uid="uid://c6ooujm420lm2" path="res://system/status_effects/instances/allies/wwnn/the_shadows_gnaw.gd" id="1_wke72"]
+
+[resource]
+script = ExtResource("1_wke72")
+effect_name = "The Shadows Gnaw"
+is_permanent = true
+description = "Overridden in get_description()"
+observed_entity_type = 3
+metadata/_custom_type_script = "uid://c6ooujm420lm2"

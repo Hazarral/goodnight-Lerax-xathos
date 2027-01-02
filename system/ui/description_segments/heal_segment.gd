@@ -25,17 +25,17 @@ func to_text(detailed : bool = false) -> String:
 	
 	if detailed:
 		return DETAILED_TEMPLATE % [
-			DamageAndDoT.HEALING_COLOR_HEX, total_healing,
+			DamageAndDoT.HEALTH_COLOR_HEX, total_healing,
 			DamageAndDoT.GENERIC_COLOR_HEX,
 			base_healing,
 			potency * potency_scaling,
 			potency_scaling,
 			mastery * mastery_scaling,
 			mastery_scaling,
-			DamageAndDoT.HEALING_COLOR_HEX
+			DamageAndDoT.HEALTH_COLOR_HEX
 		]
 	
 	return SIMPLE_TEMPLATE% [
-		DamageAndDoT.HEALING_COLOR_HEX,
+		DamageAndDoT.HEALTH_COLOR_HEX,
 		total_healing,
 	]

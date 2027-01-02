@@ -90,7 +90,7 @@ const EARTH_COLOR_HEX := "#876600"
 const ICE_COLOR_HEX := "#bad3fb"
 const VOID_COLOR_HEX := "#ff1d75"
 const GENERIC_COLOR_HEX := "#ffd4cc"
-const HEALING_COLOR_HEX := "#00f0d8"
+const HEALTH_COLOR_HEX := "#00f0d8"
 const TURN_LABEL_COLOR_HEX := "#ebe134"
 
 ## Special effects

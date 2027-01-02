@@ -135,6 +135,8 @@ const THE_INEVITABLE_DAWN_POST_CAST_SUCCESS := 110
 ## This is before any damage is delivered, so the DamageEvent just asks if anyone wants to do on-hit
 ## This also means lower number = higher priority for on-hit due to injection being LIFO
 const ICEBORNE_PRE_DAMAGE_TAKEN := 100
+const THE_SHADOWS_GNAW_PRE_DAMAGE_TAKEN := 1000
+const THE_BLADE_YEARSN_PRE_DAMAGE_TAKEN := 1010
 
 ## --- PRE_DAMAGE_TO_HP_TAKEN / POST_DAMAGE_TO_HP_TAKEN ---
 ## Generic bracket around ANY damage-to-HP resolution, regardless

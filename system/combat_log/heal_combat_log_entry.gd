@@ -28,26 +28,26 @@ func _init(
 func render_basic() -> String:
 	return BASIC_TEMPLATE % [
 		actor.get_entity_name_with_suffix(),
-		DamageAndDoT.HEALING_COLOR_HEX, real_amount
+		DamageAndDoT.HEALTH_COLOR_HEX, real_amount
 	]
 
 func render_advanced() -> String:
 	return ADVANCED_TEMPLATE % [
 		actor.get_entity_name_with_suffix(),
-		DamageAndDoT.HEALING_COLOR_HEX, real_amount,
-		DamageAndDoT.HEALING_COLOR_HEX, hp_before_heal, actor.get_max_hp(),
-		DamageAndDoT.HEALING_COLOR_HEX, hp_after_heal, actor.get_max_hp(),
-		DamageAndDoT.HEALING_COLOR_HEX, raw_amount
+		DamageAndDoT.HEALTH_COLOR_HEX, real_amount,
+		DamageAndDoT.HEALTH_COLOR_HEX, hp_before_heal, actor.get_max_hp(),
+		DamageAndDoT.HEALTH_COLOR_HEX, hp_after_heal, actor.get_max_hp(),
+		DamageAndDoT.HEALTH_COLOR_HEX, raw_amount
 	]
 
 func render_developer() -> String:
 	var text := _get_developer_stage_prefix()
 	text += DEVELOPER_TEMPLATE % [
 		actor.get_entity_name_with_suffix(),
-		DamageAndDoT.HEALING_COLOR_HEX, real_amount,
-		DamageAndDoT.HEALING_COLOR_HEX, hp_before_heal, actor.get_max_hp(),
-		DamageAndDoT.HEALING_COLOR_HEX, hp_after_heal, actor.get_max_hp(),
-		DamageAndDoT.HEALING_COLOR_HEX, raw_amount,
-		DamageAndDoT.HEALING_COLOR_HEX, real_amount
+		DamageAndDoT.HEALTH_COLOR_HEX, real_amount,
+		DamageAndDoT.HEALTH_COLOR_HEX, hp_before_heal, actor.get_max_hp(),
+		DamageAndDoT.HEALTH_COLOR_HEX, hp_after_heal, actor.get_max_hp(),
+		DamageAndDoT.HEALTH_COLOR_HEX, raw_amount,
+		DamageAndDoT.HEALTH_COLOR_HEX, real_amount
 	]
 	return text

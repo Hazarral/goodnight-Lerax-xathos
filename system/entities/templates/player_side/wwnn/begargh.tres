@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RecruitTemplate" format=3 uid="uid://c7xlkj8wo7kbx"]
+
+[ext_resource type="Resource" uid="uid://dgveyrgh0npsk" path="res://system/entities/templates/player_side/wwnn/begargh_ai_profile.tres" id="1_jlcf2"]
+[ext_resource type="Script" uid="uid://doysxg78oub0w" path="res://system/actions/action.gd" id="1_qw38w"]
+[ext_resource type="Script" uid="uid://x3uk4u3duw0u" path="res://system/status_effects/status_effect.gd" id="2_jlcf2"]
+[ext_resource type="Script" uid="uid://ck4vxttlpy1om" path="res://system/entities/templates/recruit_template.gd" id="3_ifgdb"]
+[ext_resource type="Resource" uid="uid://dieonu3dulne8" path="res://system/actions/player actions/Zarith/slash.tres" id="3_ma4m6"]
+[ext_resource type="Resource" uid="uid://dp6jbsom2smjf" path="res://system/status_effects/instances/allies/wwnn/the_shadows_gnaw.tres" id="4_ifgdb"]
+[ext_resource type="Resource" uid="uid://cewc8005uleur" path="res://system/status_effects/instances/allies/wwnn/the_blade_yearns.tres" id="6_cu7hb"]
+
+[resource]
+script = ExtResource("3_ifgdb")
+origin = 1
+credit = &"Hazarral"
+entity_name = "Begargh"
+is_player_faction = true
+ai_profile = ExtResource("1_jlcf2")
+potency = 10
+mastery = 35
+max_hp = 800
+ice_shield = 1000
+max_action_point = 1
+starting_action_point = 1
+action_point_regen_per_turn = 1
+innate_actions = Array[ExtResource("1_qw38w")]([ExtResource("3_ma4m6")])
+passives = Array[ExtResource("2_jlcf2")]([ExtResource("4_ifgdb"), ExtResource("6_cu7hb")])
+metadata/_custom_type_script = "uid://ck4vxttlpy1om"

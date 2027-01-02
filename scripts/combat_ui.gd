@@ -201,7 +201,7 @@ func _set_inspector(entity : Entity) -> void:
 	]
 	
 	inspector_hp_label.text = INSPECTOR_HP_TEXT % [
-		entity.current_hp,
+		entity.get_current_hp(),
 		entity.get_max_hp()
 	]
 	

@@ -6,6 +6,7 @@
 [ext_resource type="Resource" uid="uid://ti5nynlasxce" path="res://system/map/encounters/wwnn_basic_encounter_2.tres" id="5_lmode"]
 [ext_resource type="Resource" uid="uid://bv5m3g56hflfv" path="res://system/entities/templates/player_side/wwnn/zarith.tres" id="6_cwnra"]
 [ext_resource type="Script" uid="uid://nf30jicvf3ri" path="res://system/entities/entity_template.gd" id="6_rqx7n"]
+[ext_resource type="Resource" uid="uid://c7xlkj8wo7kbx" path="res://system/entities/templates/player_side/wwnn/begargh.tres" id="7_u37hb"]
 [ext_resource type="Resource" uid="uid://dk6h4ser24gte" path="res://system/entities/templates/player_side/wwnn/c'ele.tres" id="7_xfgh3"]
 [ext_resource type="PackedScene" uid="uid://bi7f7265qr116" path="res://ui/action_button.tscn" id="8_v1jbt"]
 [ext_resource type="PackedScene" uid="uid://bm0xfhl4g6ngo" path="res://ui/void_bar.tscn" id="9_bnnle"]
@@ -33,7 +34,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_theme")
 script = ExtResource("2_script")
-player_faction_entity_templates = Array[ExtResource("6_rqx7n")]([ExtResource("4_0ncfs"), ExtResource("7_xfgh3"), ExtResource("6_cwnra")])
+player_faction_entity_templates = Array[ExtResource("6_rqx7n")]([ExtResource("4_0ncfs"), ExtResource("7_xfgh3"), ExtResource("6_cwnra"), ExtResource("7_u37hb")])
 encounter = ExtResource("5_lmode")
 use_utility_ai = true
 ui_playback_delay = 0.0

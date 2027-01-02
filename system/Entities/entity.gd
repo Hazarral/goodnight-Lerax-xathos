@@ -109,6 +109,12 @@ func _get_base_max_hp() -> float:
 func get_max_hp() -> int:
 	return ceili(buff_and_debuff_manager.compute_health(_get_base_max_hp()))
 
+func get_current_hp() -> int:
+	return current_hp
+
+func get_missing_hp() -> int:
+	return get_max_hp() - current_hp
+
 func _get_base_max_shield(i : int) -> float:
 	return _base_max_shields[i] * magnification
 
@@ -1009,7 +1015,7 @@ func _trigger_poison_explosion_on_death() -> void:
 		if entity.current_state != Entity.State.ALIVE:
 			continue
 		
-		if highest_hp_target == null or entity.current_hp > highest_hp_target.current_hp:
+		if highest_hp_target == null or entity.get_current_hp() > highest_hp_target.get_current_hp():
 			highest_hp_target = entity
 	
 	if highest_hp_target != null:

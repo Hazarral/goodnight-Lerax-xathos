@@ -152,4 +152,4 @@ func sync_action_point() -> void:
 	]
 
 func sync_hp() -> void:
-	_set_display_hp(entity.current_hp)
+	_set_display_hp(entity.get_current_hp())

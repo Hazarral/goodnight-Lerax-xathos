@@ -249,10 +249,10 @@ static func _early_combat_score(combat_field_state : CombatFieldState) -> float:
 	return _exponential_decay(progression)
 
 static func _high_hp_target_score(target : Entity) -> float:
-	return clampf(_logistic(float(target.current_hp) / target.get_max_hp(), false), HIGH_HP_TARGET_MIN_VAL, MAX_VAL)
+	return clampf(_logistic(float(target.get_current_hp()) / target.get_max_hp(), false), HIGH_HP_TARGET_MIN_VAL, MAX_VAL)
 
 static func _low_hp_target_score(target : Entity) -> float:
-	return clampf(_logistic(float(target.current_hp) / target.get_max_hp(), true), LOW_HP_TARGET_MIN_VAL, MAX_VAL)
+	return clampf(_logistic(float(target.get_current_hp()) / target.get_max_hp(), true), LOW_HP_TARGET_MIN_VAL, MAX_VAL)
 
 static func _high_target_count_score(valid_target_count : int, is_single_target : bool) -> float:
 	if is_single_target:
@@ -304,8 +304,8 @@ static func _calculate_discounted_dot_damage(dot_instance : DoTInstance, potency
 
 static func _get_effective_pool(target : Entity, damage_type : DamageAndDoT.DamageType) -> int:
 	if target.has_shield(damage_type):
-		return target.current_hp + target.current_shields[damage_type]  # 0 if breached
-	return target.current_hp + int(DamageAndDoT.PENALIZED_MULTIPLIER_AGAINST_SHIELD) * target.get_total_current_shield()
+		return target.get_current_hp() + target.current_shields[damage_type]  # 0 if breached
+	return target.get_current_hp() + int(DamageAndDoT.PENALIZED_MULTIPLIER_AGAINST_SHIELD) * target.get_total_current_shield()
 
 static func _total_dot_dealt_score(actor : Entity, target : Entity, dot_instances : Array[DoTInstance], damage_multiplier : float) -> float:
 	if dot_instances.is_empty():

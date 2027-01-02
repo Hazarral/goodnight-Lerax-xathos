@@ -28,7 +28,7 @@ func get_description() -> String:
 		DamageAndDoT.GENERIC_COLOR_HEX,
 		DAMAGE_RECEIVED_REDUCTION_BUFF.duration,
 		DisplayUtility.plural_ending(DAMAGE_RECEIVED_REDUCTION_BUFF.duration),
-		DamageAndDoT.HEALING_COLOR_HEX, _get_heal_amount()
+		DamageAndDoT.HEALTH_COLOR_HEX, _get_heal_amount()
 	]
 
 func _get_heal_amount() -> float:

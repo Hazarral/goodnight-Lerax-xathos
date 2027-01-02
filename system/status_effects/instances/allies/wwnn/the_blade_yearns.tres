@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TheBladeYearns" format=3 uid="uid://cewc8005uleur"]
+
+[ext_resource type="Script" uid="uid://b1s8l5eopgj88" path="res://system/status_effects/instances/allies/wwnn/the_blade_yearns.gd" id="1_bori7"]
+
+[resource]
+script = ExtResource("1_bori7")
+effect_name = "The Blade Yearns"
+is_permanent = true
+description = "Overridden in get_description()"
+observed_entity_type = 3
+metadata/_custom_type_script = "uid://b1s8l5eopgj88"
